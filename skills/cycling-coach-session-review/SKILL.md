@@ -1,0 +1,51 @@
+---
+name: cycling-coach-session-review
+description: >-
+  Judges one finished ride against what it was meant to train - intervals against their targets, an easy ride against its ceiling, a long ride against fade and decoupling - and checks fuel eaten against the plan. Use shortly after a ride, e.g. "How did this morning's threshold session go?", "Did I keep yesterday's recovery spin easy enough?", "Did I fade at the end of my long ride?", "Was today's workout what the plan asked for?". Read-only: it never writes to OpenAthlete.
+license: Apache-2.0
+---
+
+# Session review
+
+Judge one completed ride against the purpose of its ride type and give a short verdict the rider can use at the next session.
+
+## Before you start
+- Call `get_athlete_context` for today's date, zones and FTP. No files are needed.
+- One ride only. For trends, form or fitness over several rides, use `cycling-coach-training-review`.
+
+## Steps
+1. **Select the ride.** The rider names one → use it. Otherwise take the latest activity from `get_activities` over the last 3 days. Several rides on that day → ask which one. No ride in the last 3 days (today and the 3 days before) → say so, name the latest ride found (date, name) and ask whether that is the one.
+2. **Find the plan.** Call `get_calendar` for that day. A planned session with status done → `get_session` for steps, targets, description and fuel plan. No planned session → say so and review the ride on its own: the checks in step 6 that need no target still apply, and there is no outcome category.
+3. **Classify the ride type** from the session steps or description: intervals, easy/endurance, long ride, test, group ride. No plan → classify from the ride itself (duration, power stream, terrain) as unplanned, and do not invent an intended target. A group ride (name, note, or many power changes) is judged as tempo, not as an easy ride, whatever was planned. The type drives every step after this one.
+4. **Read the ride.** `get_activity` for duration, power, HR, load, RPE and note. `get_activity_streams` at 5 s for interval sessions, at 60 s for rides over 2 h, otherwise at 30 s. A stream call returns at most 2000 points; fetch longer rides in parts.
+5. **Place the blocks.** Lay the planned workout steps on the timeline from ride start, warm-up first. Per work block: average power, HR at the end of the block, cadence. Alignment fails (started without the workout, pauses) → detect the blocks from the power stream and label the block values estimated.
+6. **Judge against purpose.**
+   - Per block: within target, below or above, with the difference in W and %.
+   - Intervals, fade: first vs last block, power and HR. Same power with HR 5 bpm or more higher → report it.
+   - Easy ride: time above the target's upper limit.
+   - Ride over 2 h: decoupling = power per heartbeat, first hour vs last hour. Under 5 % is good.
+   - Fuel: only when the session description has a fuel plan and the note has a line starting with "Eaten:" (or the same label in the rider's language, e.g. "Gegeten:"; format set by `cycling-coach-fuel-plan`) → planned vs eaten in g/h. Otherwise skip fuel silently unless it matters.
+   - Feel: RPE and note against the intended effort of the session.
+7. **Outcome of the planned session** (secondary to step 6). Completion = ridden duration / planned duration, in %.
+
+   | Category | When |
+   |---|---|
+   | on plan | ≥ 90 % of planned duration and blocks within or close to target |
+   | shortened | < 90 % of duration, structure otherwise followed |
+   | changed | duration ok but blocks clearly off target, or a different ride type ridden (e.g. group ride instead of easy) |
+   | skipped | planned, no matching ride |
+
+## What the rider gets
+3 to 6 lines, in this order:
+1. Ride type, outcome category with completion %, and a one-sentence reason (per *Tone*).
+2. The blocks in one line, e.g. `3×8 min: 203 / 206 / 198 W (target 205)`.
+3. What stood out: fade, too hard on an easy day, decoupling, fuel vs plan.
+4. One point for next time, only if there is one.
+5. RPE or note missing → a one-sentence request to enter it in OpenAthlete themselves.
+
+## Rules
+- Read only. Never write RPE or the note: the rider enters them in OpenAthlete, where that combination triggers OpenAthlete's AI feedback (*Changing the plan*, item 4).
+- No judgement on form or fitness from one ride; point to `cycling-coach-training-review`.
+- Label every figure per *Numbers*; a ride without HR has an estimated load.
+- No HR → say so; no decoupling and no HR fade.
+- No power → judge on HR and duration only, and say block power is missing.

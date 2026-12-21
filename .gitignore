@@ -1,0 +1,6 @@
+# Your filled-in files hold health data (heart rate, HRV, weight, tests).
+# Keep them out of this repository.
+private/
+*.local.md
+.DS_Store
+dist/

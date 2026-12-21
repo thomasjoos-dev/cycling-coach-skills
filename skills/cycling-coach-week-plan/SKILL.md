@@ -1,0 +1,57 @@
+---
+name: cycling-coach-week-plan
+description: Builds or adjusts one training week in OpenAthlete inside the current period, based on what is already planned, how the last two weeks went, and load and recovery. Use at the weekly planning moment or when a week needs reworking, e.g. "Set up my training for next week", "I only have two evenings free this week, rework it", "Fill in the week of the 12th", "The coming days look too heavy, adjust them". Reads first; writes sessions only after the rider says yes.
+license: Apache-2.0
+---
+
+Plan or adjust one Monday–Sunday week inside the current period, propose it, and write it after a yes.
+
+## Before you start
+- OpenAthlete: `get_athlete_context` (today, FTP, zones with their ids, form, the period covering the week and its description, races).
+- `get_calendar` for the target week and the previous 14 days; `get_session` for every planned session in the target week.
+- `get_training_load` from 2 weeks back to 2 weeks ahead (CTL, TSB, `recommendedLoad`, predicted form).
+- `get_metrics`: `HRV_LAST_NIGHT_AVG` for the last 90 nights (for both HRV checks in *When to ease off*); `SLEEP_DURATION`, `HR_REST` for the last 7 nights and the 30 days before.
+- `list_workout_templates`.
+- `profile.md`: "Time" (fixed week, rest days, short days, when a long ride fits), "Equipment" (indoor/outdoor, trainer, power), "Recovery limits", "Goal".
+- Recovery data from any tracker arrives via OpenAthlete metrics. If the last 2 nights are missing, suggest running the recovery sync first (with WHOOP: `cycling-coach-whoop-sync`); see *Where things live*.
+
+## Steps
+1. **Pick the week.** Default: the Monday–Sunday week after the current one (on a Monday too: "next week" is the week starting next Monday). If the rider names another week, use that one; say which week you took.
+2. **Fill gaps in the profile.** A "Time" or "Equipment" item missing: do not ask; use the period description and state the assumption. Rest days and long-ride days always come from "Time", never from a fixed day.
+3. **Read what exists.** Read every planned session with `get_session`, every step including steps inside repeats; skip none. If the week already has sessions, adjust rather than replan. Keep sessions the rider planned or moved themselves. A step with more than one target: propose power or HR as the target and put the other in the step note.
+4. **Review the last 14 days.** Compare ridden vs planned. Read the last "Weekly review" note first; its decisions hold (see *Memory between chats*).
+5. **Set the load.** Load and form come from `get_training_load`; never recompute. Keep weekly load within `recommendedLoad`; outside it, state why. `recommendedLoad` decides how much may be added, also when restarting after a break. After 3 build weeks, plan a lighter week (about −30 % hours) unless the period description says otherwise.
+6. **Check recovery.** Use *When to ease off*; `profile.md` "Recovery limits" override everything here. HRV 7-night check met → no intensity that week until it is back in range, and say so. Long HRV decline → report it and ask, per *When to ease off*; do not lower the week for it alone.
+7. **Protect test and race days.** Form at the start of a test or race day must be above −10. `get_training_load` gives no daily forecast and its week-end value includes the test itself, so estimate the morning of the test as: week-end TSB + 0.11 × the planned load from the test day to the end of that week (that load raises fatigue more than fitness; label it estimated and say OpenAthlete gives no daily value). Below −10 → remove volume on the 2 days before, and say whether the cut is likely enough; if not, propose moving the test or lightening the days before.
+8. **Distribute.** At most 2 sessions above zone 2 per week. Never two hard days in a row. The day after a long or hard ride is easy or rest.
+9. **Build the workouts.** Check `list_workout_templates` first and use a template when it fits. Choose blocks by period; a session the rider asks for takes priority. Follow *Changing the plan* (one main target per step, second target such as cadence or HR ceiling in the step `notes`).
+   - Targets from the `get_athlete_context` zones: `zoneId` or `percent_of` FTP; never absolute watts from old tests.
+   - Easy indoor rides: trainer in ERG mode, not on a route; state it in the description.
+   - Outdoor: target on HR (zone 2 from the zones), power as ceiling in the note; wind and gradients make watts unreliable as a floor.
+10. **Write the descriptions.** Short: why this session, how it should feel, drink and food. Drink: 500 ml per hour indoor, fan on. Food: nothing under 75 min; above that 30–60 g carbs per hour (until `cycling-coach-fuel-plan` makes a specific plan). Same language as the existing sessions in the calendar.
+11. **Propose, then write.** Follow *Propose, then wait*; a saved session reaches the rider's device at once. Change existing: `update_session`. Move: `move_sessions`. New: `plan_sessions` (`workoutSteps`, `rpe`, `description`). Delete nothing that was not in the proposal. Afterwards run `get_calendar` for the week to verify and report in one line what was written.
+
+## Building blocks
+| Type | Workout |
+|---|---|
+| Easy | 45–90 min, 60–70 % FTP |
+| Endurance (long) | 2–4 h, zone 2 on HR, ceiling ~75 % FTP |
+| Tempo | 3 × 8–12 min, 80 % FTP, 4 min rest |
+| Climbing tempo | 3–6 × 3–4 min, 87–90 % FTP, 3 min rest; later 2–3 × 10–20 min, 84–88 % |
+| Cadence | 5 × 1 min high cadence inside an easy ride; cadence in the step note |
+| Threshold test | 20 min, 95 % of the average = FTP |
+
+## What the rider gets
+In order, short:
+1. One line: what this week must do within the period.
+2. Table: day | session | duration | target | estimated load | new / changed / unchanged.
+3. Week total: hours and load vs `recommendedLoad`; predicted TSB on Sunday and on any test or race day.
+4. Changes to existing sessions, with the reason.
+5. Assumptions made (e.g. rest day not filled in, which day was assumed).
+
+Label every figure per *Numbers*; missing recovery nights stay missing.
+
+## Rules
+- Never plan through Strava or Garmin tools (*Changing the plan*).
+- Load outside `recommendedLoad` only with a stated reason.
+- Restart after a break: follow `recommendedLoad`.

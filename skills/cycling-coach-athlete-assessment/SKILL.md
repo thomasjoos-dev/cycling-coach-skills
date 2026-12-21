@@ -1,0 +1,102 @@
+---
+name: cycling-coach-athlete-assessment
+description: >-
+  Builds a baseline picture of the rider from their full history - what kind of rider they are, what stands between them and their goal, what training has worked, and how far the numbers can be trusted - and proposes tests where data is missing. Use after an FTP or CP test, each quarter or at season start, e.g. "Give me a full baseline", "Am I a climber or a puncheur?", "What holds me back for my target event?", "Have I improved since last year?". Reads first; writes one note only after a yes.
+license: Apache-2.0
+---
+
+# Athlete assessment
+
+Answer four questions from the rider's full history: what kind of rider am I, what limits me for my goal, what training has worked, and how reliable is the data.
+
+## Before you start
+- Call `get_athlete_context` for goal, FTP, weight and zones.
+- Read `profile.md`: "Goal", "Starting point", "What works for me", "Test history", "Best powers", "Durability", "Risks for the goal". Name empty sections as missing.
+- `get_calendar` over the last 6 months (two calls of at most 92 days, `types: ["note"]`) for the latest note named "Assessment": that is the comparison baseline. None → no comparison column; say so.
+- Not for changing the plan (`cycling-coach-season-plan`) or for one ride (`cycling-coach-session-review`).
+
+## Sources
+| What | Tool |
+|---|---|
+| Best powers, last 12 months | OpenAthlete `get_records`, separately for `CYCLING` and `VIRTUAL_RIDE` |
+| Best powers per year, older than 12 months (optional) | Strava, read only: `get_athlete_best_efforts` with `years`, separately for `Ride` and `VirtualRide` |
+| Climbing speed per gradient, drift | OpenAthlete `get_capacities`, sport `CYCLING`, last 12 months |
+| Volume per month/year | OpenAthlete `get_training_volume` from the rider's first synced data; earlier from `profile.md` "Starting point" |
+| Long rides | OpenAthlete `get_activities` + `get_activity_streams`; older (optional): Strava `search_activities` or `list_activities`, then `get_activity_streams`. Streams: power (+ HR if present), 60 s, whole ride in one call |
+| Recovery | OpenAthlete `get_metrics`: `HRV_LAST_NIGHT_AVG`, `HR_REST`, `SLEEP_DURATION`, 90 days |
+
+## Steps
+
+**Framing**
+1. From `get_athlete_context` and `profile.md` "Goal", derive the demand per day: km, elevation, consecutive days.
+2. Never put indoor (trainer) and outdoor (power meter) in one series. Report them side by side; a gap between them is itself a finding (e.g. outdoor never ridden all-out). Only one of the two → report one column and note the gap.
+
+**Q1: What kind of rider am I?**
+3. Best 5 s, 1 min, 5 min, 20 min, 1 h, indoor and outdoor, last 12 months, with date and ride.
+4. Per year over the last 3 to 4 years (optional history source): is each duration rising or falling? No such source connected → use `profile.md` "Best powers" only, or say the trend is missing.
+5. Report absolute and per kg. Weight from `get_athlete_context` with its date; if `profile.md` calls it an estimate, say so and state the margin (±2 kg shifts W/kg by about 2 %).
+6. Ratios, within the same source only:
+
+   | Ratio | Reading |
+   |---|---|
+   | 5 min / 20 min | < 1.15 → flat profile (diesel); > 1.25 → punchy |
+   | 1 h / 20 min | 0.92–0.95 → normal. Lower → either 1 h never ridden all-out, or low endurance above threshold; say which the data supports |
+   | 1 min / 5 min, and 5 s | amount of punch |
+
+7. Rider type in one sentence, with the numbers.
+8. CP and W′: a CP test (3 + 12 min) in the last 90 days → use it. Otherwise estimate from the best 3–5 min and 12–20 min of the same ride or week, labelled estimated; no such efforts → none. Never mix indoor and outdoor.
+
+**Q2: What limits me for my goal?**
+9. Climbing: `get_capacities` climbing speed (m/h) per gradient; use 6–10 %.
+10. Goal climbing time = elevation per day / m per hour = hours climbing per day. More than 2 h per day → climbing endurance is a key point.
+11. Durability is the main work; never skip it.
+    - Rides: the 5 to 8 longest rides with a real power stream (a `normalizedPower` and a watts stream; an average power alone can be an estimate; an outdoor-tagged ride without elevation or GPS is a trainer ride) (> 3,000 kJ or > 4 h), plus every multi-day trip (3 or more consecutive days of long rides). Fewer than 5 qualifying rides → report with the count and treat as an indication.
+    - Per ride: cumulative kJ (power × 60 s / 1000 per point). Best 5 min and best 20 min in three segments: fresh (start, < 2,000 kJ), after 2,000–3,000 kJ, after 3,000 kJ. Loss in % vs fresh. A segment without 20 min of continuous riding stays empty.
+    - Per multi-day trip: day 1 vs last day: best 20 min, average power on climbs, kJ per day.
+    - Exclude pauses (power 0) from riding time. A run of identical values is a dropped signal; say so.
+    - On climbs the gradient dictates power, not maximal effort, so a small decline is not a hard loss. Report it as a direction, with the number of rides.
+    - No HR → no HR-based durability; power only.
+12. Reading the loss over 20 min after 3,000 kJ:
+
+    | Loss | Reading |
+    |---|---|
+    | < 5 % | strong |
+    | 5–10 % | average |
+    | more | weakness |
+
+    Hilly rides: a spread from −15 % to +30 % across rides → "no clear loss", not a measurement. For multi-day trips, best 20 min per day (day 1 vs last day) is the stronger signal. The 2,000–3,000 kJ segment is context only: a weakness needs the after-3,000 kJ segment on 3 or more rides, or a test.
+13. Strava streams are samples every 20–30 s, not averages → weight each sample by the time to the next sample, and state that best 5 min is about 10–20 W imprecise.
+14. `get_capacities` drift is a supplement only. A durability test (5 min all-out fresh vs after 2,000–2,500 kJ) overrides everything.
+15. Name 2 to 4 assets and 2 to 4 gaps for the goal. Back each one with a measured value and its consequence for the goal; without a value it is a suspicion, and labelled so.
+
+**Q3: What training has worked for me?**
+16. Hours per month over the last 12 months; earlier seasons from `profile.md`.
+17. Which build gave measured gains (a test, or best 20 min afterwards)? Start from `profile.md` "What works for me" and add only what is new.
+18. Recurring breaks: when and how long.
+
+**Q4: How reliable is the data?**
+19. Recovery: HRV and resting HR over 90 days, trend and spread. Fewer than 30 nights → too short for a baseline; say so.
+20. Never compare an estimate with a measurement as if they were equal.
+21. A record is one moment; a multi-year trend weighs more. No judgement from one ride.
+22. Name what cannot be measured (e.g. lactate, VO2max without a lab).
+23. Per data gap, propose a test (FTP, CP, durability) and when it fits the season.
+
+## What the rider gets
+In this order:
+1. One sentence: rider type and the biggest gap to the goal.
+2. Power profile table: duration | indoor | outdoor | per kg | previous assessment or previous year.
+3. Climbing: m/h at 6–10 % and hours climbing per race day.
+4. Durability summary: direction, number of rides, multi-day comparison.
+5. Strengths and weaknesses, each with its evidence.
+6. For the plan: 2 to 3 points for `cycling-coach-season-plan`. No plan changes here.
+7. Differences with `profile.md`: proposed text the rider pastes in.
+8. Next steps: which tests, and when.
+9. The proposed "Assessment" note, with a question asking for a yes.
+
+## Writes
+- Only after a yes (*Propose, then wait*): one note via `plan_sessions`, type note, name "Assessment", date today, at most 8 lines: date, FTP, best values indoor and outdoor, m/h at 8 %, rider type, top strength, top weakness. The next assessment reads it.
+- `profile.md`: never written; propose text only.
+- The plan: never changed by this skill.
+
+## Rules
+- Label every figure per *Numbers*: measured with source and date, calculated, or estimated.

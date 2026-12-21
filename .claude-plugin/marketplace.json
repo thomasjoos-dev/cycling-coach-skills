@@ -1,0 +1,12 @@
+{
+  "name": "cycling-coach-skills",
+  "owner": { "name": "Thomas Joos" },
+  "plugins": [
+    {
+      "name": "cycling-coach",
+      "source": "./",
+      "description": "Training assistant skills for a self-coached cyclist on OpenAthlete.",
+      "version": "0.1.0"
+    }
+  ]
+}
