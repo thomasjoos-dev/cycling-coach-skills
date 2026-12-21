@@ -20,7 +20,7 @@ Updated: [date]
 - Heart-rate thresholds if known: aerobic [bpm], anaerobic [bpm]
 
 ## Recovery limits
-Leave empty to use the defaults in the project instructions.
+Leave empty to use the defaults in the shared rules.
 - HRV: [leave empty for the default: 7-night mean below your normal range, plus a note on a long decline]
 - Resting heart rate: [e.g. 5 bpm above baseline]
 - Recovery score (WHOOP or similar): [e.g. below 33 %, 2 days in a row]
@@ -65,3 +65,8 @@ How your power holds up late in long rides and over consecutive days, with the r
 
 ## Tests this season
 [planned FTP, CP or durability tests, with dates]
+
+## Preferences
+- Language for answers: [ ]
+- Time zone: [ ]
+- Anything else the coach should know: [ ]

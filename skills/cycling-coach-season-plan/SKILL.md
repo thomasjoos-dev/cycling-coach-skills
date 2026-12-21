@@ -4,6 +4,8 @@ description: Sets up a season toward a goal, tracks whether the build-up is on s
 license: Apache-2.0
 ---
 
+Read `rules.md` next to this file first: it holds the shared rules, and names in *italics* are its sections.
+
 Plan and steer a season in OpenAthlete in four modes, always proposing before writing.
 
 ## Before you start

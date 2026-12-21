@@ -4,6 +4,8 @@ description: Copies nightly recovery and sleep data from WHOOP into OpenAthlete 
 license: Apache-2.0
 ---
 
+Read `rules.md` next to this file first: it holds the shared rules, and names in *italics* are its sections.
+
 Copy WHOOP nights into OpenAthlete metrics, without interpretation.
 
 **Requires** a WHOOP connector (MCP) of the rider's choice that offers `get_recoveries` and `get_sleeps`. This skill writes without a yes each time (*Changing the plan*, point 7), and only the metric types listed below plus `HR_REST`.

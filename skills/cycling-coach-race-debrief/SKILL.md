@@ -5,6 +5,8 @@ description: >-
 license: Apache-2.0
 ---
 
+Read `rules.md` next to this file first: it holds the shared rules, and names in *italics* are its sections.
+
 Debrief one race or block day by day and turn it into lessons the rider can use.
 
 ## Before you start

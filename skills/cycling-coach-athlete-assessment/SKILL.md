@@ -5,6 +5,8 @@ description: >-
 license: Apache-2.0
 ---
 
+Read `rules.md` next to this file first: it holds the shared rules, and names in *italics* are its sections.
+
 # Athlete assessment
 
 Answer four questions from the rider's full history: what kind of rider am I, what limits me for my goal, what training has worked, and how reliable is the data.

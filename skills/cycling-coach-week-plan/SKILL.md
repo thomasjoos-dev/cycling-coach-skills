@@ -4,6 +4,8 @@ description: Builds or adjusts one training week in OpenAthlete inside the curre
 license: Apache-2.0
 ---
 
+Read `rules.md` next to this file first: it holds the shared rules, and names in *italics* are its sections.
+
 Plan or adjust one Monday–Sunday week inside the current period, propose it, and write it after a yes.
 
 ## Before you start
@@ -17,7 +19,7 @@ Plan or adjust one Monday–Sunday week inside the current period, propose it, a
 
 ## Steps
 1. **Pick the week.** Default: the Monday–Sunday week after the current one (on a Monday too: "next week" is the week starting next Monday). If the rider names another week, use that one; say which week you took.
-2. **Fill gaps in the profile.** A "Time" or "Equipment" item missing: do not ask; use the period description and state the assumption. Rest days and long-ride days always come from "Time", never from a fixed day.
+2. **Fill gaps in the profile.** A "Time" or "Equipment" item missing: use the sessions already planned and the period description, and state the assumption. Rest days and long-ride days always come from "Time", never from a fixed day; with no source at all, ask the rider for them in one question.
 3. **Read what exists.** Read every planned session with `get_session`, every step including steps inside repeats; skip none. If the week already has sessions, adjust rather than replan. Keep sessions the rider planned or moved themselves. A step with more than one target: propose power or HR as the target and put the other in the step note.
 4. **Review the last 14 days.** Compare ridden vs planned. Read the last "Weekly review" note first; its decisions hold (see *Memory between chats*).
 5. **Set the load.** Load and form come from `get_training_load`; never recompute. Keep weekly load within `recommendedLoad`; outside it, state why. `recommendedLoad` decides how much may be added, also when restarting after a break. After 3 build weeks, plan a lighter week (about −30 % hours) unless the period description says otherwise.

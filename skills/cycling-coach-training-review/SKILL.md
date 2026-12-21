@@ -5,6 +5,8 @@ description: >-
 license: Apache-2.0
 ---
 
+Read `rules.md` next to this file first: it holds the shared rules, and names in *italics* are its sections.
+
 # Training review
 
 Compare a window of training with the window before it, and carry the decisions to the next review.

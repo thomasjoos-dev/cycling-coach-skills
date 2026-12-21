@@ -1,11 +1,12 @@
 # cycling-coach-skills
 
-Eight Claude skills for a cyclist who coaches themself on [OpenAthlete](https://openathlete.org). Claude does the reading, the sums and the first draft. Every decision about your training stays yours: the skills propose, and they write to your calendar only after you say yes.
+Nine Claude skills for a cyclist who coaches themself on [OpenAthlete](https://openathlete.org). Claude does the reading, the sums and the first draft. Every decision about your training stays yours: the skills propose, and they write to your calendar only after you say yes.
 
 ## The skills
 
 | Skill | What it does | Writes to OpenAthlete |
 |---|---|---|
+| `cycling-coach-intake` | Start here. Checks your connections, asks what the data cannot tell, writes your profile files, then runs the baseline and proposes a first season plan | Your goal, periods and first sessions, after two yeses |
 | `cycling-coach-season-plan` | Sets up a season toward a goal, checks whether the build-up is on schedule, fills a period with key sessions | Periods and sessions, after your yes |
 | `cycling-coach-week-plan` | Builds or reworks one week inside the current period, from load and recovery | Sessions, after your yes |
 | `cycling-coach-fuel-plan` | Turns planned rides into an eat-and-drink schedule from your own products, logs what you ate, plans multi-day blocks | Fuel text on a session or ride, after your yes |
@@ -15,26 +16,28 @@ Eight Claude skills for a cyclist who coaches themself on [OpenAthlete](https://
 | `cycling-coach-athlete-assessment` | A baseline picture: what kind of rider you are, what stands between you and your goal, how far the data can be trusted | One note, after your yes |
 | `cycling-coach-whoop-sync` | Copies nightly recovery and sleep from WHOOP into OpenAthlete as metrics | Metrics, without asking (that is its job) |
 
+## For AI assistants
+
+If you are Claude (or another assistant) helping someone install this:
+1. Install the skills: the plugin in Claude Code, or the zips from the latest release in claude.ai.
+2. Check that the OpenAthlete connector works (`get_athlete_context`). If not, give the steps below; never ask for a password or token in the chat.
+3. Run `cycling-coach-intake`. It does the rest: checks the connections, asks the rider what the data cannot tell, writes `profile.md` and `fuel-products.md`, runs the baseline and proposes a first season plan. Do not ask the rider to fill in the templates by hand.
+
 ## What you need
 
-- An [OpenAthlete](https://openathlete.org) account with your rides in it, and its connector added to Claude. You connect your own account; this repository holds no keys or tokens.
-- Claude: a project in [claude.ai](https://claude.ai), or [Claude Code](https://claude.com/claude-code).
-- Optional: a WHOOP connector of your choice, for `cycling-coach-whoop-sync`. WHOOP does not publish one itself; any connector that can read recovery and sleep works. The other seven skills work without WHOOP.
-- Your three files, filled in from the templates in `templates/`:
-  - `instructions.md`: shared rules for all skills (when to ease off, how numbers are reported, how plans change).
-  - `profile.md`: your goal, zones, recovery limits, time per week, equipment, test history.
-  - `fuel-products.md`: what you eat and drink on the bike, and your bottles.
+- A free [OpenAthlete](https://openathlete.org) account. It is where everything lives: your rides, plan, zones, load and recovery. Connect your device or Strava there so new rides arrive on their own.
+- Claude: [claude.ai](https://claude.ai) (with code execution turned on, which skills need) or [Claude Code](https://claude.com/claude-code).
+- Optional: a WHOOP connector of your choice, for `cycling-coach-whoop-sync`. WHOOP does not publish one itself. A free Claude plan allows one custom connector, so OpenAthlete plus WHOOP needs a paid plan. The other skills work without WHOOP.
 
-Leave a heading empty rather than guessing. The skills say what is missing instead of inventing it.
+You do not fill in any files by hand. The intake asks what your data cannot tell and writes your `profile.md` and `fuel-products.md` for you. The empty versions are in `templates/` if you want to see them.
 
 ## Setup in claude.ai
 
-1. Create a project.
-2. Paste everything below the line in your filled `instructions.md` into the project's Instructions field.
-3. Upload your filled `profile.md` and `fuel-products.md` as project files.
-4. Download the skill zips from the [latest release](https://github.com/thomasjoos-dev/cycling-coach-skills/releases/latest) and upload each one in Settings, under Skills.
-5. Add the OpenAthlete connector, and a WHOOP connector if you use one.
-6. Start a chat in the project and ask, for example, "Review my week".
+1. Download the skill zips from the [latest release](https://github.com/thomasjoos-dev/cycling-coach-skills/releases/latest) and upload each one in Settings, under Skills.
+2. Add the OpenAthlete connector: Customize → Connectors → Add custom connector, URL `https://api.openathlete.org/mcp`. Sign in on the OpenAthlete page and allow reading and writing.
+3. Create a project, start a chat in it and say "Help me get started".
+
+The intake checks your connections, asks about your goal and your week, saves your profile files (you add them to the project), runs a baseline assessment and proposes a first season plan. It writes nothing without your yes.
 
 ## Setup in Claude Code
 
@@ -46,7 +49,11 @@ claude plugin marketplace add thomasjoos-dev/cycling-coach-skills
 claude plugin install cycling-coach@cycling-coach-skills
 ```
 
-Then make a working folder outside this repository, save your filled `instructions.md` there as `CLAUDE.md`, and put `profile.md` and `fuel-products.md` next to it. Add the OpenAthlete MCP server (and a WHOOP one if you use it), and start Claude Code in that folder.
+```bash
+claude mcp add --transport http openathlete https://api.openathlete.org/mcp
+```
+
+Then make an empty working folder, start Claude Code there, run `/mcp` to sign in to OpenAthlete, and say "Help me get started". The intake saves your profile files in that folder.
 
 ## Your data
 

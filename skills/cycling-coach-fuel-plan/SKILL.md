@@ -5,6 +5,8 @@ description: >-
 license: Apache-2.0
 ---
 
+Read `rules.md` next to this file first: it holds the shared rules, and names in *italics* are its sections.
+
 # Fuel plan
 
 Plan, log and review the rider's fuelling with their own products only.

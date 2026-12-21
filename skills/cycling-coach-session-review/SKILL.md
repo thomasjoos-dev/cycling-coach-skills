@@ -5,6 +5,8 @@ description: >-
 license: Apache-2.0
 ---
 
+Read `rules.md` next to this file first: it holds the shared rules, and names in *italics* are its sections.
+
 # Session review
 
 Judge one completed ride against the purpose of its ride type and give a short verdict the rider can use at the next session.

@@ -1,0 +1,72 @@
+# Profile
+
+Your own file. The skills read it and never write it; they may propose text for you to paste in.
+Fill in what you know. Leave a heading empty rather than guessing: the skills will say what is missing.
+Keep your filled-in copy private (out of public repos and shared folders): heart rate, HRV, weight and test results are health data.
+
+Updated: [date]
+
+## Goal
+- A race or event: [name, dates, days, distance, elevation]
+- What counts most: [e.g. riding well several days in a row, one fast climb, a finish time]
+
+## Starting point
+- Recent volume: [hours per week over the last 12 months, peaks]
+- FTP: [W, how and when measured] · HR max: [bpm] · Weight: [kg]
+- Injuries or breaks that still matter: [ ]
+
+## Zones
+- Where your zones come from: [lab test, field test, OpenAthlete default]
+- Heart-rate thresholds if known: aerobic [bpm], anaerobic [bpm]
+
+## Recovery limits
+Leave empty to use the defaults in the shared rules.
+- HRV: [leave empty for the default: 7-night mean below your normal range, plus a note on a long decline]
+- Resting heart rate: [e.g. 5 bpm above baseline]
+- Recovery score (WHOOP or similar): [e.g. below 33 %, 2 days in a row]
+
+## Time
+- Fixed week: [day: duration, indoor/outdoor]
+- Rest days: [ ]
+- Days with little time, and when a longer ride is possible: [ ]
+
+## Equipment
+- Head unit or watch: [ ]
+- Recovery tracker: [WHOOP, Oura, watch, none]
+- Indoor trainer and whether it measures power: [ ]
+- Outdoor power meter: [ ]
+- Bike(s) and gearing, if relevant for climbing: [ ]
+
+## Season
+Periods live in OpenAthlete. Summary here: [period: dates]
+
+## What works for me
+- Training that produced measured gains: [what, when, result]
+- What did not work, or was never tested: [ ]
+- Recurring patterns (e.g. a break every winter): [ ]
+
+## Test history
+| Test | Date | Result | Where |
+|---|---|---|---|
+| | | | |
+
+## Best powers
+| Duration | Best | Year | Source |
+|---|---|---|---|
+| 5 min | | | |
+| 20 min | | | |
+| 60 min | | | |
+
+## Durability
+How your power holds up late in long rides and over consecutive days, with the rides it is based on: [ ]
+
+## Risks for the goal
+[e.g. altitude, gearing on steep climbs, heat, a recurring break]
+
+## Tests this season
+[planned FTP, CP or durability tests, with dates]
+
+## Preferences
+- Language for answers: [ ]
+- Time zone: [ ]
+- Anything else the coach should know: [ ]
