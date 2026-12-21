@@ -9,7 +9,7 @@ Read `rules.md` next to this file first: it holds the shared rules, and names in
 Guide a rider from a fresh install to a profile, a goal and a first season plan in OpenAthlete. There are two yes moments: the profile files first, the season plan second. Each yes covers only what was shown just before it.
 
 ## Before you start
-- Look for `profile.md` and `fuel-products.md` in the project files (claude.ai) or the working folder (Claude Code). The empty versions are `profile-template.md` and `fuel-products-template.md` next to this file.
+- Look for `profile.md` and `fuel-products.md` in the project files (claude.ai) or the working folder (Claude Code). The empty versions are `profile-template.md` and `fuel-products-template.md` next to this file; the coach instruction for the project is `project-instructions.md`.
 - Pick where to start:
 
 - Also read what OpenAthlete already holds (`get_athlete_context`, and `get_calendar` from today to the A-race): an A-race, periods, planned sessions, notes. A rider may have planned before. What exists is the starting point: confirm it with the rider instead of asking again, and never create it a second time.
@@ -63,8 +63,8 @@ Never ask for a password, token or code in the chat. Recommend only OpenAthlete'
 1. Fill `profile.md` and `fuel-products.md` with the headings of the two templates, unchanged and in the same order, so the other skills find each section. Values from data name their source and date. Put the rider's language and other wishes under "Preferences".
 2. Show both files in full and ask for a yes.
 3. After yes:
-   - claude.ai: create both as files the rider can download (with the file tools when available, otherwise as two code blocks to copy), and tell the rider to add them to the project files, replacing any older version.
-   - Claude Code: write them in the working folder. An existing file → ask before overwriting.
+   - claude.ai: create both as files the rider can download (with the file tools when available, otherwise as two code blocks to copy), and tell the rider to add them to the project files, replacing any older version. Then give the text below the line in `project-instructions.md` as one code block, to paste into the project's Instructions field: it lets the coach answer loose questions with the same rules.
+   - Claude Code: write them in the working folder, plus the text below the line in `project-instructions.md` as `CLAUDE.md`. An existing file → ask before overwriting.
 4. The chat is already long → suggest a new chat in the same project with "Continue my intake": phase 4 starts from the saved profile.
 
 ## Phase 4: Baseline (no write)

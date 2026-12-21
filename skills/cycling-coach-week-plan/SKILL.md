@@ -18,7 +18,7 @@ Plan or adjust one Monday–Sunday week inside the current period, propose it, a
 - Recovery data from any tracker arrives via OpenAthlete metrics. If the last 2 nights are missing, suggest running the recovery sync first (with WHOOP: `cycling-coach-whoop-sync`); see *Where things live*.
 
 ## Steps
-1. **Pick the week.** Default: the Monday–Sunday week after the current one (on a Monday too: "next week" is the week starting next Monday). If the rider names another week, use that one; say which week you took.
+1. **Pick the week.** One named session or day ("make tomorrow lighter") → change only that one: read the week around it for load and recovery, propose the single change with the week total before and after, and skip the full week table. Default: the Monday–Sunday week after the current one (on a Monday too: "next week" is the week starting next Monday). If the rider names another week, use that one; say which week you took.
 2. **Fill gaps in the profile.** A "Time" or "Equipment" item missing: use the sessions already planned and the period description, and state the assumption. Rest days and long-ride days always come from "Time", never from a fixed day; with no source at all, ask the rider for them in one question.
 3. **Read what exists.** Read every planned session with `get_session`, every step including steps inside repeats; skip none. If the week already has sessions, adjust rather than replan. Keep sessions the rider planned or moved themselves. A step with more than one target: propose power or HR as the target and put the other in the step note.
 4. **Review the last 14 days.** Compare ridden vs planned. Read the last "Weekly review" note first; its decisions hold (see *Memory between chats*).

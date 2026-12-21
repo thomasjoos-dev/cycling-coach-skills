@@ -8,6 +8,10 @@ for dir in skills/cycling-coach-*/; do
 done
 cp templates/profile.md skills/cycling-coach-intake/profile-template.md
 cp templates/fuel-products.md skills/cycling-coach-intake/fuel-products-template.md
+cp templates/project-instructions.md skills/cycling-coach-intake/project-instructions.md
+# The project instruction must not repeat the shared rules: one source for each rule.
+dup=$(sed '1,/^---$/d' templates/project-instructions.md | grep -v '^\s*$' | grep -F -x -f - rules.md || true)
+[ -z "$dup" ] || { echo "project-instructions.md repeats lines of rules.md:" >&2; echo "$dup" >&2; exit 1; }
 for dir in skills/cycling-coach-*/; do
   cmp -s rules.md "$dir/rules.md" || { echo "rules.md out of sync in $dir" >&2; exit 1; }
 done

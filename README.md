@@ -1,12 +1,13 @@
 # cycling-coach-skills
 
-Nine Claude skills for a cyclist who coaches themself on [OpenAthlete](https://openathlete.org). Claude does the reading, the sums and the first draft. Every decision about your training stays yours: the skills propose, and they write to your calendar only after you say yes.
+Ten Claude skills for a cyclist who coaches themself on [OpenAthlete](https://openathlete.org). Claude does the reading, the sums and the first draft. Every decision about your training stays yours: the skills propose, and they write to your calendar only after you say yes.
 
 ## The skills
 
 | Skill | What it does | Writes to OpenAthlete |
 |---|---|---|
 | `cycling-coach-intake` | Start here. Checks your connections, asks what the data cannot tell, writes your profile files, then runs the baseline and proposes a first season plan | Your goal, periods and first sessions, after two yeses |
+| `cycling-coach-ask` | Answers loose questions with your data: ride hard today?, what does a number mean, how much did I ride, what now when ill | Nothing |
 | `cycling-coach-season-plan` | Sets up a season toward a goal, checks whether the build-up is on schedule, fills a period with key sessions | Periods and sessions, after your yes |
 | `cycling-coach-week-plan` | Builds or reworks one week inside the current period, from load and recovery | Sessions, after your yes |
 | `cycling-coach-fuel-plan` | Turns planned rides into an eat-and-drink schedule from your own products, logs what you ate, plans multi-day blocks | Fuel text on a session or ride, after your yes |
@@ -37,7 +38,7 @@ You do not fill in any files by hand. The intake asks what your data cannot tell
 2. Add the OpenAthlete connector: Customize → Connectors → Add custom connector, URL `https://api.openathlete.org/mcp`. Sign in on the OpenAthlete page and allow reading and writing.
 3. Create a project, start a chat in it and say "Help me get started".
 
-The intake checks your connections, asks about your goal and your week, saves your profile files (you add them to the project), runs a baseline assessment and proposes a first season plan. It writes nothing without your yes.
+The intake checks your connections, asks about your goal and your week, and gives you your profile files plus a short coach instruction: add the files to the project and paste the instruction into the project's Instructions field, so you can also just chat with your coach. Then it runs a baseline assessment and proposes a first season plan. It writes nothing without your yes.
 
 ## Setup in Claude Code
 
@@ -53,7 +54,7 @@ claude plugin install cycling-coach@cycling-coach-skills
 claude mcp add --transport http openathlete https://api.openathlete.org/mcp
 ```
 
-Then make an empty working folder, start Claude Code there, run `/mcp` to sign in to OpenAthlete, and say "Help me get started". The intake saves your profile files in that folder.
+Then make an empty working folder, start Claude Code there, run `/mcp` to sign in to OpenAthlete, and say "Help me get started". The intake saves your profile files and a `CLAUDE.md` with the coach instruction in that folder.
 
 ## Your data
 
