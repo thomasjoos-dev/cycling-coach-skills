@@ -17,6 +17,26 @@ Ten Claude skills for a cyclist who coaches themself on [OpenAthlete](https://op
 | `cycling-coach-athlete-assessment` | A baseline picture: what kind of rider you are, what stands between you and your goal, how far the data can be trusted | One note, after your yes |
 | `cycling-coach-whoop-sync` | Copies nightly recovery and sleep from WHOOP into OpenAthlete as metrics | Metrics, without asking (that is its job) |
 
+## How it fits together
+
+Two places, each with its own job:
+
+- **OpenAthlete is the record.** Your rides, plan, zones, load and recovery live there. Whatever device you use, the skills read its data from OpenAthlete.
+- **Claude is the assistant.** The skills hold the working method, `profile.md` and `fuel-products.md` hold what is personal to you, and the OpenAthlete connector lets Claude read and write. A new chat starts empty, so anything worth keeping is saved in OpenAthlete or in your files.
+
+Most skills follow the same loop: read from OpenAthlete, propose in the chat, wait for your yes, write back.
+
+| When | Skill |
+|---|---|
+| Once, at the start or with a new goal | `cycling-coach-intake` |
+| At season start and each quarter | `cycling-coach-athlete-assessment`, `cycling-coach-season-plan` |
+| Every week | `cycling-coach-training-review`, then `cycling-coach-week-plan` |
+| Before a ride | `cycling-coach-fuel-plan` |
+| After a ride | `cycling-coach-session-review` |
+| After a race or multi-day trip | `cycling-coach-race-debrief` |
+| Any time, for a loose question | `cycling-coach-ask` |
+| Every morning, only with a WHOOP band | `cycling-coach-whoop-sync` |
+
 ## For AI assistants
 
 If you are Claude (or another assistant) helping someone install this:
