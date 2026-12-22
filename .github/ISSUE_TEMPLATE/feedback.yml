@@ -1,0 +1,58 @@
+name: Skill feedback
+description: A wrong number, a rule that does not fit, or an unclear answer
+body:
+  - type: markdown
+    attributes:
+      value: "**Issues are public.** Do not paste your filled-in profile, heart rate, HRV, sleep, weight, test results or tokens. Replace real values with made-up ones."
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - cycling-coach-intake
+        - cycling-coach-ask
+        - cycling-coach-season-plan
+        - cycling-coach-week-plan
+        - cycling-coach-fuel-plan
+        - cycling-coach-session-review
+        - cycling-coach-training-review
+        - cycling-coach-race-debrief
+        - cycling-coach-athlete-assessment
+        - cycling-coach-whoop-sync
+        - Shared rules (rules.md)
+        - Installation or README
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did you use it?
+      options:
+        - claude.ai
+        - Claude Code
+        - Read only, not run
+    validations:
+      required: true
+  - type: textarea
+    id: asked
+    attributes:
+      label: What did you ask?
+  - type: textarea
+    id: answered
+    attributes:
+      label: What did the skill answer or do?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue contains no health data, filled-in profile or tokens.
+          required: true

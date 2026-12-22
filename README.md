@@ -76,9 +76,21 @@ Written by a self-coached cyclist for their own training on OpenAthlete, then ge
 
 This project is independent. It is not affiliated with or endorsed by OpenAthlete, WHOOP or Anthropic; their names are used only to say what the skills work with.
 
-## Feedback
+## Testing and reviewing
 
-Found a skill that gets a number wrong, or a rule that does not fit your riding? Open an [issue](https://github.com/thomasjoos-dev/cycling-coach-skills/issues) with what you asked, what the skill answered and what you expected.
+This is an early version, open for testing and review. So far one rider has tested it, on their own data.
+
+Known limits:
+- **Cycling only.** The skills have no rules for running or other sports. If you also run, check how a plan or review treats those sessions before you say yes: they may be ignored or counted as rides.
+- Most tests were dry runs. Writing to OpenAthlete is less tested, so read each proposal before you approve it.
+- Season planning has rough edges: a multi-day race is stored as one date, and the 10 % weekly growth limit can clash with the target hours of a period.
+
+Good places to start:
+1. Run the intake from an empty folder or project: "Help me get started".
+2. Ask for a week plan and a review of a recent ride, and check the figures against OpenAthlete.
+3. Read `rules.md`: every skill follows it, so a wrong rule there counts ten times.
+
+Found something? Open an [issue](https://github.com/thomasjoos-dev/cycling-coach-skills/issues/new/choose) with what you asked, what the skill answered and what you expected. Issues are public: leave out your filled-in profile and your health data. Pull requests are welcome; edit `rules.md` and `templates/` at the top level, then run `./build.sh`, because the copies inside `skills/` are generated.
 
 ## License
 

@@ -1,7 +1,7 @@
 {
   "name": "cycling-coach",
   "version": "0.2.0",
-  "description": "Eight skills that let Claude act as a training assistant for a self-coached cyclist on OpenAthlete: season and week planning, ride and training reviews, fuelling, race debriefs, a baseline assessment and an optional WHOOP recovery sync.",
+  "description": "Ten skills that let Claude act as a training assistant for a self-coached cyclist on OpenAthlete: a guided intake, quick questions, season and week planning, ride and training reviews, fuelling, race debriefs, a baseline assessment and an optional WHOOP recovery sync.",
   "author": { "name": "Thomas Joos" },
   "license": "Apache-2.0",
   "repository": "https://github.com/thomasjoos-dev/cycling-coach-skills",
