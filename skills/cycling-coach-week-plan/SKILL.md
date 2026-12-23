@@ -25,8 +25,8 @@ Plan or adjust one Monday–Sunday week inside the current period, propose it, a
 5. **Set the load.** Load and form come from `get_training_load`; never recompute. Keep weekly load within `recommendedLoad`; outside it, state why (a multi-day block can be such a reason, see *Hard days in a row*). `recommendedLoad` decides how much may be added, also when restarting after a break. After 3 build weeks, plan a lighter week (about −30 % hours) unless the period description says otherwise.
 6. **Check recovery.** The week starts more than 7 days from now → today's recovery says little about it: report it as provisional, plan normally and say the check must be repeated just before. Otherwise use *When to ease off*; `profile.md` "Recovery limits" override everything here. HRV 7-night check met → no intensity that week until it is back in range, and say so. Long HRV decline → report it and ask, per *When to ease off*; do not lower the week for it alone. A multi-day block in this week or starting within 2 days after it: do the check of *Hard days in a row*, item 5, and say the outcome, also when it is fine. Limit met → propose one of: a day less, shorter or lighter days, or moving the block within the week. Another week → `cycling-coach-season-plan`, mode C.
 7. **Protect test and race days.** Form at the start of a test or race day must be above −10. `get_training_load` gives no daily forecast and its week-end value includes the test itself, so estimate the morning of the test as: week-end TSB + 0.11 × the planned load from the test day to the end of that week (that load raises fatigue more than fitness; label it estimated and say OpenAthlete gives no daily value). Below −10 → remove volume on the 2 days before, and say whether the cut is likely enough; if not, propose moving the test or lightening the days before.
-8. **Distribute.** At most 2 sessions above zone 2 per week; a day of a multi-day block with efforts above zone 2 counts as one of them. Never two hard days in a row; the day after a long or hard ride is easy or rest. Only a multi-day block that the period description names is an exception: keep its days together and keep the two rest days before and after it, also across the week border (*Hard days in a row*). A block the rider asks for that is not in the period → say which goal it would serve and what it costs, and propose the period text with it.
-9. **Build the workouts.** Check `list_workout_templates` first and use a template when it fits. Choose blocks by period; a session the rider asks for takes priority. Follow *Workout targets*: power on every step, heart rate per part in the description; cadence in the step `notes`. A template with heart rate targets: convert it.
+8. **Distribute.** The mix in the period description decides which key sessions the week gets: middle or high (*Training mix*). At most 2 sessions above zone 2 per week; a day of a multi-day block with efforts above zone 2 counts as one of them. Never two hard days in a row; the day after a long or hard ride is easy or rest. Only a multi-day block that the period description names is an exception: keep its days together and keep the two rest days before and after it, also across the week border (*Hard days in a row*). A block the rider asks for that is not in the period → say which goal it would serve and what it costs, and propose the period text with it.
+9. **Build the workouts.** Check `list_workout_templates` first and use a template when it fits. Choose blocks by period and mix; a session the rider asks for takes priority. Follow *Workout targets*: power on every step, heart rate per part in the description; cadence in the step `notes`. A template with heart rate targets: convert it.
    - Never absolute watts from old tests. Watts in a text are calculated from the current FTP and say so ("about 200 W at FTP 250").
    - Easy indoor rides on a trainer that measures power: ERG mode, not on a route; state it in the description.
    - Outdoor: power too, with a wide range, because wind and gradients make it swing; ride on the average, not on every second. Efforts of 3 minutes or more on a steady climb or a quiet straight road.
@@ -39,14 +39,15 @@ Plan or adjust one Monday–Sunday week inside the current period, propose it, a
 |---|---|
 | Easy | 45–90 min, 60–70 % FTP |
 | Endurance (long) | 2–4 h, 55–75 % FTP |
-| Tempo | 3 × 8–12 min, 80 % FTP, 4 min rest |
-| Climbing tempo | 3–6 × 3–4 min, 87–90 % FTP, 3 min rest; later 2–3 × 10–20 min, 84–88 % |
+| Tempo (middle) | 3 × 8–12 min, 80 % FTP, 4 min rest |
+| Climbing tempo (middle) | 3–6 × 3–4 min, 87–90 % FTP, 3 min rest; later 2–3 × 10–20 min, 84–88 % |
+| Hard intervals (high) | 4 × 8 min, 103–108 % FTP, 3 min at 50–60 % between; not done in the last 8 weeks → start with 3 × 8. Even effort: the last one as strong as the first. Last one not held → 3 % lower next time. The % range is an estimate, so the first session shows whether it fits |
 | Cadence | 5 × 1 min high cadence inside an easy ride; cadence in the step note |
 | Threshold test | 20 min all-out on RPE 9, 95 % of the average = FTP |
 
 ## What the rider gets
 In order, short:
-1. One line: what this week must do within the period.
+1. One line: what this week must do within the period, and which mix it follows with the reason.
 2. Table: day | session | duration | power target (% FTP) | heart rate (bpm) | estimated load | new / changed / unchanged.
 3. Week total: hours and load vs `recommendedLoad`; predicted TSB on Sunday and on any test or race day.
 4. Changes to existing sessions, with the reason.
@@ -57,4 +58,4 @@ Label every figure per *Numbers*; missing recovery nights stay missing.
 ## Rules
 - Never plan through Strava or Garmin tools (*Changing the plan*).
 - Load outside `recommendedLoad` only with a stated reason.
-- Restart after a break: follow `recommendedLoad`.
+- Restart after a break: follow `recommendedLoad`; after illness or injury the first two weeks go per *Training mix*.

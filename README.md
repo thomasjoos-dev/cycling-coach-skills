@@ -42,6 +42,7 @@ Most skills follow the same loop: read from OpenAthlete, propose in the chat, wa
 - **On power.** Every step has a target in % of your FTP, indoors and outdoors, so targets move along when your FTP changes. All-out tests are the exception: those you ride on feel.
 - **With heart rate as a check.** The description of each session gives the heart rate zone in bpm per part of the ride, from your cycling zones in OpenAthlete, and says what to do when it does not match.
 - **No power meter?** Then heart rate becomes the target.
+- **The mix fits your goal.** Most riding is easy. The season plan decides how much tempo and how many harder intervals come on top, from your goal and how far away it is, and says why: more steady climbing tempo for a gran fondo, more short, hard work before a criterium. The training review shows whether you rode it that way.
 - **Hard days in a row only on purpose.** An ordinary week never has two hard days in a row. Preparing for a stage event or a training camp, the season plan can hold a multi-day block, sized to your level, with two rest days before and after it. A long one-day goal gets long single rides instead.
 
 ## For AI assistants

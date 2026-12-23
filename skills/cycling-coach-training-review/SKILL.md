@@ -38,7 +38,8 @@ Compare a window of training with the window before it, and carry the decisions 
    - Recovery score (optional): only if present, in the note on the `HRV_LAST_NIGHT_AVG` metric. Take the percentage that follows "Whoop ·", whatever word sits between them. None present → ignore that limit.
 4. **Calculate, for both windows:**
    - Plan adherence: sessions ridden / planned, hours ridden / planned. Per session: done, missed, changed.
-   - Intensity: time per power zone summed over rides, from `get_activity_streams` at 30 s with the OpenAthlete zones (HR zones when there is no power). Report the share Z1–Z2 vs Z3 and above. Group rides count as tempo, even if planned as easy.
+   - Intensity: share of riding time low, middle and high, with the limits of *Training mix*, summed over rides: `get_activity_streams` at 30 s, averaged per 5 minutes, so that short peaks and gusts do not count as middle or high. Use the FTP valid on the day of the ride (`get_metrics` `FTP_CYCLING`), not the numbered zones: riders have different zone sets. No power → heart rate, and say so. A planned interval counts as a whole by its average power, not per 5 minutes. A group ride counts as it was ridden; without power and heart rate it counts as middle, even if planned as easy.
+   - Ridden vs intended mix: the intended mix comes from the period description; none there → *Training mix*, named as an assumption. First compare the key sessions (middle and high: planned / ridden), then the shares. Pyramidal: more middle than high. Polarized: more high than middle. Window under 2 weeks, or up to about 5 hours a week → judge the key sessions only and leave the shares out of the table. In every window: more than about 10 % of an easy ride in middle or high → name that drift first. Mismatch → swap a coming key session for the missing type; never add a missed one on top.
    - Recovery: mean HRV and sleep of the window vs the baseline.
    - Load: from `get_training_load` only, never recomputed. Done load per week against that week's `recommendedLoad`: outside the range → name it. TSB < −20 → heavy (expected inside a planned multi-day block). TSB > +10 → fresh. CTL rise > 5 per week → fast build. A projected value is labelled as a projection.
    - Rides over 2 h: decoupling, first hour vs last hour, from `get_activity_streams` at 60 s. No power → no power-based decoupling.
@@ -51,8 +52,9 @@ Compare a window of training with the window before it, and carry the decisions 
 ## What the rider gets
 In this order, short:
 1. One line: the window in one sentence.
-2. Table: this window | previous | difference. Rows: hours, sessions ridden/planned, time Z3+, CTL, TSB, HRV, sleep.
+2. Table: this window | previous | difference. Rows: hours, sessions ridden/planned, low / middle / high (%) and key sessions middle / high (ridden/planned), CTL, TSB, HRV, sleep.
 3. 2 to 4 points that stand out, each with its reason.
+   One of these points says whether the ridden mix matched the intended one.
 4. 2 to 3 adjustments with their day, or "no adjustment".
 5. The proposed "Weekly review" note and, with adjustments, the session changes as a table; then one question asking for a yes.
 

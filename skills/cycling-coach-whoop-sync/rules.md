@@ -33,10 +33,41 @@ Every ride is worked out on power, indoors and outdoors. Heart rate goes in the 
    - Efforts under 3 minutes: no heart rate value. It lags too much; say to ride them on power.
    - Longer efforts: the value counts from about the third minute.
    - Warm-up, cool-down and the recovery between efforts: no zone of their own; heart rate drifts up or down there.
+   - Above the threshold zone there is often no upper limit: then only say that heart rate should reach that zone from about the third minute.
    - Say what to do: more than about 5 bpm above the top of the zone at the planned power → lower the power a little (about 5 %) and note it; below it → keep the power, do not chase the heart rate.
    - No heart rate zones for cycling → leave the line out and tell the rider which zones are missing.
 3. **Exceptions.** The all-out part of a test: RPE as target, because a fixed power would steer the result; the other steps stay on power. No power meter on that bike or trainer ("Equipment" in `profile.md`): the heart rate zone is the target, with RPE for efforts under 3 minutes, warm-up, recovery and cool-down; say so. "Lower the power" then becomes "ease off", and ERG mode does not apply.
 4. Power meter but no FTP → plan an FTP test first, with RPE targets until there is a value.
+
+## Training mix
+How the riding time is divided over three intensities. The coach picks the mix; the rider does not have to know the names.
+
+| Part | % of FTP | Without power |
+|---|---|---|
+| Low | up to 75 % | up to the top of the endurance heart rate zone |
+| Middle | above 75 to 100 %: tempo, climbing tempo, threshold | tempo and threshold zones |
+| High | above 100 %, efforts of several minutes | above the threshold zone |
+
+"Above zone 2" in these skills means above low. Surges shorter than that and sprints do not make a session high.
+
+- **Pyramidal:** mostly low, some middle, a little high. Key sessions in a week: 1 middle, 1 high. The middle session holds more minutes of work than the high one: middle still short → fewer repetitions in the high one.
+- **Polarized:** mostly low, hardly any middle, the rest high. Key sessions in a week: 2 high, together at most about 65 minutes of high work. The first two weeks 3 × 8 min each, then grow.
+
+Choose for the goal the period works toward; the first row that fits counts:
+
+| Situation | Mix |
+|---|---|
+| Unexpected break of 5 days or more (illness, injury) | First week back: about 30 % fewer hours than the normal week, or `recommendedLoad` when that is lower, all easy. Second week: at most 1 high session, 3 × 8 min. From the third week the rows below; polarized then starts at its first two weeks. A dress rehearsal in the first two weeks moves later or is dropped. Still symptoms → no training plan, first recover |
+| A limit in *When to ease off* met, or a restart period for another reason | No high session. *When to ease off* and the week plan can take out more |
+| Criterium, cyclo-cross or another short race, last weeks before it: 8 when the plan has hard intervals in the weeks before that, otherwise 6 | Polarized, from that date on |
+| Everything else: base, gran fondo, mountains, multi-day goal, long time trial, goal unknown | Pyramidal. For a goal with long climbs, climbing tempo stays in until the taper |
+
+- **Up to about 5 hours a week:** same choice of key sessions, the rest easy. Give no target percentages: with so few hours the share of middle and high is higher by itself.
+- **Limits stay.** The first two rows of the table always hold, whatever mix or key sessions the period description or the rider names. At most 2 sessions above zone 2 per week, *Hard days in a row* and *When to ease off* go before the mix. Room for only one key session → the one closest to what the goal asks. A lighter week keeps the mix with fewer repetitions. In the taper climbing tempo drops out and the high sessions of the mix stay, with half the repetitions; in race week 1, and the race takes the place of the other.
+- **What takes a place.** Efforts at the end of a long ride take the place of the middle session. A test, or a group ride with repeated efforts of several minutes above 100 %, takes the place of the high session. Never on top.
+- **Where it is stored:** in the period description, with the reason in one sentence. A change inside a period gets its date. No mix there → use the table, say it is an assumption, and propose adding it with `update_period`. Key sessions named in the description go before the table, the limits above excepted.
+- **The rider wants another mix** → follow it within the limits above, say once what it costs for the goal, and propose storing it in the period description. It goes before the table and the description.
+- **Basis:** research finds no overall winner between the two. Which goal gets which mix is this coach's own estimate; say so when the rider asks.
 
 ## Hard days in a row
 **Default:** never two hard days in a row. Hard = work above zone 2, or a ride clearly longer than the rider's normal ride. This holds for every ordinary week and for a goal of one day, however long that day is.
