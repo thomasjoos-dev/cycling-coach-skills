@@ -24,7 +24,7 @@ Updated: [date]
 Leave empty to use the defaults in the shared rules.
 - HRV: [leave empty for the default: 7-night mean below your normal range, plus a note on a long decline]
 - Resting heart rate: [e.g. 5 bpm above baseline]
-- Recovery score (WHOOP or similar): [e.g. below 33 %, 2 days in a row]
+- Recovery score (WHOOP or similar): [e.g. below 33 % on 3 of the last 5 days]
 
 ## Time
 - Fixed week: [day: duration, indoor/outdoor]

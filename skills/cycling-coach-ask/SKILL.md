@@ -1,6 +1,6 @@
 ---
 name: cycling-coach-ask
-description: Answers a cyclist's quick, loose questions about their own training with their real data and the shared coaching rules - whether to ride or go hard today, what a number or term means (HRV, TSB, FTP), how much they rode, how they stand toward their goal, what to do when ill or tired. Use for any single question about the rider's recovery, form, load, rides or numbers that is not a planning or review task, e.g. "Can I go hard today?", "What does my HRV mean?", "How many hours did I ride this month?", "I have a cold, what now?", "Is my FTP enough for my goal?". Reads only; points to the right skill when the question is really a task.
+description: Answers a cyclist's quick, loose questions about their own training with their real data and the shared coaching rules - whether to ride or go hard today, what a number or term means (HRV, TSB, FTP), how much they rode, how they stand toward their goal, what to do when ill or tired. Use for any single question about the rider's recovery, form, load, rides or numbers that is not a planning or review task, e.g. "Can I go hard today?", "What does my HRV mean?", "How many hours did I ride this month?", "I have a cold, what now?", "Is my FTP enough for my goal?", "Why do I ride so much easy?". Reads only; points to the right skill when the question is really a task.
 license: Apache-2.0
 ---
 
@@ -18,6 +18,7 @@ Answer one question well: with the rider's own data, briefly, and in the way a c
 | Today | "Can I go hard today?", "Ride or rest?" | step 2 |
 | A number | "How many hours this month?", "My best 20 min?" | step 3 |
 | A term | "What is HRV?", "What does TSB −20 mean?" | step 4 |
+| The method | "Why only two hard sessions?", "Do I train polarized?" | step 4, item 5 |
 | Health | "I have a cold", "My knee hurts" | step 5 |
 | Toward the goal | "Is my FTP enough?", "Am I on track?" | step 6 |
 | A task in disguise | "Make tomorrow easier", "Plan my weekend", "How did my ride go?" | name the skill (week-plan, session-review, training-review, fuel-plan, race-debrief) and offer to run it. Do not do the task here |
@@ -27,7 +28,7 @@ Answer one question well: with the rider's own data, briefly, and in the way a c
 2. Last night missing (no value dated today) → say so; with a WHOOP band, suggest running `cycling-coach-whoop-sync` first.
 3. Apply *When to ease off* with the limits in `profile.md` (or the defaults), and the long-decline check.
 4. Weigh the plan too: what today's session and the current period ask for (a rest day, a restart, a test tomorrow) counts as much as the recovery values. Today or tomorrow is part of a multi-day block, or of the two rest days around it → follow *Hard days in a row*: heavy legs on day 2 are expected; a limit met before day 1 is a reason to postpone or shorten.
-5. Answer in this order: yes / lighter / rest, in one sentence; then the 2 to 4 values behind it (each labelled per *Numbers*); then, if lighter, what the lighter version would be (shorter, no intensity, or rest). Changing the session is a write: offer `cycling-coach-week-plan` to do it (or `cycling-coach-season-plan` when a block moves to another week), never on your own.
+5. Answer in this order: yes / lighter / rest, in one sentence; then the 2 to 4 values behind it (each labelled per *Numbers*); then, if lighter, what the lighter version would be: the mild step of *When to ease off* (an easy ride instead of hard intervals; tempo and a long ride stay), or shorter or rest when the rider feels bad. Changing the session is a write: offer `cycling-coach-week-plan` to do it (or `cycling-coach-season-plan` when a block moves to another week), never on your own.
 6. The rider's feeling counts. They feel bad while the numbers are fine, or the other way round → say both and let them choose.
 
 ## 3. A number
@@ -46,6 +47,7 @@ Give the number, its period and source, and one line on what it means for the ri
 2. Make it concrete with the rider's own latest value when there is one, labelled.
 3. Say how the coach uses it (for example: "a low HRV over 7 nights is a reason to ride lighter, one low night is not").
 4. No jargon without its explanation in the same sentence.
+5. The method behind the plan: say which mix the current period follows (its description, otherwise the table in *Training mix*), what that means for a normal week, why it fits the rider's goal, and what it rests on. Research and the coach's own estimate are named as such.
 
 ## 5. Health
 - No diagnosis and no medical advice. Say that clearly and briefly.
