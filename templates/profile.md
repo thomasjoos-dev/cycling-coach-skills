@@ -8,6 +8,7 @@ Updated: [date]
 
 ## Goal
 - A race or event: [name, dates, days, distance, elevation]
+- Other goals this season: [name, dates, days, distance, elevation: one line per goal, training camps too]
 - What counts most: [e.g. riding well several days in a row, one fast climb, a finish time]
 
 ## Starting point
@@ -34,7 +35,7 @@ Leave empty to use the defaults in the shared rules.
 - Head unit or watch: [ ]
 - Recovery tracker: [WHOOP, Oura, watch, none]
 - Indoor trainer and whether it measures power: [ ]
-- Outdoor power meter: [ ]
+- Outdoor power meter: [on which bikes, or none]
 - Bike(s) and gearing, if relevant for climbing: [ ]
 
 ## Season

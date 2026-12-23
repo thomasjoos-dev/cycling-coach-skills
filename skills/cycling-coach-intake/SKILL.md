@@ -10,10 +10,9 @@ Guide a rider from a fresh install to a profile, a goal and a first season plan 
 
 ## Before you start
 - Look for `profile.md` and `fuel-products.md` in the project files (claude.ai) or the working folder (Claude Code). The empty versions are `profile-template.md` and `fuel-products-template.md` next to this file; the coach instruction for the project is `project-instructions.md`.
-- Pick where to start:
-
 - Also read what OpenAthlete already holds (`get_athlete_context`, and `get_calendar` from today to the A-race): an A-race, periods, planned sessions, notes. A rider may have planned before. What exists is the starting point: confirm it with the rider instead of asking again, and never create it a second time.
 - Answer in the language the rider writes in until the profile says otherwise.
+- Then pick where to start:
 
 | What you find | Start at |
 |---|---|
@@ -38,11 +37,11 @@ Run the checks in order. Report one table: check | status | what to do. A blocki
    - Strava: rides come in; no workouts out.
    - Wahoo, Zwift: not supported directly. Route them through Strava, or upload FIT files.
 4. **History.** `get_training_volume` by year. Less than 2 years of data → offer once to bring older rides in (the assessment compares years); less than 3 months → recommend it. One way in, inside OpenAthlete: connect Strava (brings the full history), import from TrainingPeaks, or upload FIT, GPX or TCX files (up to 20 MB each). Garmin alone brings 30 days. Not blocking: the assessment says how far back it can look.
-5. **FTP and zones** from `get_athlete_context`. Missing → ask in phase 2; without a value the plan starts with a test.
+5. **FTP and zones** from `get_athlete_context`. Missing → ask in phase 2; without a value the plan starts with a test. Sessions are worked out on power with heart rate as a check (*Workout targets*), so also check that there are heart rate zones for cycling; missing → say so.
 6. **Recovery.** `get_metrics` `HRV_LAST_NIGHT_AVG` and `SLEEP_DURATION` over the last 14 days. None → by tracker:
    - Garmin: turn on "Import metrics" in OpenAthlete's Garmin connection.
    - COROS, Suunto, Polar, Apple Watch: sleep and HRV come with the connection.
-   - WHOOP: a WHOOP connector in Claude plus `cycling-coach-whoop-sync`. There is no official WHOOP connector: the rider picks one they trust. A second custom connector needs a paid Claude plan.
+   - WHOOP: a WHOOP connector in Claude plus `cycling-coach-whoop-sync`. There is no official WHOOP connector: the rider picks one they trust. A second custom connector needs a paid Claude plan. Once a first sync works, offer to let it run every day: `cycling-coach-whoop-sync`, *Run it every day*.
    - No tracker: fine. The skills then work without recovery signals and say so.
 
 Never ask for a password, token or code in the chat. Recommend only OpenAthlete's own connector; for any other connector, say it is third-party and the rider decides.
@@ -50,9 +49,9 @@ Never ask for a password, token or code in the chat. Recommend only OpenAthlete'
 ## Phase 2: Conversation
 1. Show what the data already says, in at most 6 lines: hours per week over the last 12 months, number of rides, FTP and its date, weight and its date, best 20 min (`get_records`), planned races, recovery source.
 2. Ask only what is missing, 2 to 3 questions at a time, in this order:
-   - **Goal:** the event or target, its date, distance, elevation and days; what counts most; why it matters.
+   - **Goals:** each event, training camp or target of the season, with its date, distance, elevation and number of days; which one comes first; what counts most; why it matters.
    - **Time:** hours per week that are realistic, fixed days, indoor or outdoor, rest days.
-   - **Equipment:** head unit or watch, power meter outdoors, trainer and whether it measures power.
+   - **Equipment:** head unit or watch, power meter outdoors (on which bikes), trainer and whether it measures power.
    - **Background:** training that worked before, injuries, health issues or breaks that still matter, earlier tests or lab values.
    - **Fuel:** products used on the bike with carbs per unit, bottle sizes and cage count, anything the stomach does not tolerate.
    - **Preferences:** the language to answer in, and anything else the coach should know.
@@ -71,11 +70,11 @@ Never ask for a password, token or code in the chat. Recommend only OpenAthlete'
 Follow `cycling-coach-athlete-assessment` with the new profile and goal. Show the rider only a summary of at most 6 lines: what kind of rider, the gap to the goal, what worked before, what data is missing, which tests are needed. Offer the full report, then go on whether or not the rider wants it. The "Assessment" note and the assessment's text for `profile.md` ("Durability", "Risks for the goal") wait for yes 2.
 
 ## Phase 5: First season plan (yes 2)
-1. No A-race and no periods yet → follow `cycling-coach-season-plan`, mode D (set up): the goal as A-race, periods up to the goal, lighter weeks and tests. Then mode B (fill a period) for the first 2 to 4 weeks only.
+1. No A-race and no periods yet → follow `cycling-coach-season-plan`, mode D (set up): the main goal as A-race, the other goals next to it, periods up to each goal, lighter weeks and tests. Then mode B (fill a period) for the first 2 to 4 weeks only.
 2. A season already in OpenAthlete → follow mode A (track) against the goal and the rider's answers, and propose only changes. Existing race, periods and sessions are never created again.
 3. Goal facts already in `profile.md` count as given: mode D confirms them and asks only what is still missing (other races, trips without a bike). Session names and descriptions in the rider's language.
 4. Later weeks come from `cycling-coach-week-plan` as the season runs.
-5. Show one proposal: the A-race, the period table, the sessions of the first weeks (new or changed), the "Assessment" note, the profile additions from phase 4, and new text for "Season" and "Tests this season" in `profile.md`. Say that saved sessions reach the rider's device.
+5. Show one proposal: the goals, the period table, the sessions of the first weeks (new or changed), the "Assessment" note, the profile additions from phase 4, and new text for "Season" and "Tests this season" in `profile.md`. Say that saved sessions reach the rider's device.
 6. After yes: write in this order, each as its skill describes it, skipping what already exists: race, periods, sessions, assessment note; then add the profile text to `profile.md` (Claude Code) or give the updated file (claude.ai). Then `get_calendar` and `get_training_load` to check what was saved, and report it.
 
 ## Close

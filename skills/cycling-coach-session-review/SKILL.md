@@ -24,7 +24,9 @@ Judge one completed ride against the purpose of its ride type and give a short v
 6. **Judge against purpose.**
    - Per block: within target, below or above, with the difference in W and %.
    - Intervals, fade: first vs last block, power and HR. Same power with HR 5 bpm or more higher → report it.
-   - Easy ride: time above the target's upper limit.
+   - Easy ride: time above the target's upper limit. Outdoors judge the average and the longer stretches (5 min or more), not short peaks on climbs.
+   - Heart rate against the "Heart rate:" line of the description, when there is one: efforts of 3 min or more, from the third minute. Power on target but heart rate well above the zone → report it with the figures. It never decides the outcome category on its own.
+   - A day inside a planned multi-day block: compare with the day before and say that tired legs were part of the plan.
    - Ride over 2 h: decoupling = power per heartbeat, first hour vs last hour. Under 5 % is good.
    - Fuel: only when the session description has a fuel plan and the note has a line starting with "Eaten:" (or the same label in the rider's language, e.g. "Gegeten:"; format set by `cycling-coach-fuel-plan`) → planned vs eaten in g/h. Otherwise skip fuel silently unless it matters.
    - Feel: RPE and note against the intended effort of the session.

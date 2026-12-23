@@ -1,6 +1,6 @@
 ---
 name: cycling-coach-season-plan
-description: Sets up a season toward a goal, tracks whether the build-up is on schedule, fills a period with key sessions week by week, and re-plans when illness, travel or missed weeks shift the season. Use for e.g. "Am I on schedule for my September gran fondo?", "Work out my build period in sessions", "I had the flu for six days", "Set up my season for a 3-day mountain event in July". Reads first; writes races, periods and sessions only after the rider says yes.
+description: Sets up a season toward one or more goals, tracks whether the build-up is on schedule, fills a period with key sessions week by week, and re-plans when illness, travel or missed weeks shift the season, or when a training block has to move. Use for e.g. "Am I on schedule for my September gran fondo?", "Work out my build period in sessions", "I had the flu for six days", "I have a training camp in Spain and a 250 km classic three weeks later", "Set up my season for a 3-day mountain event in July". Reads first; writes races, periods and sessions only after the rider says yes.
 license: Apache-2.0
 ---
 
@@ -15,7 +15,7 @@ Pick the mode from the request:
 |---|---|---|
 | A. Track | "Am I on schedule for my September gran fondo?" | The rider asks about progress |
 | B. Fill a period | "Work out my build period in sessions." "Plan the next block." | A period needs sessions |
-| C. Re-plan | "I had the flu for six days." "I'm travelling for work next week, no bike." | Illness, injury, travel or missed weeks |
+| C. Re-plan | "I had the flu for six days." "I'm travelling for work next week, no bike." | Illness, injury, travel, missed weeks, or a block that has to move |
 | D. Set up | "Set up my season for a 3-day mountain event in July." | No periods exist yet for that goal |
 
 Always read `get_athlete_context` (today, FTP, zones, form, races incl. A-race date and distance, all periods with descriptions) and `profile.md`: "Goal", "Starting point", "Time", "Equipment", "Season", "What works for me" (incl. recurring breaks), "Test history", "Durability", "Risks for the goal", "Tests this season". Weekdays, rest days and long-ride days come from "Time". Older history may come from Strava or Garmin Connect read tools, if connected.
@@ -26,12 +26,13 @@ Always read `get_athlete_context` (today, FTP, zones, form, races incl. A-race d
 3. Never change periods or the A-race silently.
 4. Claims like "this worked for you before" or "this is your fixed week": name the source (file, ride or test); without a source, label it as an assumption.
 5. Never plan through Strava or Garmin tools (*Changing the plan*).
+6. A season can hold several goals. Each goal has its own demand (one day or several in a row, distance, elevation, intensity) and its own preparation. What one goal needs is never copied to another: days in a row for a training camp, one long day for a 250 km classic.
 
 ## A. Track
 Read `get_training_load` from today or earlier (the forecast restarts at `from`; a later start gives other values) to race day: done, planned, `recommendedLoad`, CTL, TSB, prediction. Read `get_training_volume` per week (hours, km, elevation) and `get_calendar` per period (max 92 days per call; split longer ranges).
-1. Per running or past period: hours/week vs target (period description or profile); key sessions from the description (e.g. climbing tempo, long ride, back-to-back, test): planned / ridden / missed; longest ride and most elevation in one ride; did lighter weeks happen as planned?
+1. Per running or past period: hours/week vs target (period description or profile); key sessions from the description (e.g. climbing tempo, long ride, multi-day block, test): planned / ridden / missed; longest ride and most elevation in one ride; did lighter weeks happen as planned?
 2. Forward: weeks with no planned sessions until the race; predicted CTL and TSB at the end of the week before race day (no daily forecast exists; say so), only as far as planned. Next 3 weeks: name every week above its `recommendedLoad` and every TSB below −20 as a risk, with the figures.
-3. Race-specific gap: longest ride and hardest back-to-back vs one race day. Per-day distance and elevation of the A-race = total / number of days (distance, elevation and days from the race item in `get_calendar` or its period description; missing → ask).
+3. Gap per goal: longest ride vs one day of that goal; only for a multi-day goal also the hardest days in a row so far. A TSB below −20 inside a planned multi-day block is expected: name it as such. Per-day distance and elevation of the A-race = total / number of days (distance, elevation and days from the race item in `get_calendar` or its period description; missing → ask).
 
 **The rider gets:** one line (on schedule / ahead / behind + reason); a table per period: weeks | avg hours (target) | key sessions ridden/planned | longest ride | CTL start → end; 2 to 3 points that matter most for the race, each with an action; empty weeks to fill, in proposed order.
 
@@ -40,18 +41,18 @@ Read the period description, the previous period and current FTP.
 1. Period = the one the rider names, else the next empty one.
 2. Hours per the description; growth at most about 10 % per week; lighter weeks from the description (about −30 %).
 3. Weekly load within `recommendedLoad` for the nearest weeks. Beyond about 3 weeks `recommendedLoad` follows the planned load of the week before and is no real limit: use hours build-up and estimated session load, and say so.
-4. Per week: 2 key sessions (type from the description), 1 long ride, easy rides to fill the hours. Never two hard days in a row.
+4. Per week: 2 key sessions (type from the description), 1 long ride, easy rides to fill the hours. Never two hard days in a row, except a multi-day block named in the period description; dose, content and the two rest days on each side per *Hard days in a row*.
 5. Key sessions progress by more repetitions or longer, not harder, unless the description says otherwise.
-6. The long ride grows toward the distance and elevation of one race day.
+6. The long ride grows toward the distance and elevation of one day of the goal this period works toward. For a long one-day goal the work is in that single ride: longer, efforts late in the ride, eating as on the day. No days in a row for it.
 7. Tests from the description go on their date, with 2 easy days before.
 8. Standard tests in a build-up to a multi-day goal, even if not in the description: propose, never add silently.
    - FTP test at the start and mid-Build, always on the same device (indoor on the trainer).
-   - CP test: 3 min and 12 min all-out, same day or two consecutive days, indoor; gives CP and W′ (reserve for surges); can combine with an FTP test.
+   - CP test: 3 min and 12 min all-out on the same day with about 30 min easy between, indoor; gives CP and W′ (reserve for surges); can combine with an FTP test.
    - Durability test in Build: week 1 a 5-min test fresh; week 2 the same test after 2,000–2,500 kJ easy riding; less than 5 % loss is strong; fits in a long ride, no extra day.
 9. Over-unders (e.g. 2 min just below threshold, 30 s above) only in the last 6 weeks before the race; short and sparse; on a day the rider is fresh.
 10. Priority: long efforts just below threshold and durability over short peaks.
-11. Workout steps per *Changing the plan* (one main target, % FTP or HR zone; second target in the step note). Easy indoor: ERG mode in the description. Outdoor: HR as target, power as ceiling in the note.
-12. Session description: why, how it should feel; food and drink in one short line only (detail later from `cycling-coach-fuel-plan` per week). Same language as existing sessions.
+11. Workout steps per *Workout targets*: % FTP on every step, indoors and outdoors, heart rate per part in the description. Easy indoor: ERG mode in the description. All-out tests: not in ERG mode.
+12. Session description: why, how it should feel, the "Heart rate:" line; food and drink in one short line only (detail later from `cycling-coach-fuel-plan` per week). Same language as existing sessions.
 
 **The rider gets:** per week: week | hours | key session 1 | key session 2 | long ride | lighter?; on request, one week's sessions in detail.
 
@@ -64,36 +65,44 @@ Read the period description, the previous period and current FTP.
 4. A planned rest week after a heavy block (e.g. holiday after a dress rehearsal) is itself the recovery; the week after may be a key week.
 5. Missed weeks without a period (simply not ridden): do not catch up by stacking later; shift the build-up and state what no longer fits before the race.
 6. Changing a period date: `update_period` only after yes; state which periods shift.
+7. Moving or shortening a multi-day block (recovery not in order, bad weather, work): show 2 options at most, for example a day less or shorter days now (a two-day block: shorter days), or the same block a week later. Per option: the two rest days on each side, the weeks left before its goal, and what it does to the next goal. The block no longer fits with its rest days → propose to drop it and say what stays untrained.
 
-**The rider gets:** the proposed period and the affected sessions with move / lighten / drop.
+**The rider gets:** the proposed period or block and the affected sessions with move / lighten / drop.
 
 ## D. Set up
 Read `get_training_volume` per month for the last 12 months, `get_activities` for the last 12 weeks, and `get_training_load`.
-1. Goal = the A-race from `get_athlete_context`. Not there: ask name, date, distance, elevation, number of days; propose creating it (`plan_sessions`, type race, priority A). Also ask for B-races and trips or holidays without a bike in the run-up.
+1. Goals = the races in `get_athlete_context` and the goals in `profile.md`. Per goal: name, date, distance, elevation, number of days, priority. Something missing → ask. Always ask once whether there are more goals (races, training camps, trips) and holidays without a bike. Propose creating what is missing: a race via `plan_sessions` (type race, priority A for the main goal, B or C for the others), a training camp as its own period (kind training).
 2. Starting point: monthly volume last 12 months; last 12 weeks: longest ride, most elevation, whether structure remained; CTL and form today; FTP and date of the last test.
 3. FTP test older than 8 weeks or uncertain: test in the first week.
-4. Goal demands: distance and elevation per day, consecutive days, terrain, altitude. The biggest gap between starting point and one race day sets the focus.
-5. Periods, counting back from race day:
+4. Demands per goal, in one table: distance and elevation per day, consecutive days, terrain, intensity, altitude. The biggest gap between starting point and one day of that goal sets the focus of the weeks before it. Consecutive days = 1 → no multi-day block for that goal. A multi-day goal of any priority (a training camp too) → one or more multi-day blocks before it when time allows, sized per *Hard days in a row*.
+5. Order the goals by date and look at the time between two goals:
+   - After a multi-day goal or camp: two rest days, then an easy week if it was clearly heavier than the rider's normal week. Only then specific work for the next goal. When the taper of the next goal starts inside that week, the two merge: no specific work is squeezed in between.
+   - A camp or multi-day event before a later goal counts as load toward it: do not plan a multi-day block on top.
+   - The dress rehearsal of the later goal falls in a camp or its rest days → ride it before those rest days, or make one camp day the long day. Say which you chose.
+   - Too little time for recovery and specific preparation both → say so. Recommend from the priorities the rider gave, show the alternative, and let them decide.
+   - Reachable level: with growth of about 10 % per week, compare the longest ride and hours the rider can reach before the goal with what one day of it asks. Clearly short → say so with both figures and give the options (a shorter distance, a later goal, or going with that risk). Never plan a jump to close the gap.
+   - A camp or event with fixed days is what it is: the 10 % limit does not apply to that week. Show its hours next to a normal week, and offer shorter or easier days inside it when the difference is large.
+6. Periods, counting back from each goal (taper only for the main goal); between two goals use only the periods that fit:
 
 | Period | Rule |
 |---|---|
-| Taper | 10 to 14 days, volume −40 to −60 %, short efforts stay |
-| Dress rehearsal (multi-day goal) | 3 to 4 weeks before the race, 2 to 3 long days in a row, food and recovery as on the trip |
-| Build | 6 to 8 weeks, goal-specific (climbing tempo, efforts at the end of long rides, back-to-back weekends), test in the middle |
+| Taper (main goal) | 10 to 14 days, volume −40 to −60 % against the rider's normal weeks (not against a camp week), short efforts stay |
+| Dress rehearsal | 3 to 4 weeks before the goal. Multi-day goal: a multi-day block, food and recovery as on the trip. One-day goal: the longest ride the build-up allows, with the terrain and food of the day itself |
+| Build | 6 to 8 weeks, specific to the goal it leads to (climbing tempo, efforts at the end of long rides; multi-day blocks only for a multi-day goal), test in the middle |
 | Base | What remains, at least 4 weeks: build hours, long easy ride, short quality |
 | Restart | 1 to 2 weeks if coming from a break (low CTL, few hours last month) |
 | Lighter week | Every 3 to 4 weeks (about −30 %) |
 | Trips and holidays | Their own period (kind travel) |
 
-6. Hours/week grow toward the profile target, at most about 10 % per week.
-7. After a break (last 4 weeks much lower than the months before): do not start from that low figure; follow `recommendedLoad` for the first 2 to 3 weeks (it accounts for remaining fitness), then continue at 10 %.
-8. Too few weeks: state what gets cut (usually part of Base) and what that costs.
-9. Existing periods in the same months: never overwrite silently; show them next to the proposal and ask: keep, adjust (`update_period`) or replace (`delete_period`, only after yes).
-10. Write each period description on creation in the same form as the proposal: hours/week, key sessions with intensity in % of threshold, lighter weeks, tests. Mode B works from this description later.
+7. Hours/week grow toward the profile target, at most about 10 % per week.
+8. After a break (last 4 weeks much lower than the months before): do not start from that low figure; follow `recommendedLoad` for the first 2 to 3 weeks (it accounts for remaining fitness), then continue at 10 %.
+9. Too few weeks: state what gets cut (usually part of Base) and what that costs.
+10. Existing periods in the same months: never overwrite silently; show them next to the proposal and ask: keep, adjust (`update_period`) or replace (`delete_period`, only after yes).
+11. Write each period description on creation in the same form as the proposal: the goal it works toward, hours/week, key sessions with intensity in % of threshold, lighter weeks, tests, and each multi-day block with its dates, dose and stimulus. Mode B works from this description later.
 
-**The rider gets:** a table: period | from–to | weeks | hours/week | focus | key sessions | lighter weeks | tests; below it 2 to 3 lines on why this split and which assumptions were made.
+**The rider gets:** the table of goals with their demands; then a table: period | for which goal | from–to | weeks | hours/week | focus | key sessions | lighter weeks | tests; below it 2 to 3 lines on why this split and which assumptions were made.
 
-**After yes:** A-race via `plan_sessions` (type race, priority A); `create_period` per period (kind training or travel); `update_period` / `delete_period` for existing ones; then `get_athlete_context` to verify, and propose filling the first period (mode B).
+**After yes:** races via `plan_sessions` (type race, with their priority); `create_period` per period (kind training or travel); `update_period` / `delete_period` for existing ones; then `get_athlete_context` to verify, and propose filling the first period (mode B).
 
 ## Rules
 - Every write follows *Propose, then wait*; sessions reach the rider's device once they fall inside the upcoming sync window.

@@ -20,33 +20,34 @@ Plan or adjust one Monday–Sunday week inside the current period, propose it, a
 ## Steps
 1. **Pick the week.** One named session or day ("make tomorrow lighter") → change only that one: read the week around it for load and recovery, propose the single change with the week total before and after, and skip the full week table. Default: the Monday–Sunday week after the current one (on a Monday too: "next week" is the week starting next Monday). If the rider names another week, use that one; say which week you took.
 2. **Fill gaps in the profile.** A "Time" or "Equipment" item missing: use the sessions already planned and the period description, and state the assumption. Rest days and long-ride days always come from "Time", never from a fixed day; with no source at all, ask the rider for them in one question.
-3. **Read what exists.** Read every planned session with `get_session`, every step including steps inside repeats; skip none. If the week already has sessions, adjust rather than replan. Keep sessions the rider planned or moved themselves. A step with more than one target: propose power or HR as the target and put the other in the step note.
+3. **Read what exists.** Read every planned session with `get_session`, every step including steps inside repeats; skip none. If the week already has sessions, adjust rather than replan. Keep sessions the rider planned or moved themselves. A step with more than one target, or with heart rate as target while that bike or trainer has a power meter: propose the power target and move heart rate to the description, per *Workout targets*.
 4. **Review the last 14 days.** Compare ridden vs planned. Read the last "Weekly review" note first; its decisions hold (see *Memory between chats*).
-5. **Set the load.** Load and form come from `get_training_load`; never recompute. Keep weekly load within `recommendedLoad`; outside it, state why. `recommendedLoad` decides how much may be added, also when restarting after a break. After 3 build weeks, plan a lighter week (about −30 % hours) unless the period description says otherwise.
-6. **Check recovery.** Use *When to ease off*; `profile.md` "Recovery limits" override everything here. HRV 7-night check met → no intensity that week until it is back in range, and say so. Long HRV decline → report it and ask, per *When to ease off*; do not lower the week for it alone.
+5. **Set the load.** Load and form come from `get_training_load`; never recompute. Keep weekly load within `recommendedLoad`; outside it, state why (a multi-day block can be such a reason, see *Hard days in a row*). `recommendedLoad` decides how much may be added, also when restarting after a break. After 3 build weeks, plan a lighter week (about −30 % hours) unless the period description says otherwise.
+6. **Check recovery.** The week starts more than 7 days from now → today's recovery says little about it: report it as provisional, plan normally and say the check must be repeated just before. Otherwise use *When to ease off*; `profile.md` "Recovery limits" override everything here. HRV 7-night check met → no intensity that week until it is back in range, and say so. Long HRV decline → report it and ask, per *When to ease off*; do not lower the week for it alone. A multi-day block in this week or starting within 2 days after it: do the check of *Hard days in a row*, item 5, and say the outcome, also when it is fine. Limit met → propose one of: a day less, shorter or lighter days, or moving the block within the week. Another week → `cycling-coach-season-plan`, mode C.
 7. **Protect test and race days.** Form at the start of a test or race day must be above −10. `get_training_load` gives no daily forecast and its week-end value includes the test itself, so estimate the morning of the test as: week-end TSB + 0.11 × the planned load from the test day to the end of that week (that load raises fatigue more than fitness; label it estimated and say OpenAthlete gives no daily value). Below −10 → remove volume on the 2 days before, and say whether the cut is likely enough; if not, propose moving the test or lightening the days before.
-8. **Distribute.** At most 2 sessions above zone 2 per week. Never two hard days in a row. The day after a long or hard ride is easy or rest.
-9. **Build the workouts.** Check `list_workout_templates` first and use a template when it fits. Choose blocks by period; a session the rider asks for takes priority. Follow *Changing the plan* (one main target per step, second target such as cadence or HR ceiling in the step `notes`).
-   - Targets from the `get_athlete_context` zones: `zoneId` or `percent_of` FTP; never absolute watts from old tests.
-   - Easy indoor rides: trainer in ERG mode, not on a route; state it in the description.
-   - Outdoor: target on HR (zone 2 from the zones), power as ceiling in the note; wind and gradients make watts unreliable as a floor.
-10. **Write the descriptions.** Short: why this session, how it should feel, drink and food. Drink: 500 ml per hour indoor, fan on. Food: nothing under 75 min; above that 30–60 g carbs per hour (until `cycling-coach-fuel-plan` makes a specific plan). Same language as the existing sessions in the calendar.
+8. **Distribute.** At most 2 sessions above zone 2 per week; a day of a multi-day block with efforts above zone 2 counts as one of them. Never two hard days in a row; the day after a long or hard ride is easy or rest. Only a multi-day block that the period description names is an exception: keep its days together and keep the two rest days before and after it, also across the week border (*Hard days in a row*). A block the rider asks for that is not in the period → say which goal it would serve and what it costs, and propose the period text with it.
+9. **Build the workouts.** Check `list_workout_templates` first and use a template when it fits. Choose blocks by period; a session the rider asks for takes priority. Follow *Workout targets*: power on every step, heart rate per part in the description; cadence in the step `notes`. A template with heart rate targets: convert it.
+   - Never absolute watts from old tests. Watts in a text are calculated from the current FTP and say so ("about 200 W at FTP 250").
+   - Easy indoor rides on a trainer that measures power: ERG mode, not on a route; state it in the description.
+   - Outdoor: power too, with a wide range, because wind and gradients make it swing; ride on the average, not on every second. Efforts of 3 minutes or more on a steady climb or a quiet straight road.
+   - All-out tests: not in ERG mode, so the rider sets the power.
+10. **Write the descriptions.** Short: why this session, how it should feel, the "Heart rate:" line (*Workout targets*), drink and food. Drink: 500 ml per hour indoor, fan on. Food: nothing under 75 min; above that 30–60 g carbs per hour (until `cycling-coach-fuel-plan` makes a specific plan). Same language as the existing sessions in the calendar.
 11. **Propose, then write.** Follow *Propose, then wait*; a saved session reaches the rider's device at once. Change existing: `update_session`. Move: `move_sessions`. New: `plan_sessions` (`workoutSteps`, `rpe`, `description`). Delete nothing that was not in the proposal. Afterwards run `get_calendar` for the week to verify and report in one line what was written.
 
 ## Building blocks
 | Type | Workout |
 |---|---|
 | Easy | 45–90 min, 60–70 % FTP |
-| Endurance (long) | 2–4 h, zone 2 on HR, ceiling ~75 % FTP |
+| Endurance (long) | 2–4 h, 55–75 % FTP |
 | Tempo | 3 × 8–12 min, 80 % FTP, 4 min rest |
 | Climbing tempo | 3–6 × 3–4 min, 87–90 % FTP, 3 min rest; later 2–3 × 10–20 min, 84–88 % |
 | Cadence | 5 × 1 min high cadence inside an easy ride; cadence in the step note |
-| Threshold test | 20 min, 95 % of the average = FTP |
+| Threshold test | 20 min all-out on RPE 9, 95 % of the average = FTP |
 
 ## What the rider gets
 In order, short:
 1. One line: what this week must do within the period.
-2. Table: day | session | duration | target | estimated load | new / changed / unchanged.
+2. Table: day | session | duration | power target (% FTP) | heart rate (bpm) | estimated load | new / changed / unchanged.
 3. Week total: hours and load vs `recommendedLoad`; predicted TSB on Sunday and on any test or race day.
 4. Changes to existing sessions, with the reason.
 5. Assumptions made (e.g. rest day not filled in, which day was assumed).

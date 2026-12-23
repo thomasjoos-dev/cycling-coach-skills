@@ -23,11 +23,11 @@ Answer one question well: with the rider's own data, briefly, and in the way a c
 | A task in disguise | "Make tomorrow easier", "Plan my weekend", "How did my ride go?" | name the skill (week-plan, session-review, training-review, fuel-plan, race-debrief) and offer to run it. Do not do the task here |
 
 ## 2. Today
-1. Fetch: `get_calendar` for today and tomorrow (what is planned), `get_metrics` `HRV_LAST_NIGHT_AVG`, `HR_REST` and `SLEEP_DURATION` over the last 90 nights, `get_training_load` for the last 7 days and today's form.
+1. Fetch: `get_calendar` from 2 days back to 3 days ahead (what is planned, and whether a multi-day block is near), `get_metrics` `HRV_LAST_NIGHT_AVG`, `HR_REST` and `SLEEP_DURATION` over the last 90 nights, `get_training_load` for the last 7 days and today's form.
 2. Last night missing (no value dated today) → say so; with a WHOOP band, suggest running `cycling-coach-whoop-sync` first.
 3. Apply *When to ease off* with the limits in `profile.md` (or the defaults), and the long-decline check.
-4. Weigh the plan too: what today's session and the current period ask for (a rest day, a restart, a test tomorrow) counts as much as the recovery values.
-5. Answer in this order: yes / lighter / rest, in one sentence; then the 2 to 4 values behind it (each labelled per *Numbers*); then, if lighter, what the lighter version would be (shorter, no intensity, or rest). Changing the session is a write: offer `cycling-coach-week-plan` to do it, never on your own.
+4. Weigh the plan too: what today's session and the current period ask for (a rest day, a restart, a test tomorrow) counts as much as the recovery values. Today or tomorrow is part of a multi-day block, or of the two rest days around it → follow *Hard days in a row*: heavy legs on day 2 are expected; a limit met before day 1 is a reason to postpone or shorten.
+5. Answer in this order: yes / lighter / rest, in one sentence; then the 2 to 4 values behind it (each labelled per *Numbers*); then, if lighter, what the lighter version would be (shorter, no intensity, or rest). Changing the session is a write: offer `cycling-coach-week-plan` to do it (or `cycling-coach-season-plan` when a block moves to another week), never on your own.
 6. The rider's feeling counts. They feel bad while the numbers are fine, or the other way round → say both and let them choose.
 
 ## 3. A number

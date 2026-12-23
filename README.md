@@ -8,14 +8,14 @@ Ten Claude skills for a cyclist who coaches themself on [OpenAthlete](https://op
 |---|---|---|
 | `cycling-coach-intake` | Start here. Checks your connections, asks what the data cannot tell, writes your profile files, then runs the baseline and proposes a first season plan | Your goal, periods and first sessions, after two yeses |
 | `cycling-coach-ask` | Answers loose questions with your data: ride hard today?, what does a number mean, how much did I ride, what now when ill | Nothing |
-| `cycling-coach-season-plan` | Sets up a season toward a goal, checks whether the build-up is on schedule, fills a period with key sessions | Periods and sessions, after your yes |
+| `cycling-coach-season-plan` | Sets up a season toward one or more goals, checks whether the build-up is on schedule, fills a period with key sessions | Periods and sessions, after your yes |
 | `cycling-coach-week-plan` | Builds or reworks one week inside the current period, from load and recovery | Sessions, after your yes |
 | `cycling-coach-fuel-plan` | Turns planned rides into an eat-and-drink schedule from your own products, logs what you ate, plans multi-day blocks | Fuel text on a session or ride, after your yes |
 | `cycling-coach-session-review` | Judges one finished ride against what it was meant to train | Nothing |
 | `cycling-coach-training-review` | Compares a recent stretch with the stretch before: adherence, intensity, load, recovery | A review note and any session changes, after your yes |
 | `cycling-coach-race-debrief` | Looks back on a race or multi-day trip, day by day | One note, after your yes |
 | `cycling-coach-athlete-assessment` | A baseline picture: what kind of rider you are, what stands between you and your goal, how far the data can be trusted | One note, after your yes |
-| `cycling-coach-whoop-sync` | Copies nightly recovery and sleep from WHOOP into OpenAthlete as metrics | Metrics, without asking (that is its job) |
+| `cycling-coach-whoop-sync` | Copies nightly recovery and sleep from WHOOP into OpenAthlete as metrics, every day on its own once you schedule it | Metrics, without asking (that is its job) |
 
 ## How it fits together
 
@@ -36,6 +36,13 @@ Most skills follow the same loop: read from OpenAthlete, propose in the chat, wa
 | After a race or multi-day trip | `cycling-coach-race-debrief` |
 | Any time, for a loose question | `cycling-coach-ask` |
 | Every morning, only with a WHOOP band | `cycling-coach-whoop-sync` |
+
+## How sessions are built
+
+- **On power.** Every step has a target in % of your FTP, indoors and outdoors, so targets move along when your FTP changes. All-out tests are the exception: those you ride on feel.
+- **With heart rate as a check.** The description of each session gives the heart rate zone in bpm per part of the ride, from your cycling zones in OpenAthlete, and says what to do when it does not match.
+- **No power meter?** Then heart rate becomes the target.
+- **Hard days in a row only on purpose.** An ordinary week never has two hard days in a row. Preparing for a stage event or a training camp, the season plan can hold a multi-day block, sized to your level, with two rest days before and after it. A long one-day goal gets long single rides instead.
 
 ## For AI assistants
 
@@ -59,6 +66,28 @@ You do not fill in any files by hand. The intake asks what your data cannot tell
 3. Create a project, start a chat in it and say "Help me get started".
 
 The intake checks your connections, asks about your goal and your week, and gives you your profile files plus a short coach instruction: add the files to the project and paste the instruction into the project's Instructions field, so you can also just chat with your coach. Then it runs a baseline assessment and proposes a first season plan. It writes nothing without your yes.
+
+## WHOOP every day
+
+With a WHOOP band you let `cycling-coach-whoop-sync` run by itself, so last night's recovery is in OpenAthlete each morning. You need a paid Claude plan, the skill installed, and OpenAthlete and WHOOP both added as connectors in claude.ai (Customize → Connectors).
+
+1. Say "Sync my WHOOP data" once in a chat and check in OpenAthlete that your nights are there.
+2. In the Claude app or claude.ai, open **Scheduled** in the left sidebar, choose New task and set it up manually. In Claude Code, use `/schedule`.
+3. Choose daily, at a time when WHOOP has normally processed your night, for example 10:00. Add no folder and do not limit it to your computer: then it runs in the cloud, also with your computer off.
+4. Paste this instruction:
+
+```text
+Run the cycling-coach-whoop-sync skill: read its rules.md first and follow its steps exactly.
+Write only with log_metrics in OpenAthlete, and only the metric types the skill lists. Change nothing else and send no messages.
+Skill missing, or WHOOP or OpenAthlete gives an error: write nothing and tell me what went wrong.
+Last night not processed by WHOOP yet: leave it out, tomorrow's run fills it in.
+No interpretation and no training advice. End with one sentence: which nights were added or changed, or that nothing was new.
+```
+
+5. A scheduled run cannot wait for your click. If the WHOOP read tools or OpenAthlete `log_metrics` are set to "Always ask", the run can stop there. You decide whether to allow them; the sync needs nothing else.
+6. Run it once by hand from the task's page and check last night in OpenAthlete.
+
+The sync only copies figures and does not warn you. Ask "Can I go hard today?" or plan your week to have them judged. A server you added only with `claude mcp add` is not available in a cloud run.
 
 ## Setup in Claude Code
 

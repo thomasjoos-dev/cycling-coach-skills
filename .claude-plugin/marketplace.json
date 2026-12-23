@@ -7,7 +7,7 @@
       "name": "cycling-coach",
       "source": "./",
       "description": "Training assistant skills for a self-coached cyclist on OpenAthlete.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }
