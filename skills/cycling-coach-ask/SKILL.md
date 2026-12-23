@@ -1,6 +1,6 @@
 ---
 name: cycling-coach-ask
-description: Answers a cyclist's quick, loose questions about their own training with their real data and the shared coaching rules - whether to ride or go hard today, what a number or term means (HRV, TSB, FTP), how much they rode, how they stand toward their goal, what to do when ill or tired. Use for any single question about the rider's recovery, form, load, rides or numbers that is not a planning or review task, e.g. "Can I go hard today?", "What does my HRV mean?", "How many hours did I ride this month?", "I have a cold, what now?", "Is my FTP enough for my goal?", "Why do I ride so much easy?". Reads only; points to the right skill when the question is really a task.
+description: Answers a cyclist's quick, loose questions about their own training with their real data and the shared coaching rules - whether to ride or go hard today, what a number or term means (HRV, TSB, FTP), how much they rode, how they stand toward their goal, whether they may ride with a cold or when tired. Use for any single question about the rider's recovery, form, load, rides or numbers that is not a planning or review task, e.g. "Can I go hard today?", "What does my HRV mean?", "How many hours did I ride this month?", "Can I ride with a cold?", "Is my FTP enough for my goal?", "Why do I ride so much easy?". Reads only; points to the right skill when the question is really a task.
 license: Apache-2.0
 ---
 
@@ -51,11 +51,11 @@ Give the number, its period and source, and one line on what it means for the ri
 
 ## 5. Health
 - No diagnosis and no medical advice. Say that clearly and briefly.
-- Fever → no training until the rider has been free of fever for a day; a doctor when it lasts or comes with the signs below.
-- Chest pain, dizziness, shortness of breath, an injury that changes how the rider moves, or pain that gets worse → no training, and a doctor decides when to start again.
-- These go before any wish in `profile.md` about keeping the plan going; adapt the plan once the rider can ride again.
-- Otherwise: what the data shows (HRV, resting heart rate, sleep), and the choices: rest, ride very easy, or wait a day and look again.
-- More than a day or two off the bike → offer `cycling-coach-season-plan` (re-plan) to record the illness as a period and move the sessions.
+- Ill, a cold or fever → *Illness*: give the advice right away. A pause → offer `cycling-coach-season-plan` (re-plan) at once to record it and clear the sessions; a light cold with a harder session planned in the coming days → offer it to ease those.
+- An injury that changes how the rider moves, or pain that gets worse → no training, and a doctor decides when to start again.
+- This goes before any wish in `profile.md` about keeping the plan going; adapt the plan once the rider can ride again.
+- Tired or unwell without being ill: what the data shows (HRV, resting heart rate, sleep), and the choices: rest, ride very easy, or wait a day and look again.
+- An injury with more than a day or two off the bike → offer `cycling-coach-season-plan` (re-plan) to record it as a period and move the sessions.
 
 ## 6. Toward the goal
 1. The goal's demand from `profile.md` "Goal" and the race in `get_athlete_context`: per day distance, elevation, number of days.

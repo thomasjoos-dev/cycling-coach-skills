@@ -1,6 +1,6 @@
 ---
 name: cycling-coach-season-plan
-description: Sets up a season toward one or more goals, tracks whether the build-up is on schedule, fills a period with key sessions week by week, and re-plans when illness, travel or missed weeks shift the season, or when a training block has to move. Use for e.g. "Am I on schedule for my September gran fondo?", "Work out my build period in sessions", "I had the flu for six days", "I have a training camp in Spain and a 250 km classic three weeks later", "Set up my season for a 3-day mountain event in July". Reads first; writes races, periods and sessions only after the rider says yes.
+description: Sets up a season toward one or more goals, tracks whether the build-up is on schedule, fills a period with key sessions week by week, pauses the plan as soon as the rider says they are ill or have a fever, and re-plans when illness, travel or missed weeks shift the season, or when a training block has to move. Use for e.g. "Am I on schedule for my September gran fondo?", "Work out my build period in sessions", "I'm ill", "I have a fever", "I had the flu for six days", "I'm better, how do I start again?", "I have a training camp in Spain and a 250 km classic three weeks later", "Set up my season for a 3-day mountain event in July". Reads first; writes races, periods and sessions only after the rider says yes.
 license: Apache-2.0
 ---
 
@@ -15,10 +15,10 @@ Pick the mode from the request:
 |---|---|---|
 | A. Track | "Am I on schedule for my September gran fondo?" | The rider asks about progress |
 | B. Fill a period | "Work out my build period in sessions." "Plan the next block." | A period needs sessions |
-| C. Re-plan | "I had the flu for six days." "I'm travelling for work next week, no bike." | Illness, injury, travel, missed weeks, or a block that has to move |
+| C. Re-plan | "I'm ill." "I had the flu for six days." "I'm travelling for work next week, no bike." | Illness, injury, travel, missed weeks, or a block that has to move |
 | D. Set up | "Set up my season for a 3-day mountain event in July." | No periods exist yet for that goal |
 
-Always read `get_athlete_context` (today, FTP, zones, form, races incl. A-race date and distance, all periods with descriptions) and `profile.md`: "Goal", "Starting point", "Time", "Equipment", "Season", "What works for me" (incl. recurring breaks), "Test history", "Durability", "Risks for the goal", "Tests this season". Weekdays, rest days and long-ride days come from "Time". Older history may come from Strava or Garmin Connect read tools, if connected.
+A pause per *Illness*, or an illness period not yet confirmed as recovered → mode C, item 0, whatever was asked. A light cold → first the change for the coming days, then the request. Always read `get_athlete_context` (today, FTP, zones, form, races incl. A-race date and distance, all periods with descriptions) and `profile.md`: "Goal", "Starting point", "Time", "Equipment", "Season", "What works for me" (incl. recurring breaks), "Test history", "Durability", "Risks for the goal", "Tests this season". Weekdays, rest days and long-ride days come from "Time". Older history may come from Strava or Garmin Connect read tools, if connected.
 
 ## General rules
 1. Period descriptions in OpenAthlete are the season plan: follow them. If a proposal deviates, say so and ask.
@@ -59,7 +59,8 @@ Read the period description, the previous period and current FTP. Sessions fall 
 **After yes:** `plan_sessions` per period (max 60 per call); then `get_calendar` and `get_training_load` to verify session count, hours/week and load; report one line per week.
 
 ## C. Re-plan
-1. Illness, injury or travel: propose `create_period` (kind, from, to) and show which sessions fall inside.
+0. Ill now, or just better: follow *Illness*. It decides the pause, the sessions that go, and the start; the items below fill in the rest. A pause → only the pause; what it does to the season comes once the rider is better.
+1. Injury or travel: propose `create_period` (kind, from, to) and show which sessions fall inside.
 2. After yes: create the period; per session inside it, move (`move_sessions`), make lighter (`update_session`) or drop. Drop = `delete_sessions`, only if it was in the proposal.
 3. First two weeks after an unexpected break of 5 days or more (illness, injury): per *Training mix*. A date on which the mix changes that falls in those weeks moves with them.
 4. A planned rest week after a heavy block (e.g. holiday after a dress rehearsal) is itself the recovery; the week after may be a key week.

@@ -21,6 +21,7 @@ Plan, log and review the rider's fuelling with their own products only.
   | C. Patterns | is the fuelling working over weeks |
   | D. Multi-day | a camp or block, per day |
 
+- Mode A or D: `get_athlete_context` first. Ill, or an illness period per *Illness* → no fuel plan for rides in a pause; say why. Logging and patterns still work.
 - Read `fuel-products.md`: "On the bike" (product, unit, carbs, salt, caffeine), "After the ride", "Bottles" (sizes and cage count), "Before the start", "What I don't tolerate", "My rules" (carbs and fluid per hour by ride type).
 - File missing, or still the unfilled template (placeholders, no carbs values) → ask which products the rider uses. "Bottles" sizes or cage count missing → ask once; never assume. "My rules" missing for a ride type → ask the rider's target; never use built-in values.
 - Use only products and values from `fuel-products.md`. A product without a carbs value → ask. Leave out anything under "What I don't tolerate".

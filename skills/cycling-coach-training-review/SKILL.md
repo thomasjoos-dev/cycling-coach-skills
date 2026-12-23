@@ -27,6 +27,7 @@ Compare a window of training with the window before it, and carry the decisions 
 - Recovery baseline: mean of the 30 days before the review window. Less than 30 days of data → say the baseline is weak.
 
 ## Steps
+0. **Ill?** A pause per *Illness*, or an illness period not yet confirmed as recovered → the review may still look back, but ask first how the rider feels; still ill → its only adjustment is the pause, no other session. A light cold, or the first two weeks back → adjustments stay within *Illness* and the first row of *Training mix*; no swap toward a middle or high session. An illness period inside a window → its sessions do not count as missed, and say that hours, load and recovery of that window are not a fair comparison.
 1. **Memory first.** `get_calendar` over the previous 14 days for the latest note named "Weekly review" (or the same name in the rider's language, e.g. "Weekreview"). Check what was decided and report whether it happened. That note already covers the window → say so and report only what changed since. No such note → say this is the first review and skip this check.
 2. **Recovery freshness.** `get_metrics` `HRV_LAST_NIGHT_AVG`: last 2 nights missing → suggest running the rider's recovery sync first (*Where things live*), or continue and state they are missing.
 3. **Gather, for both windows:**

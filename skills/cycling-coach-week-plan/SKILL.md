@@ -10,7 +10,7 @@ Plan or adjust one Monday–Sunday week inside the current period, propose it, a
 
 ## Before you start
 - OpenAthlete: `get_athlete_context` (today, FTP, zones with their ids, form, the period covering the week and its description, races).
-- `get_calendar` for the target week, the 14 days before today and every day from today up to the target week; `get_session` for every planned session in the target week, and for the earlier ones step 6 asks about. A limit met while the current week is the target → fetch next week too.
+- `get_calendar` for the target week, the 21 days before today and every day from today up to the target week; `get_session` for every planned session in the target week, and for the earlier ones step 6 asks about. A limit met while the current week is the target → fetch next week too.
 - `get_training_load` from 2 weeks back to the end of the target week, at least 2 weeks ahead (CTL, TSB, `recommendedLoad`, predicted form).
 - `get_metrics`: `HRV_LAST_NIGHT_AVG` for the last 90 nights (for both HRV checks in *When to ease off*); `SLEEP_DURATION`, `HR_REST` for the last 7 nights and the 30 days before.
 - `list_workout_templates`.
@@ -18,6 +18,7 @@ Plan or adjust one Monday–Sunday week inside the current period, propose it, a
 - Recovery data from any tracker arrives via OpenAthlete metrics. If the last 2 nights are missing, suggest running the recovery sync first (with WHOOP: `cycling-coach-whoop-sync`); see *Where things live*.
 
 ## Steps
+0. **Ill?** The rider says so, or the calendar shows an illness period per *Illness* → follow that section first. A pause → no week plan; propose the pause itself, unless it is already in the calendar. A light cold → first the coming days, then the week.
 1. **Pick the week.** One named session or day ("make tomorrow lighter") → change only that one: read the week around it for load and recovery, propose the single change with the week total before and after, and skip the full week table. Default: the Monday–Sunday week after the current one (on a Monday too: "next week" is the week starting next Monday). If the rider names another week, use that one; say which week you took.
 2. **Fill gaps in the profile.** A "Time" or "Equipment" item missing: use the sessions already planned and the period description, and state the assumption. Rest days and long-ride days always come from "Time", never from a fixed day; with no source at all, ask the rider for them in one question.
 3. **Read what exists.** Read every planned session with `get_session`, every step including steps inside repeats; skip none. If the week already has sessions, adjust rather than replan. Keep sessions the rider planned or moved themselves. A step with more than one target, or with heart rate as target while that bike or trainer has a power meter: propose the power target and move heart rate to the description, per *Workout targets*.
