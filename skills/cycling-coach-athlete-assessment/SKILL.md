@@ -51,7 +51,7 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
 **Q2: What limits me for my goal?**
 9. Climbing: `get_capacities` climbing speed (m/h) per gradient; use 6–10 %.
 10. Goal climbing time = elevation per day / m per hour = hours climbing per day. More than 2 h per day → climbing endurance is a key point.
-11. Durability is the main work; never skip it.
+11. Durability is the main work; never skip it in a full baseline.
     - Rides: the 5 to 8 longest rides with a real power stream (a `normalizedPower` and a watts stream; an average power alone can be an estimate; an outdoor-tagged ride without elevation or GPS is a trainer ride) (> 3,000 kJ or > 4 h), plus every multi-day trip (3 or more consecutive days of long rides). Fewer than 5 qualifying rides → report with the count and treat as an indication.
     - Per ride: cumulative kJ (power × 60 s / 1000 per point). Best 5 min and best 20 min in three segments: fresh (start, < 2,000 kJ), after 2,000–3,000 kJ, after 3,000 kJ. Loss in % vs fresh. A segment without 20 min of continuous riding stays empty.
     - Per multi-day trip: day 1 vs last day: best 20 min, average power on climbs, kJ per day.
@@ -84,7 +84,9 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
 23. Per data gap, propose a test (FTP, CP, durability) and when it fits the season.
 
 ## What the rider gets
-In this order:
+**One single question** ("Am I a climber?") → the short form, at most 12 lines: the answer in one sentence, the 3 to 5 values it rests on, what it means for the goal, how sure it is, and an offer to make the full assessment. No note, no profile text, no test schedule. Do only the steps the question needs.
+
+**A full baseline, or after a test, per quarter or at season start** → in this order:
 1. One sentence: rider type and the biggest gap to the goal.
 2. Power profile table: duration | indoor | outdoor | per kg | previous assessment or previous year.
 3. Climbing: m/h at 6–10 % and hours climbing per race day.
@@ -101,4 +103,6 @@ In this order:
 - The plan: never changed by this skill.
 
 ## Rules
+- Compare only values that both exist: same duration, same source. One missing → say it is missing, no comparison.
+- Terms such as CP, W′ or decoupling: explain in a few plain words, or leave out.
 - Label every figure per *Numbers*: measured with source and date, calculated, or estimated.

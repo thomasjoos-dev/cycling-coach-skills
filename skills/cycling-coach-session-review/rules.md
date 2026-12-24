@@ -38,6 +38,7 @@ Every ride is worked out on power, indoors and outdoors. Heart rate goes in the 
    - No heart rate zones for cycling → leave the line out and tell the rider which zones are missing.
 3. **Exceptions.** The all-out part of a test: RPE as target, because a fixed power would steer the result; the other steps stay on power. No power meter on that bike or trainer ("Equipment" in `profile.md`): the heart rate zone is the target, with RPE for efforts under 3 minutes, warm-up, recovery and cool-down; say so. "Lower the power" then becomes "ease off", and ERG mode does not apply.
 4. Power meter but no FTP → plan an FTP test first, with RPE targets until there is a value.
+5. **An effort is held** when its average power is at most 5 % below the bottom of its target range. In hard intervals the last effort not held → next time the whole target range 3 points of FTP lower (103–108 % becomes 100–105 %; it still counts as a high session), also when the average of all efforts was fine. "Start easier within the same range" is not enough then. The 5 % and the 3 points are the coach's own estimate.
 
 ## Training mix
 How the riding time is divided over three intensities. The coach picks and applies the mix without explaining it: no method names, no account of how or why it was chosen, in a proposal, review, note, period or session description. Show what it leads to, the sessions. What a single session trains, and why a session changes, may be said. The rider asks about the method → answer openly: which mix, why for this goal, and the basis below.

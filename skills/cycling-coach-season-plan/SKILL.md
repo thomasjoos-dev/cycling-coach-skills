@@ -61,7 +61,8 @@ Read the period description, the previous period and current FTP. Sessions fall 
 ## C. Re-plan
 0. Ill now, or just better: follow *Illness*. It decides the pause, the sessions that go, and the start; the items below fill in the rest. A pause → only the pause; what it does to the season comes once the rider is better.
 1. Injury or travel: propose `create_period` (kind, from, to) and show which sessions fall inside.
-2. After yes: create the period; per session inside it, move (`move_sessions`), make lighter (`update_session`) or drop. Drop = `delete_sessions`, only if it was in the proposal.
+   Travel without a bike: those sessions are dropped, not caught up. One exception: one missed middle session may go into the long ride of the same week, after the trip, when that ride keeps its planned length and the week's load still ends lower than planned. Say to leave it out when tired from the trip. Hard intervals never move into that weekend.
+2. After yes: create the period; per session inside it (travel without a bike: only what item 1 allows), move (`move_sessions`), make lighter (`update_session`) or drop. Drop = `delete_sessions`, only if it was in the proposal.
 3. First two weeks after an unexpected break of 5 days or more (illness, injury): per *Training mix*. A date on which the mix changes that falls in those weeks moves with them.
 4. A planned rest week after a heavy block (e.g. holiday after a dress rehearsal) is itself the recovery; the week after may be a key week.
 5. Missed weeks without a period (simply not ridden): do not catch up by stacking later; shift the build-up and state what no longer fits before the race.

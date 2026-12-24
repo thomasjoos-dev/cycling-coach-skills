@@ -29,7 +29,7 @@ Plan, log and review the rider's fuelling with their own products only.
 ## A. Plan
 1. **Sessions.** `get_calendar` for the day(s) the rider names (default: next 7 days); `get_session` per session for duration, intensity and any fuel text in the description. Indoor/outdoor: `VIRTUAL_RIDE` = indoor; otherwise the session or period description; otherwise ask. No duration or intensity → ask, or plan from duration only and say so.
 2. **Targets.**
-   - Carbs per hour from "My rules" by duration and intensity; higher intensity or heat → top of the range.
+   - Carbs per hour from "My rules" by duration and intensity; higher intensity or heat → top of the range. Two rows fit with different values (a hard session that is also short) → name both and ask which one counts; never pick one silently.
    - Fluid per hour from "My rules": indoor or heat → top of the range; cold and easy → bottom; otherwise the middle. State which you took.
    - Total carbs = target per hour × hours, rounded to whole products. Total fluid = ml per hour × hours, rounded to whole bottles.
 3. **Bottles** (sizes and cage count from "Bottles").
@@ -55,7 +55,7 @@ Plan, log and review the rider's fuelling with their own products only.
 1. Find the ride: `get_activities` over recent days, or the named ride.
 2. Work out what the rider reports from `fuel-products.md`; unknown product → ask its carbs. A product with several units or versions and none named → ask once, and show the line for the most likely one meanwhile.
 3. Write one line in this fixed format: `Eaten: <product> <unit> <g>, ... = <total> g / <duration> (<g/h> g/h)`. Add `Drunk: <litres> l` only if the rider says what they drank.
-4. Show the line and the difference with the plan, if there was one.
+4. Show the line. The session had a fuel plan → also the difference with it. No fuel plan → no remark on too much or too little; "My rules" is not a plan. The rider asks whether it was enough → compare with "My rules" and name the row used.
 5. Do not set RPE unless the rider gives it (RPE plus note triggers OpenAthlete's AI feedback).
 
 ## C. Patterns
@@ -73,7 +73,7 @@ Plan, log and review the rider's fuelling with their own products only.
 
 ## What the rider gets
 - A: a table per session: day | session | duration | target g/h | total g | what and when | fluid (total ml and every bottle). Then the current and the proposed description side by side, with the exact fuel text that will be saved. Ask for a yes.
-- B: the Eaten line (and Drunk line if given) and the difference with the plan. Ask for a yes.
+- B: the Eaten line (and Drunk line if given), and the difference with the plan if there was one. Ask for a yes.
 - C: the count of rides with a log, eaten vs planned, the link with how rides went, 1–2 rule proposals.
 - D: a table per day, then the block totals. Ask for a yes before writing to sessions.
 

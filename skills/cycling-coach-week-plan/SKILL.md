@@ -19,7 +19,7 @@ Plan or adjust one Monday–Sunday week inside the current period, propose it, a
 
 ## Steps
 0. **Ill?** The rider says so, or the calendar shows an illness period per *Illness* → follow that section first. A pause → no week plan; propose the pause itself, unless it is already in the calendar. A light cold → first the coming days, then the week.
-1. **Pick the week.** One named session or day ("make tomorrow lighter") → change only that one: read the week around it for load and recovery, propose the single change with the week total before and after, and skip the full week table. Default: the Monday–Sunday week after the current one (on a Monday too: "next week" is the week starting next Monday). If the rider names another week, use that one; say which week you took.
+1. **Pick the week.** One named session or day ("make tomorrow lighter") → change only that one: read the week around it for load and recovery, propose the single change with the week total before and after, and skip the full week table. No reason given → propose the lighter version and ask in one short question whether they are tired or ill. Tired → a lighter or easy ride is fine. Ill → *Illness* decides; never offer a ride as the choice for being ill. Default: the Monday–Sunday week after the current one (on a Monday too: "next week" is the week starting next Monday). If the rider names another week, use that one; say which week you took.
 2. **Fill gaps in the profile.** A "Time" or "Equipment" item missing: use the sessions already planned and the period description, and state the assumption. Rest days and long-ride days always come from "Time", never from a fixed day; with no source at all, ask the rider for them in one question.
 3. **Read what exists.** Read every planned session with `get_session`, every step including steps inside repeats; skip none. If the week already has sessions, adjust rather than replan. Keep sessions the rider planned or moved themselves. A step with more than one target, or with heart rate as target while that bike or trainer has a power meter: propose the power target and move heart rate to the description, per *Workout targets*.
 4. **Review the last 14 days.** Compare ridden vs planned. Read the last "Weekly review" note first; its decisions hold (see *Memory between chats*).
@@ -43,7 +43,7 @@ Plan or adjust one Monday–Sunday week inside the current period, propose it, a
 | Endurance (long) | 2–4 h, 55–75 % FTP |
 | Tempo (middle) | 3 × 8–12 min, 80 % FTP, 4 min rest |
 | Climbing tempo (middle) | 3–6 × 3–4 min, 87–90 % FTP, 3 min rest; later 2–3 × 10–20 min, 84–88 % |
-| Hard intervals (high) | 4 × 8 min, 103–108 % FTP, 3 min at 50–60 % between; not done in the last 8 weeks → start with 3 × 8. Even effort: the last one as strong as the first. Last one not held → 3 % lower next time. The % range is an estimate, so the first session shows whether it fits |
+| Hard intervals (high) | 4 × 8 min, 103–108 % FTP, 3 min at 50–60 % between; not done in the last 8 weeks → start with 3 × 8. Even effort: the last one as strong as the first. Last one not held → lower next time, per *Workout targets*, item 5. The % range is an estimate, so the first session shows whether it fits |
 | Cadence | 5 × 1 min high cadence inside an easy ride; cadence in the step note |
 | Threshold test | 20 min all-out on RPE 9, 95 % of the average = FTP |
 

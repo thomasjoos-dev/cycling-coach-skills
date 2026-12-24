@@ -25,6 +25,7 @@ Judge one completed ride against the purpose of its ride type and give a short v
 6. **Judge against purpose.**
    - Per block: within target, below or above, with the difference in W and %.
    - Intervals, fade: first vs last block, power and HR. Same power with HR 5 bpm or more higher → report it.
+   - Blocks held or not: *Workout targets*, item 5. Last hard interval not held → the point for next time is the lower target range from there, in % FTP and in watts.
    - Easy ride: time above the target's upper limit. Outdoors judge the average and the longer stretches (5 min or more), not short peaks on climbs.
    - Heart rate against the "Heart rate:" line of the description, when there is one: efforts of 3 min or more, from the third minute. Power on target but heart rate well above the zone → report it with the figures. It never decides the outcome category on its own.
    - A day inside a planned multi-day block: compare with the day before and say that tired legs were part of the plan.
@@ -35,9 +36,9 @@ Judge one completed ride against the purpose of its ride type and give a short v
 
    | Category | When |
    |---|---|
-   | on plan | ≥ 90 % of planned duration and blocks within or close to target |
+   | on plan | ≥ 90 % of planned duration and every block held (*Workout targets*, item 5) |
    | shortened | < 90 % of duration, structure otherwise followed |
-   | changed | duration ok but blocks clearly off target, or a different ride type ridden (e.g. group ride instead of easy) |
+   | changed | duration ok but one or more blocks not held or clearly above target (say which, and that the rest was fine if it was), or a different ride type ridden (e.g. group ride instead of easy) |
    | skipped | planned, no matching ride |
 
 ## What the rider gets
