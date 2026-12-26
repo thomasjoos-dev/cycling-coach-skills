@@ -22,7 +22,7 @@ A pause per *Illness*, or an illness period not yet confirmed as recovered → m
 
 ## General rules
 1. Period descriptions in OpenAthlete are the season plan: follow them. If a proposal deviates, say so and ask.
-2. Load and form come from `get_training_load`; never recompute. Predictions only hold as far as sessions are planned: say so.
+2. Load and form come from `get_training_load`; never recompute (form on a day ahead: *Before cutting a session*, item 3). Predictions only hold as far as sessions are planned: say so. Advice to make a planned session easier or shorter, or to drop it → *Before cutting a session*.
 3. Never change periods or the A-race silently.
 4. Claims like "this worked for you before" or "this is your fixed week": name the source (file, ride or test); without a source, label it as an assumption.
 5. Never plan through Strava or Garmin tools (*Changing the plan*).
@@ -31,13 +31,13 @@ A pause per *Illness*, or an illness period not yet confirmed as recovered → m
 ## A. Track
 Read `get_training_load` from today or earlier (the forecast restarts at `from`; a later start gives other values) to race day: done, planned, `recommendedLoad`, CTL, TSB, prediction. Read `get_training_volume` per week (hours, km, elevation) and `get_calendar` per period (max 92 days per call; split longer ranges).
 1. Per running or past period: hours/week vs target (period description or profile); key sessions from the description (e.g. climbing tempo, long ride, multi-day block, test): planned / ridden / missed; longest ride and most elevation in one ride; did lighter weeks happen as planned?
-2. Forward: weeks with no planned sessions until the race; predicted CTL and TSB at the end of the week before race day (no daily forecast exists; say so), only as far as planned. Next 3 weeks: name every week above its `recommendedLoad` and every TSB below −20 as a risk, with the figures.
+2. Forward: weeks with no planned sessions until the race; predicted CTL and TSB at the end of the week before race day (no daily forecast exists; say so), only as far as planned. Next 3 weeks: name every week above its `recommendedLoad` and every TSB below −20 as a risk, with the figures; that alone is no reason to cut an easy ride.
 3. Gap per goal: longest ride vs one day of that goal; only for a multi-day goal also the hardest days in a row so far. A TSB below −20 inside a planned multi-day block is expected: name it as such. Per-day distance and elevation of the A-race = total / number of days (distance, elevation and days from the race item in `get_calendar` or its period description; missing → ask).
 
 **The rider gets:** one line (on schedule / ahead / behind + reason); a table per period: weeks | avg hours (target) | key sessions ridden/planned | longest ride | CTL start → end; 2 to 3 points that matter most for the race, each with an action; empty weeks to fill, in proposed order.
 
 ## B. Fill a period
-Read the period description, the previous period and current FTP. Sessions fall in the coming 7 days → also `get_metrics` for the limits in *When to ease off* (HRV 90 nights, with the recovery score in its notes; resting heart rate 33 days); a limit met → the mild step of *When to ease off* in those days, tests included, and say so.
+Read the period description, the previous period and current FTP. Sessions fall in the coming 7 days → also `get_metrics` for the limits in *When to ease off* (HRV 90 nights, with the recovery score in its notes; resting heart rate 33 days); a limit met → the mild step of *When to ease off* in those days, tests included, and say so; easy rides stay.
 1. Period = the one the rider names, else the next empty one.
 2. Hours per the description; growth at most about 10 % per week; lighter weeks from the description (about −30 %).
 3. Weekly load within `recommendedLoad` for the nearest weeks. Beyond about 3 weeks `recommendedLoad` follows the planned load of the week before and is no real limit: use hours build-up and estimated session load, and say so.
