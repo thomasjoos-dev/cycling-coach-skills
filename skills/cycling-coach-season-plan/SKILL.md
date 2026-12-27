@@ -31,7 +31,7 @@ A pause per *Illness*, or an illness period not yet confirmed as recovered → m
 ## A. Track
 Read `get_training_load` from today or earlier (the forecast restarts at `from`; a later start gives other values) to race day: done, planned, `recommendedLoad`, CTL, TSB, prediction. Read `get_training_volume` per week (hours, km, elevation) and `get_calendar` per period (max 92 days per call; split longer ranges).
 1. Per running or past period: hours/week vs target (period description or profile); key sessions from the description (e.g. climbing tempo, long ride, multi-day block, test): planned / ridden / missed; longest ride and most elevation in one ride; did lighter weeks happen as planned?
-2. Forward: weeks with no planned sessions until the race; predicted CTL and TSB at the end of the week before race day (no daily forecast exists; say so), only as far as planned. Next 3 weeks: name every week above its `recommendedLoad` and every TSB below −20 as a risk, with the figures; that alone is no reason to cut an easy ride.
+2. Forward: weeks with no planned sessions until the race; predicted CTL and TSB at the end of the week before race day (no daily forecast exists; say so), only as far as planned. Main goal within 3 weeks and the days up to it planned → also the estimated form on its morning, next to the figure in *Before cutting a session* (*Form on a test or race day*); too low → what to do, as there. Next 3 weeks: name every week above its `recommendedLoad` and every TSB below −20 as a risk, with the figures; that alone is no reason to cut an easy ride.
 3. Gap per goal: longest ride vs one day of that goal; only for a multi-day goal also the hardest days in a row so far. A TSB below −20 inside a planned multi-day block is expected: name it as such. Per-day distance and elevation of the A-race = total / number of days (distance, elevation and days from the race item in `get_calendar` or its period description; missing → ask).
 
 **The rider gets:** one line (on schedule / ahead / behind + reason); a table per period: weeks | avg hours (target) | key sessions ridden/planned | longest ride | CTL start → end; 2 to 3 points that matter most for the race, each with an action; empty weeks to fill, in proposed order.
@@ -40,7 +40,7 @@ Read `get_training_load` from today or earlier (the forecast restarts at `from`;
 Read the period description, the previous period and current FTP. Sessions fall in the coming 7 days → also `get_metrics` for the limits in *When to ease off* (HRV 90 nights, with the recovery score in its notes; resting heart rate 33 days); a limit met → the mild step of *When to ease off* in those days, tests included, and say so; easy rides stay.
 1. Period = the one the rider names, else the next empty one.
 2. Hours per the description; growth at most about 10 % per week; lighter weeks from the description (about −30 %).
-3. Weekly load within `recommendedLoad` for the nearest weeks. Beyond about 3 weeks `recommendedLoad` follows the planned load of the week before and is no real limit: use hours build-up and estimated session load, and say so.
+3. Weekly load within `recommendedLoad` for the nearest weeks. Beyond about 3 weeks `recommendedLoad` follows the planned load of the week before and is no real limit: use hours build-up and estimated session load, and say so. A taper: estimate the form on the morning of the main goal and choose its length and depth so that it reaches the figure in *Before cutting a session* (*Form on a test or race day*), within the taper row of mode D. Its load may lie below `recommendedLoad`. A longer taper than the period says → propose the new date with `update_period`.
 4. Per week: 2 key sessions (type from the description; middle or high per *Training mix*), 1 long ride, easy rides to fill the hours. Never two hard days in a row, except a multi-day block named in the period description; dose, content and the two rest days on each side per *Hard days in a row*.
 5. Key sessions progress by more repetitions or longer, not harder, unless the description says otherwise; high work stays within the maximum of *Training mix*.
 6. The long ride grows toward the distance and elevation of one day of the goal this period works toward. For a short race it stays at the rider's normal long ride. For a long one-day goal the work is in that single ride: longer, efforts late in the ride, eating as on the day. No days in a row for it.
@@ -54,7 +54,7 @@ Read the period description, the previous period and current FTP. Sessions fall 
 11. Workout steps per *Workout targets*: % FTP on every step, indoors and outdoors, heart rate per part in the description. Easy indoor: ERG mode in the description. All-out tests: not in ERG mode.
 12. Session description: why, how it should feel, the "Heart rate:" line; food and drink in one short line only (detail later from `cycling-coach-fuel-plan` per week). Same language as existing sessions.
 
-**The rider gets:** per week: week | hours | key session 1 | key session 2 | long ride | lighter?; on request, one week's sessions in detail.
+**The rider gets:** per week: week | hours | key session 1 | key session 2 | long ride | lighter?; on request, one week's sessions in detail. A taper: always day by day, with the estimated form on the morning of the main goal.
 
 **After yes:** `plan_sessions` per period (max 60 per call); then `get_calendar` and `get_training_load` to verify session count, hours/week and load; report one line per week.
 
@@ -88,7 +88,7 @@ Read `get_training_volume` per month for the last 12 months, `get_activities` fo
 
 | Period | Rule |
 |---|---|
-| Taper (main goal) | 10 to 14 days, volume −40 to −60 % against the rider's normal weeks (not against a camp week), short efforts stay |
+| Taper (main goal) | 10 to 14 days, volume −40 to −60 % against the rider's normal weeks (not against a camp week), short efforts stay. Low fitness (CTL about 30) → often the longer or deeper end; the choice follows from the estimate when the taper is filled (mode B, item 3) |
 | Dress rehearsal | 3 to 4 weeks before the goal. Multi-day goal: a multi-day block, food and recovery as on the trip. One-day goal: the longest ride the build-up allows, with the terrain and food of the day itself. Short race: no long ride, but a hard group ride or a training race, in the place of one high session |
 | Build | 6 to 8 weeks, specific to the goal it leads to (long climbs: climbing tempo, efforts at the end of long rides; short race: hard intervals; multi-day blocks only for a multi-day goal), test in the middle |
 | Base | What remains, at least 4 weeks: build hours, long easy ride, key sessions still short |
