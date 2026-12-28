@@ -24,7 +24,7 @@ Out of scope: coaching other athletes, other sports, training platforms other th
 - **One place per rule.** A rule that two skills need goes in `rules.md`; the skill refers to its section by name in *italics*.
 - **Look for the opposite.** Before adding a rule, search all skills for one that contradicts it, and fix both in the same change.
 - **A description decides when a skill is used.** Changing it changes behaviour, whatever the body says.
-- **Writing to OpenAthlete is always after the rider's yes.** Only `cycling-coach-whoop-sync` writes without one, and only its listed metrics. Never widen that in passing.
+- **Writing to OpenAthlete is always after the rider's yes.** Two exceptions, decided by the maintainer: `cycling-coach-whoop-sync` with its listed metrics, and the FTP of a ridden test (*After an FTP test* in `rules.md`). Never widen that in passing.
 - **Training content needs a basis.** Say whether a threshold or rule comes from research, from coaching practice or is our own estimate. The maintainer decides.
 - **Written from scratch.** Other coaching tools may inspire; never copy or translate their text.
 - **Nothing personal.** No real rider's name, figures, goals or health data in skills, examples, commits, issues or release notes. Use round, made-up numbers.

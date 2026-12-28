@@ -60,7 +60,7 @@ In this order, short:
 5. The proposed "Weekly review" note and, with adjustments, the session changes as a table; then one question asking for a yes.
 
 ## Writes
-Only after a yes (*Propose, then wait*):
+Only after a yes (*Propose, then wait*), except the FTP of a test ridden in the window (*After an FTP test*):
 - Note: `plan_sessions`, type note, name "Weekly review", dated the last day of the window, at most 5 lines: decisions and why (*Memory between chats*).
 - Session changes: `update_session` or `move_sessions` (*Changing the plan*, item 2). Saved sessions reach the rider's device immediately; say so.
 

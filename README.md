@@ -1,6 +1,6 @@
 # cycling-coach-skills
 
-Ten Claude skills for a cyclist who coaches themself on [OpenAthlete](https://openathlete.org). Claude does the reading, the sums and the first draft. Every decision about your training stays yours: the skills propose, and they write to your calendar only after you say yes.
+Ten Claude skills for a cyclist who coaches themself on [OpenAthlete](https://openathlete.org). Claude does the reading, the sums and the first draft. Every decision about your training stays yours: the skills propose, and they write to your calendar only after you say yes. Two values go into OpenAthlete on their own, and you always hear about it: your FTP after a test you rode in full, and your WHOOP data if you set up that sync.
 
 ## The skills
 
@@ -11,7 +11,7 @@ Ten Claude skills for a cyclist who coaches themself on [OpenAthlete](https://op
 | `cycling-coach-season-plan` | Sets up a season toward one or more goals, checks whether the build-up is on schedule, fills a period with key sessions, re-plans when you are ill or a goal moves | Races, periods and sessions, after your yes |
 | `cycling-coach-week-plan` | Builds or reworks one week inside the current period, from load and recovery | Sessions, after your yes |
 | `cycling-coach-fuel-plan` | Turns planned rides into an eat-and-drink schedule from your own products, logs what you ate, plans multi-day blocks | Fuel text on a session or ride, after your yes |
-| `cycling-coach-session-review` | Judges one finished ride against what it was meant to train | Nothing |
+| `cycling-coach-session-review` | Judges one finished ride against what it was meant to train | Nothing, except your new FTP after a test |
 | `cycling-coach-training-review` | Compares a recent stretch with the stretch before: adherence, intensity, load, recovery | A review note and any session changes, after your yes |
 | `cycling-coach-race-debrief` | Looks back on a race or multi-day trip, day by day | One note, after your yes |
 | `cycling-coach-athlete-assessment` | A baseline picture: what kind of rider you are, what stands between you and your goal, how far the data can be trusted | One note, after your yes |
@@ -40,7 +40,7 @@ Most skills follow the same loop: read from OpenAthlete, propose in the chat, wa
 
 ## How sessions are built
 
-- **On power.** Every step has a target in % of your FTP, indoors and outdoors, so targets move along when your FTP changes. All-out tests are the exception: those you ride on feel.
+- **On power.** Every step has a target in % of your FTP, indoors and outdoors, so targets move along when your FTP changes. After an FTP test the coach puts the new value in OpenAthlete and tells you; say so and it goes back. All-out tests are the exception: those you ride on feel.
 - **Load from your own rides.** What a session will cost is worked out from how your heart rate answers to power in your recent rides, not from a general guess. A lab report or old FTP tests help: add them in the intake.
 - **With heart rate as a check.** The description of each session gives the heart rate zone in bpm per part of the ride, from your cycling zones in OpenAthlete, and says what to do when it does not match.
 - **No power meter?** Then heart rate becomes the target.
@@ -68,7 +68,7 @@ You do not fill in any files by hand. The intake asks what your data cannot tell
 2. Add the OpenAthlete connector: Customize → Connectors → Add custom connector, URL `https://api.openathlete.org/mcp`. Sign in on the OpenAthlete page and allow reading and writing.
 3. Create a project, start a chat in it and say "Help me get started".
 
-The intake checks your connections, asks about your goal and your week, and gives you your profile files plus a short coach instruction: add the files to the project and paste the instruction into the project's Instructions field, so you can also just chat with your coach. Then it runs a baseline assessment and proposes a first season plan. It writes nothing without your yes.
+The intake checks your connections, asks about your goal and your week, and gives you your profile files plus a short coach instruction: add the files to the project and paste the instruction into the project's Instructions field, so you can also just chat with your coach. Then it runs a baseline assessment and proposes a first season plan. The intake writes nothing without your yes.
 
 ## WHOOP every day
 

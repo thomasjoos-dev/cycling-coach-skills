@@ -24,7 +24,23 @@ Recovery data reaches OpenAthlete from whatever the rider wears. With a WHOOP ba
 4. Completed rides are history. Only their note, RPE or feel may change, and only when the rider asks.
 5. One main target per workout step, per *Workout targets*. A second target (cadence, for example) goes in the step note; many head units drop a second target.
 6. Never plan through Strava or Garmin tools. Never send messages with `send_message`.
-7. The only skill that writes without a yes each time is `cycling-coach-whoop-sync`, and only the metric types it lists.
+7. Two things are written without a yes each time, and nothing else: the metric types `cycling-coach-whoop-sync` lists, and the FTP of a ridden test (*After an FTP test*).
+
+## After an FTP test
+Every power target is a share of the FTP in OpenAthlete, so a new test result goes there at once. Holds for `cycling-coach-session-review`, `cycling-coach-training-review`, `cycling-coach-athlete-assessment`, `cycling-coach-week-plan` and `cycling-coach-season-plan`, as soon as they read a ride that was an FTP test; another skill offers `cycling-coach-session-review`. Inside the intake nothing is written this way: the value goes with yes 2.
+0. **Read the test first:** `get_activity` (note, RPE) and `get_activity_streams` at 30 s of that ride, also when the skill does not ask for them.
+1. **Without a yes, only when all of this holds:**
+   - it was planned as an FTP test, or the rider calls it one, and it is the latest one;
+   - the test part was ridden in full: one all-out effort of 20 minutes with measured power, without stops or a dropped signal. A ramp test: the FTP that the app or the rider gives;
+   - not ridden ill, and the rider does not say it went wrong;
+   - OpenAthlete has no `FTP_CYCLING` dated on or after the day of the test (`get_metrics`). There is one → leave it. It differs more than 5 W from the test → say so once and ask, but not when its note says the rider put it back or kept it.
+   How far the result is from the older FTP does not matter, and neither does it when there was none. An FTP already there from that day or later is handled as that line says. Another condition missing → show the value, say what is not certain, and wait for a yes; no full 20 minutes → no value; offer a new test in the review of that ride, and do not bring it up elsewhere. A best effort in a race or a hard ride, a CP test or a lab threshold is not an FTP test: no value for OpenAthlete from it.
+2. **Value:** average of the 20 minutes × 0.95, in whole watts. The rider or the app gave an FTP for this test → that one; it differs from the sum by more than 5 W → ask which.
+3. **Write:** `log_metrics`, one entry: `FTP_CYCLING`, the date of the test, note "FTP test 20 min · average 280 W × 0.95" (or "ramp test"). Nothing else: no zones, no sessions. Then check it with `get_metrics`, and work with the new FTP for the rest of the request.
+4. **Tell the rider**, right after the verdict on the test: old and new value, that sessions in % of FTP follow it from now on, and that one word is enough to put the old value back (`log_metrics`, same date, old value, note "put back by the rider, value of 10 January; test gave 261 W"). The rider says no to a value you asked about → the same entry, with "kept by the rider"; say so in the question. Such a value is as old as the date in its note (read it with `get_metrics` before judging how old the FTP is), the profile keeps that FTP under "Starting point", and the test is not brought up again. Power zones in watts that still rest on the old FTP → offer to rebuild them (`apply_zone_model`, only after a yes: it replaces the rider's own zones).
+5. The profile ("Test history", "Starting point") still waits for a yes. Writing failed or is not allowed → give the value and ask the rider to enter it.
+
+The 0.95 is a common coaching rule; the 5 W is the coach's own estimate.
 
 ## Workout targets
 Every ride is worked out on power, indoors and outdoors. Heart rate goes in the session description as a check.

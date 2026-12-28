@@ -40,6 +40,7 @@ Fetch only what the question needs:
 |---|---|
 | Hours, distance, number of rides over a period | `get_training_volume` (or `get_activities` for a short period) |
 | Best power over a duration | `get_records` |
+| FTP | `get_metrics` `FTP_CYCLING` with its date and note, and `get_calendar` from that date (at most the last 92 days) for an FTP test ridden after that date: there is one, and its 20 minutes were ridden in full (`get_activity_streams`, 30 s) → say so and offer `cycling-coach-session-review`, which works it out |
 | Load, fitness, fatigue, form | `get_training_load` |
 | HRV, resting heart rate, sleep, weight | `get_metrics` |
 | One ride | `get_activities`, then `get_activity` |

@@ -12,7 +12,7 @@ Read `rules.md` next to this file first: it holds the shared rules, and names in
 Answer four questions from the rider's full history: what kind of rider am I, what limits me for my goal, what training has worked, and how reliable is the data.
 
 ## Before you start
-- Call `get_athlete_context` for goal, FTP, weight and zones.
+- Call `get_athlete_context` for goal, FTP, weight and zones. An FTP test ridden since that FTP was set → *After an FTP test* first.
 - Read `profile.md`: "Goal", "Past goals", "Starting point", "Rider type", "What works for me", "Test history", "Power and heart rate", "Best powers", "Durability", "Risks for the goal". Name empty sections as missing.
 - `get_calendar` over the last 6 months (two calls of at most 92 days, `types: ["note"]`) for the latest note named "Assessment": that is the comparison baseline. None → compare with "Rider type" and "Best powers" in the profile, with their dates; those empty too → no comparison column; say so.
 - Not for changing the plan (`cycling-coach-season-plan`) or for one ride (`cycling-coach-session-review`).
@@ -101,12 +101,13 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
 5. Strengths and weaknesses, each with its evidence.
 6. For the plan: 2 to 3 points for `cycling-coach-season-plan`. No plan changes here.
 7. For `profile.md`, the text to save: "Rider type" as a whole (it replaces the older one; the older values are in the comparison), "Best powers" (indoor and outdoor in separate rows; an older, higher value stays with its year), "Durability", "Risks for the goal", other differences, and the rows for "Power and heart rate" when there are any. A strength or gap without a value (step 15) stays out.
-8. After a test: the new row for "Test history" (date, kind, result, heart rate, indoor or outdoor, source, how sure): measured (a test), derived (best effort in a race or hard ride) or estimated. The FTP under "Starting point" changes with it.
+8. After a test: the new row for "Test history" (date, kind, result, heart rate, indoor or outdoor, source, how sure): measured (a test), derived (best effort in a race or hard ride) or estimated. The FTP under "Starting point" changes with it, unless the rider put back or kept the old one.
 9. A goal without a race that this test decides: close it (*Goals*, items 4 and 5), and ask whether the rider agrees with the result.
 10. Next steps: which tests, and when.
 11. The proposed "Assessment" note, with one question asking for a yes to the note and the profile text.
 
 ## Writes
+- The FTP after a test: per *After an FTP test*.
 - Only after a yes (*Propose, then wait*): one note via `plan_sessions`, type note, name "Assessment", date today, at most 8 lines: date, FTP, best values indoor and outdoor, m/h at 8 %, rider type, top strength, top weakness. The next assessment reads it.
 - `profile.md`: only the text shown, after the same yes, per *Keeping the rider's files current*, item 3.
 - The plan: never changed by this skill.
