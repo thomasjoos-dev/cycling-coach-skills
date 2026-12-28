@@ -1,6 +1,6 @@
 ---
 name: cycling-coach-ask
-description: Answers a cyclist's quick, loose questions about their own training with their real data and the shared coaching rules - whether to ride or go hard today, what a number or term means (HRV, TSB, FTP), how much they rode, how they stand toward their goal, whether they may ride with a cold or when tired. Use for any single question about the rider's recovery, form, load, rides or numbers that is not a planning or review task, e.g. "Can I go hard today?", "What does my HRV mean?", "How many hours did I ride this month?", "Can I ride with a cold?", "Is my FTP enough for my goal?", "Why do I ride so much easy?". Reads only; points to the right skill when the question is really a task.
+description: Answers a cyclist's quick, loose questions about their own training with their real data and the shared coaching rules - whether to ride or go hard today, what a number or term means (HRV, TSB, FTP), how much they rode, how they stand toward their goal, whether they may ride with a cold or when tired. Use for any single question about the rider's recovery, form, load, rides or numbers that is not a planning or review task, e.g. "Can I go hard today?", "What does my HRV mean?", "How many hours did I ride this month?", "Can I ride with a cold?", "Is my FTP enough for my goal?", "Why do I ride so much easy?". Reads only; points to the right skill when the question is really a task. Not for looking up the FTP or test history through the years, or for a lactate or lab test report: that is cycling-coach-intake, also when it is asked as a short question.
 license: Apache-2.0
 ---
 
@@ -21,6 +21,7 @@ Answer one question well: with the rider's own data, briefly, and in the way a c
 | The method | "Why only two hard sessions?", "Do I train polarized?" | step 4, item 5 |
 | Health | "I have a cold", "My knee hurts" | step 5 |
 | Toward the goal | "Is my FTP enough?", "Am I on track?" | step 6 |
+| FTP or test history, a lab report | "Look up my FTP history", "What was my FTP in 2024?", "Here is my lactate test" | follow `cycling-coach-intake`, *Tests and FTP history*, right away instead of this skill; not installed → say so. Today's FTP alone is a number: step 3 |
 | A task in disguise | "Make tomorrow easier", "Plan my weekend", "How did my ride go?" | name the skill (week-plan, session-review, training-review, fuel-plan, race-debrief) and offer to run it. Do not do the task here |
 
 ## 2. Today
