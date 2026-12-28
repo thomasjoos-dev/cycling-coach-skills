@@ -40,6 +40,7 @@ Most skills follow the same loop: read from OpenAthlete, propose in the chat, wa
 ## How sessions are built
 
 - **On power.** Every step has a target in % of your FTP, indoors and outdoors, so targets move along when your FTP changes. All-out tests are the exception: those you ride on feel.
+- **Load from your own rides.** What a session will cost is worked out from how your heart rate answers to power in your recent rides, not from a general guess. A lab report or old FTP tests help: add them in the intake.
 - **With heart rate as a check.** The description of each session gives the heart rate zone in bpm per part of the ride, from your cycling zones in OpenAthlete, and says what to do when it does not match.
 - **No power meter?** Then heart rate becomes the target.
 - **The mix fits your goal.** Most riding is easy. The season plan decides how much tempo and how many harder intervals come on top, from your goal and how far away it is: more steady climbing tempo for a gran fondo, more short, hard work before a criterium. The training review shows whether you rode it that way. Want to know why? Just ask.

@@ -13,7 +13,7 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
 
 ## Before you start
 - Call `get_athlete_context` for goal, FTP, weight and zones.
-- Read `profile.md`: "Goal", "Starting point", "What works for me", "Test history", "Best powers", "Durability", "Risks for the goal". Name empty sections as missing.
+- Read `profile.md`: "Goal", "Starting point", "What works for me", "Test history", "Power and heart rate", "Best powers", "Durability", "Risks for the goal". Name empty sections as missing.
 - `get_calendar` over the last 6 months (two calls of at most 92 days, `types: ["note"]`) for the latest note named "Assessment": that is the comparison baseline. None → no comparison column; say so.
 - Not for changing the plan (`cycling-coach-season-plan`) or for one ride (`cycling-coach-session-review`).
 
@@ -83,6 +83,13 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
 22. Name what cannot be measured (e.g. lactate, VO2max without a lab).
 23. Per data gap, propose a test (FTP, CP, durability) and when it fits the season.
 
+**Power and heart rate from earlier seasons** (full baseline only; skip it when "Power and heart rate" already holds this and no longer break, illness or test came after it)
+24. Purpose: *Expected load* when recent rides are too few, and the correction for hard intervals. Recent rides stay the first basis: only add what they cannot tell.
+25. Only periods with an FTP of at most 8 weeks before or after ("Test history"), and no long break, illness or injury in between. An estimated FTP or a lower limit does not count. No such period → leave the table empty and say that a test makes earlier rides usable from then on.
+26. Look back up to 3 years, first by period only (`get_training_volume`, the periods in the calendar, "Test history"), not ride by ride. Among the periods left, take the one or two most like today: same phase (the current period in the calendar names it: base, build, peak; no period → after a break, or as the last 4 weeks show) and hours per week within about 30 %. Likeness goes before how recent it is. None is like today → take none, and say so.
+27. Rides: OpenAthlete `get_activities`; heart rate missing there → Strava when connected, read only, at most 20 rides in all (`get_activity_performance`, one call each: average heart rate and watts, and laps). Steady rides → the share at FTP per *Expected load*, item 2a, with the FTP of that time. Interval sessions with laps → load by the formula from the heart rate of all laps together, warm-up and recovery included, ÷ load from their power, same kind of session together, at least 3; the median = the interval correction.
+28. Proposed rows for "Power and heart rate": period and phase, FTP then, share at FTP, interval correction with the kind of session, number of rides. These thresholds are the coach's own estimates.
+
 ## What the rider gets
 **One single question** ("Am I a climber?") → the short form, at most 12 lines: the answer in one sentence, the 3 to 5 values it rests on, what it means for the goal, how sure it is, and an offer to make the full assessment. No note, no profile text, no test schedule. Do only the steps the question needs.
 
@@ -93,9 +100,10 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
 4. Durability summary: direction, number of rides, multi-day comparison.
 5. Strengths and weaknesses, each with its evidence.
 6. For the plan: 2 to 3 points for `cycling-coach-season-plan`. No plan changes here.
-7. Differences with `profile.md`: proposed text the rider pastes in.
-8. Next steps: which tests, and when.
-9. The proposed "Assessment" note, with a question asking for a yes.
+7. Differences with `profile.md`: proposed text the rider pastes in, with the rows for "Power and heart rate" when there are any.
+8. After a test: the new row for "Test history" (date, kind, result, heart rate, indoor or outdoor, source, how sure): measured (a test), derived (best effort in a race or hard ride) or estimated.
+9. Next steps: which tests, and when.
+10. The proposed "Assessment" note, with a question asking for a yes.
 
 ## Writes
 - Only after a yes (*Propose, then wait*): one note via `plan_sessions`, type note, name "Assessment", date today, at most 8 lines: date, FTP, best values indoor and outdoor, m/h at 8 %, rider type, top strength, top weakness. The next assessment reads it.

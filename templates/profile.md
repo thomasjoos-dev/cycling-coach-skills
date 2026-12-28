@@ -1,6 +1,6 @@
 # Profile
 
-Your own file. The skills read it and never write it; they may propose text for you to paste in.
+Your own file. The intake fills it in after your yes; the other skills only read it and may propose text for you to paste in.
 Fill in what you know. Leave a heading empty rather than guessing: the skills will say what is missing.
 Keep your filled-in copy private (out of public repos and shared folders): heart rate, HRV, weight and test results are health data.
 
@@ -47,9 +47,25 @@ Periods live in OpenAthlete. Summary here: [period: dates]
 - Recurring patterns (e.g. a break every winter): [ ]
 
 ## Test history
-| Test | Date | Result | Where |
-|---|---|---|---|
-| | | | |
+FTP and threshold through the years, newest first. Older values serve to read the rides of their own time, never as today's FTP.
+
+| Date | Test | FTP or threshold | Heart rate | Indoor/outdoor | Source | How sure |
+|---|---|---|---|---|---|---|
+| | [20 min, ramp, lactate, best effort] | [W, and which of the two] | [bpm] | | [lab report, ride, own note] | [measured, derived, estimated] |
+
+## Power and heart rate
+The coach uses this to work out what a session costs when there are too few recent rides.
+
+Latest lab test: [date, protocol] · threshold [W, bpm] · aerobic threshold [W, bpm] · maximum [W, bpm]
+
+| Power (W) | Heart rate (bpm) | Lactate (mmol/l) |
+|---|---|---|
+| | | |
+
+From earlier seasons:
+| Period and phase | FTP then (W) | Share at FTP | Interval correction | Rides |
+|---|---|---|---|---|
+| | | | | |
 
 ## Best powers
 | Duration | Best | Year | Source |
