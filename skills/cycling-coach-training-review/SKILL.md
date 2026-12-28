@@ -47,7 +47,7 @@ Compare a window of training with the window before it, and carry the decisions 
 5. **Ease off.** Any limit in *When to ease off* met (limits from `profile.md` "Recovery limits", otherwise the shared defaults; judged on today's values, fetched up to today, also when the window ended earlier) → one adjustment is the mild step of *When to ease off* for the high sessions in the coming 7 days (`get_calendar` for those days); none planned → say so, no adjustment needed for it; easy rides stay. Long HRV decline flagged → name it in the summary with both means and ask what is going on; it is not an adjustment by itself.
    - A multi-day block inside the window: its fatigue was planned. Judge it on how the days went and on whether recovery comes back in the two rest days after it, not on a low TSB or night during it.
    - A multi-day block starting in the coming 7 days: do the recovery check of *Hard days in a row*, item 5. Limit met → one adjustment is postponing or shortening the block; writing it goes through `cycling-coach-week-plan` (same week) or `cycling-coach-season-plan` (another week).
-6. **Adjust.** at most 3 adjustments, each with a day and a concrete change (e.g. "Wednesday: replace tempo with 1 h Z2"), or explicitly "no adjustment". One that makes a session easier or shorter, or drops it → first *Before cutting a session*, and show its figures. They must fit the current period from `get_athlete_context` and the rules in `profile.md`.
+6. **Adjust.** At most 3 adjustments, each with a day and a concrete change (e.g. "Wednesday: replace tempo with 1 h Z2"), or explicitly "no adjustment". One that makes a session easier or shorter, or drops it → first *Before cutting a session*, and show its figures. They must fit the current period from `get_athlete_context` and the rules in `profile.md`.
 7. **Data quality.** Too little data (e.g. 2 nights of recovery) → say the comparison is weak.
 
 ## What the rider gets
@@ -56,7 +56,7 @@ In this order, short:
 2. Table: this window | previous | difference. Rows: hours, sessions ridden/planned, low / middle / high (%) and key sessions middle / high (ridden/planned), CTL, TSB, HRV, sleep.
 3. 2 to 4 points that stand out, each with its reason.
    One of these points says whether the key sessions and the easy riding went as planned, in terms of the rides themselves ("both tempo sessions ridden, the easy rides were too hard"), not of the method.
-4. at most 3 adjustments with their day, or "no adjustment". A lighter or dropped session: with its cost and the form with and without it.
+4. At most 3 adjustments with their day, or "no adjustment". A lighter or dropped session: with its cost and the form with and without it.
 5. The proposed "Weekly review" note and, with adjustments, the session changes as a table; then one question asking for a yes.
 
 ## Writes
