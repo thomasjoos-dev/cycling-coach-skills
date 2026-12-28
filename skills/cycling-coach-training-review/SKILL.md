@@ -13,7 +13,7 @@ Compare a window of training with the window before it, and carry the decisions 
 
 ## Before you start
 - Call `get_athlete_context` for today, the goal, and the current period with its description.
-- Read `profile.md`: "Recovery limits", "Time", "Season". "Recovery limits" empty → use the shared defaults in *When to ease off*.
+- Read `profile.md`: "Goal", "Recovery limits", "Time", "Season". "Recovery limits" empty → use the shared defaults in *When to ease off*.
 - Not for a single ride: use `cycling-coach-session-review`.
 
 ## Windows

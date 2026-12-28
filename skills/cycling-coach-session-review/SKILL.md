@@ -12,7 +12,7 @@ Read `rules.md` next to this file first: it holds the shared rules, and names in
 Judge one completed ride against the purpose of its ride type and give a short verdict the rider can use at the next session.
 
 ## Before you start
-- Call `get_athlete_context` for today's date, zones and FTP. No files are needed.
+- Call `get_athlete_context` for today's date, zones and FTP. No files are needed, unless the rider mentions something lasting (*Keeping the rider's files current*).
 - One ride only. For trends, form or fitness over several rides, use `cycling-coach-training-review`.
 
 ## Steps
@@ -50,7 +50,7 @@ Judge one completed ride against the purpose of its ride type and give a short v
 5. RPE or note missing → a one-sentence request to enter it in OpenAthlete themselves.
 
 ## Rules
-- Read only. Never write RPE or the note: the rider enters them in OpenAthlete, where that combination triggers OpenAthlete's AI feedback (*Changing the plan*, item 4).
+- Read only for OpenAthlete. Never write RPE or the note: the rider enters them in OpenAthlete, where that combination triggers OpenAthlete's AI feedback (*Changing the plan*, item 4).
 - No judgement on form or fitness from one ride; point to `cycling-coach-training-review`.
 - Label every figure per *Numbers*; a ride without HR has an estimated load.
 - No HR → say so; no decoupling and no HR fade.

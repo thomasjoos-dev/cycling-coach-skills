@@ -1,20 +1,38 @@
 # Profile
 
-Your own file. The intake fills it in after your yes; the other skills only read it and may propose text for you to paste in.
+Your own file. The intake fills it in, and the coach proposes a new line when something lasting changes. Nothing in it changes without your yes.
 Fill in what you know. Leave a heading empty rather than guessing: the skills will say what is missing.
 Keep your filled-in copy private (out of public repos and shared folders): heart rate, HRV, weight and test results are health data.
 
 Updated: [date]
 
 ## Goal
-- A race or event: [name, dates, days, distance, elevation]
-- Other goals this season: [name, dates, days, distance, elevation: one line per goal, training camps too]
-- What counts most: [e.g. riding well several days in a row, one fast climb, a finish time]
+Main goal first, training camps too. Only goals still ahead; for a race, date and priority follow OpenAthlete.
+
+| Priority | Goal | Date | Days, distance, elevation | What counts most | Why it matters |
+|---|---|---|---|---|---|
+| [A, B, C] | [race, event, camp or target] | [first and last day] | | [e.g. riding well several days in a row, a finish time] | |
+
+## Past goals
+Newest first, one row per goal. Dropped goals too.
+
+| Goal and date | Priority, days, distance, elevation | What counted most, and why it mattered | Build-up (periods, hours per week) | Result | Main lesson, or why dropped |
+|---|---|---|---|---|---|
+| | | | | [reached, partly, not, dropped] | |
 
 ## Starting point
 - Recent volume: [hours per week over the last 12 months, peaks]
 - FTP: [W, how and when measured] · HR max: [bpm] · Weight: [kg]
 - Injuries or breaks that still matter: [ ]
+
+## Rider type
+Filled by the assessment. A snapshot of its date, not today's form.
+- Date and basis: [date; indoor or outdoor; measured or estimated]
+- Type: [one sentence]
+- Power per kg: [5 min and 20 min in W/kg, with the weight used]
+- Climbing speed at 8 %: [m/h]
+- Strengths for the main goal: [up to 4, each with its value]
+- Gaps for the main goal: [up to 4, each with its value]
 
 ## Zones
 - Where your zones come from: [lab test, field test, OpenAthlete default]
@@ -68,8 +86,10 @@ From earlier seasons:
 | | | | | |
 
 ## Best powers
-| Duration | Best | Year | Source |
+| Duration | Best | Year | Source (indoor or outdoor) |
 |---|---|---|---|
+| 5 s | | | |
+| 1 min | | | |
 | 5 min | | | |
 | 20 min | | | |
 | 60 min | | | |
@@ -78,7 +98,7 @@ From earlier seasons:
 How your power holds up late in long rides and over consecutive days, with the rides it is based on: [ ]
 
 ## Risks for the goal
-[e.g. altitude, gearing on steep climbs, heat, a recurring break]
+What could get in the way besides your own level (that is under "Rider type", gaps): [e.g. altitude, gearing on steep climbs, heat, a recurring break]
 
 ## Tests this season
 [planned FTP, CP or durability tests, with dates]

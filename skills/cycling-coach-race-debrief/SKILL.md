@@ -1,7 +1,7 @@
 ---
 name: cycling-coach-race-debrief
 description: >-
-  Reviews one race or multi-day block day by day: work done, fresh vs late power, decline across days, climbing, food vs plan and recovery between nights, ending with what to keep and change. Use after a race, sportive, stage event or riding trip, e.g. "How did my three days in the mountains go?", "Debrief last weekend's gran fondo", "What did the dress rehearsal teach me?", "Compare my climbing across the training camp". Reads only; stores one short note after the rider says yes.
+  Reviews one race or multi-day block day by day: work done, fresh vs late power, decline across days, climbing, food vs plan and recovery between nights, ending with what to keep and change. Use after a race, sportive, stage event or riding trip, e.g. "How did my three days in the mountains go?", "Debrief last weekend's gran fondo", "What did the dress rehearsal teach me?", "Compare my climbing across the training camp". Reads first; stores one short note and the matching lines of the profile after the rider says yes.
 license: Apache-2.0
 ---
 
@@ -14,7 +14,7 @@ Debrief one race or block day by day and turn it into lessons the rider can use.
 - Per day: `get_activity` (duration, distance, elevation, avg and normalised power, RPE, feel, note) and `get_activity_streams` at 60 s (power, HR, cadence, altitude).
 - `get_messages` with the activity `eventId`: the rider's food log line and comments. Food lines start with "Eaten:" / "Drunk:"; also accept the same label in the rider's own language.
 - `get_metrics` for the nights before and after: HRV, sleep, resting HR. A recovery score may sit in the HRV note: take the percentage after "Whoop ·", whatever word sits between them.
-- `profile.md`: "Durability" (earlier trips), "Goal", "Risks for the goal".
+- `profile.md`: "Durability" (earlier trips), "Goal", "Past goals", "Risks for the goal".
 - Optional, read only: Strava for rides older than the rider's OpenAthlete history: `search_activities` (ride description = food and feel), `get_activity_streams` (`time`, `watts`, `heartrate`, `cadence`, `altitude`, `distance`, resolution about 1500), `get_activity_performance` (`best_efforts`, full resolution; a large call, so once per ride), Strava segments (`segment_id`). The rider's device platform (e.g. Garmin Connect) for HRV and sleep on older trips not in OpenAthlete.
 
 ## Steps
@@ -46,11 +46,12 @@ Debrief one race or block day by day and turn it into lessons the rider can use.
 3. Across days: decline or not, with figures.
 4. Keep / change.
 5. For the A-race or plan: what `cycling-coach-season-plan` or `cycling-coach-fuel-plan` should take along. Change nothing; refer to them.
-6. For `profile.md`: new facts as proposed text (e.g. a line for "Durability"); the rider pastes it.
+6. For `profile.md`, the text to save: new facts (e.g. a line for "Durability"). Was this a goal under "Goal" → also close it per *Goals*, item 4: build-up from the periods in `get_calendar` that led to it (at most 92 days per call), main lesson from step 6, and your own proposal for the result. A dress rehearsal or an ordinary trip gets no row.
+7. One closing question: is the result right, and may the note and the profile text be saved? *Goals*, item 5, follows after that answer.
 
 Label every figure per *Numbers* (measured with source and date / calculated / estimated).
 
 ## Rules
 - Strava and the device platform are read only.
 - A % of FTP uses the FTP valid on that date (`get_metrics` `FTP_CYCLING`), never today's FTP for an older trip.
-- Never write `profile.md`; never change the plan or fuel settings.
+- `profile.md`: only the text shown, after the yes, per *Keeping the rider's files current*, item 3. Never change the plan. A product the rider no longer tolerates: *Keeping the rider's files current*.

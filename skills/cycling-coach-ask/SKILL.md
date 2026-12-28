@@ -9,7 +9,7 @@ Read `rules.md` next to this file first: it holds the shared rules, and names in
 Answer one question well: with the rider's own data, briefly, and in the way a coach would say it.
 
 ## Before you start
-- Read `profile.md` ("Goal", "Recovery limits", "Time", "Preferences") and, for a food question, `fuel-products.md`. Missing → answer what the data allows, say what the profile would add, and offer `cycling-coach-intake` once.
+- Read `profile.md` ("Goal", "Past goals", "Recovery limits", "Time", "Preferences") and, for a food question, `fuel-products.md`. Missing → answer what the data allows, say what the profile would add, and offer `cycling-coach-intake` once.
 - `get_athlete_context` for today's date, FTP, zones and form.
 
 ## 1. What kind of question
@@ -21,6 +21,8 @@ Answer one question well: with the rider's own data, briefly, and in the way a c
 | The method | "Why only two hard sessions?", "Do I train polarized?" | step 4, item 5 |
 | Health | "I have a cold", "My knee hurts" | step 5 |
 | Toward the goal | "Is my FTP enough?", "Am I on track?" | step 6 |
+| Goals, now or earlier | "What am I working toward?", "How did I build up to last year's goal?" | "Goal" and "Past goals" in `profile.md`, with the races in `get_athlete_context` (*Goals*). An earlier build-up not in the profile → the periods in `get_calendar` of that year (at most 92 days per call), then *Goals*, item 7 |
+| A goal that is new, moved, changed or dropped | "My race is a week later", "I'm skipping the gran fondo" | *Goals*, item 2: offer the skill named there. Do not change anything here |
 | FTP or test history, a lab report | "Look up my FTP history", "What was my FTP in 2024?", "Here is my lactate test" | follow `cycling-coach-intake`, *Tests and FTP history*, right away instead of this skill; not installed → say so. Today's FTP alone is a number: step 3 |
 | A task in disguise | "Make tomorrow easier", "Plan my weekend", "How did my ride go?" | name the skill (week-plan, session-review, training-review, fuel-plan, race-debrief) and offer to run it. Do not do the task here |
 
@@ -67,6 +69,6 @@ Give the number, its period and source, and one line on what it means for the ri
 Values from `profile.md` count as data: name the profile as their source. An FTP the profile calls an estimate stays an estimate, even when OpenAthlete stores it as a metric.
 
 ## Rules
-- Read only. Every change to OpenAthlete or the rider's files goes through the skill that owns it, after a yes (*Propose, then wait*).
-- Short: the answer first, at most 6 lines of support, one question at the end only when there is something to decide (*Tone*).
+- Read only for OpenAthlete: every change there goes through the skill that owns it, after a yes (*Propose, then wait*). The rider's files: per *Keeping the rider's files current*.
+- Short: the answer first, at most 6 lines of support (a proposed file line comes on top), one question at the end only when there is something to decide (*Tone*).
 - Label every figure per *Numbers*; follow *Facts and self-check*.

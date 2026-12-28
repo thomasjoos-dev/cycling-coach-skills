@@ -8,7 +8,7 @@ Ten Claude skills for a cyclist who coaches themself on [OpenAthlete](https://op
 |---|---|---|
 | `cycling-coach-intake` | Start here. Checks your connections, asks what the data cannot tell, writes your profile files, then runs the baseline and proposes a first season plan | Your goal, periods and first sessions, after two yeses |
 | `cycling-coach-ask` | Answers loose questions with your data: ride hard today?, what does a number mean, how much did I ride, what now when ill | Nothing |
-| `cycling-coach-season-plan` | Sets up a season toward one or more goals, checks whether the build-up is on schedule, fills a period with key sessions | Periods and sessions, after your yes |
+| `cycling-coach-season-plan` | Sets up a season toward one or more goals, checks whether the build-up is on schedule, fills a period with key sessions, re-plans when you are ill or a goal moves | Races, periods and sessions, after your yes |
 | `cycling-coach-week-plan` | Builds or reworks one week inside the current period, from load and recovery | Sessions, after your yes |
 | `cycling-coach-fuel-plan` | Turns planned rides into an eat-and-drink schedule from your own products, logs what you ate, plans multi-day blocks | Fuel text on a session or ride, after your yes |
 | `cycling-coach-session-review` | Judges one finished ride against what it was meant to train | Nothing |
@@ -22,7 +22,8 @@ Ten Claude skills for a cyclist who coaches themself on [OpenAthlete](https://op
 Two places, each with its own job:
 
 - **OpenAthlete is the record.** Your rides, plan, zones, load and recovery live there. Whatever device you use, the skills read its data from OpenAthlete.
-- **Claude is the assistant.** The skills hold the working method, `profile.md` and `fuel-products.md` hold what is personal to you, and the OpenAthlete connector lets Claude read and write. A new chat starts empty, so anything worth keeping is saved in OpenAthlete or in your files.
+- **Claude is the assistant.** The skills hold the working method, `profile.md` and `fuel-products.md` hold what is personal to you, and the OpenAthlete connector lets Claude read and write. A new chat starts empty, so anything worth keeping is saved in OpenAthlete or in your files. Tell the coach something lasting, such as a new training day or a race that moved, and it proposes the new line for your profile.
+- **Your goals have a history.** OpenAthlete holds the race and the plan; your profile holds why the goal matters, and afterwards how you built up to it and how it went.
 
 Most skills follow the same loop: read from OpenAthlete, propose in the chat, wait for your yes, write back.
 

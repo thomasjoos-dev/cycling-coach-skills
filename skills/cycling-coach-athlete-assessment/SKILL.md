@@ -1,7 +1,7 @@
 ---
 name: cycling-coach-athlete-assessment
 description: >-
-  Builds a baseline picture of the rider from their full history - what kind of rider they are, what stands between them and their goal, what training has worked, and how far the numbers can be trusted - and proposes tests where data is missing. Use after an FTP or CP test, each quarter or at season start, e.g. "Give me a full baseline", "Am I a climber or a puncheur?", "What holds me back for my target event?", "Have I improved since last year?". Reads first; writes one note only after a yes.
+  Builds a baseline picture of the rider from their full history - what kind of rider they are, what stands between them and their goal, what training has worked, and how far the numbers can be trusted - and proposes tests where data is missing. Use after an FTP or CP test, each quarter or at season start, e.g. "Give me a full baseline", "Am I a climber or a puncheur?", "What holds me back for my target event?", "Have I improved since last year?". Reads first; writes one note and the matching lines of the profile only after a yes.
 license: Apache-2.0
 ---
 
@@ -13,8 +13,8 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
 
 ## Before you start
 - Call `get_athlete_context` for goal, FTP, weight and zones.
-- Read `profile.md`: "Goal", "Starting point", "What works for me", "Test history", "Power and heart rate", "Best powers", "Durability", "Risks for the goal". Name empty sections as missing.
-- `get_calendar` over the last 6 months (two calls of at most 92 days, `types: ["note"]`) for the latest note named "Assessment": that is the comparison baseline. None → no comparison column; say so.
+- Read `profile.md`: "Goal", "Past goals", "Starting point", "Rider type", "What works for me", "Test history", "Power and heart rate", "Best powers", "Durability", "Risks for the goal". Name empty sections as missing.
+- `get_calendar` over the last 6 months (two calls of at most 92 days, `types: ["note"]`) for the latest note named "Assessment": that is the comparison baseline. None → compare with "Rider type" and "Best powers" in the profile, with their dates; those empty too → no comparison column; say so.
 - Not for changing the plan (`cycling-coach-season-plan`) or for one ride (`cycling-coach-session-review`).
 
 ## Sources
@@ -69,11 +69,11 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
     Hilly rides: a spread from −15 % to +30 % across rides → "no clear loss", not a measurement. For multi-day trips, best 20 min per day (day 1 vs last day) is the stronger signal. The 2,000–3,000 kJ segment is context only: a weakness needs the after-3,000 kJ segment on 3 or more rides, or a test.
 13. Strava streams are samples every 20–30 s, not averages → weight each sample by the time to the next sample, and state that best 5 min is about 10–20 W imprecise.
 14. `get_capacities` drift is a supplement only. A durability test (5 min all-out fresh vs after 2,000–2,500 kJ) overrides everything.
-15. Name 2 to 4 assets and 2 to 4 gaps for the goal. Back each one with a measured value and its consequence for the goal; without a value it is a suspicion, and labelled so.
+15. Name up to 4 assets and up to 4 gaps for the main goal. Back each one with a measured value and its consequence for the goal; without a value it is a suspicion, and labelled so.
 
 **Q3: What training has worked for me?**
 16. Hours per month over the last 12 months; earlier seasons from `profile.md`.
-17. Which build gave measured gains (a test, or best 20 min afterwards)? Start from `profile.md` "What works for me" and add only what is new.
+17. Which build gave measured gains (a test, or best 20 min afterwards)? Start from `profile.md` "What works for me" and "Past goals" (which build-up, which result) and add only what is new.
 18. Recurring breaks: when and how long.
 
 **Q4: How reliable is the data?**
@@ -100,14 +100,15 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
 4. Durability summary: direction, number of rides, multi-day comparison.
 5. Strengths and weaknesses, each with its evidence.
 6. For the plan: 2 to 3 points for `cycling-coach-season-plan`. No plan changes here.
-7. Differences with `profile.md`: proposed text the rider pastes in, with the rows for "Power and heart rate" when there are any.
-8. After a test: the new row for "Test history" (date, kind, result, heart rate, indoor or outdoor, source, how sure): measured (a test), derived (best effort in a race or hard ride) or estimated.
-9. Next steps: which tests, and when.
-10. The proposed "Assessment" note, with a question asking for a yes.
+7. For `profile.md`, the text to save: "Rider type" as a whole (it replaces the older one; the older values are in the comparison), "Best powers" (indoor and outdoor in separate rows; an older, higher value stays with its year), "Durability", "Risks for the goal", other differences, and the rows for "Power and heart rate" when there are any. A strength or gap without a value (step 15) stays out.
+8. After a test: the new row for "Test history" (date, kind, result, heart rate, indoor or outdoor, source, how sure): measured (a test), derived (best effort in a race or hard ride) or estimated. The FTP under "Starting point" changes with it.
+9. A goal without a race that this test decides: close it (*Goals*, items 4 and 5), and ask whether the rider agrees with the result.
+10. Next steps: which tests, and when.
+11. The proposed "Assessment" note, with one question asking for a yes to the note and the profile text.
 
 ## Writes
 - Only after a yes (*Propose, then wait*): one note via `plan_sessions`, type note, name "Assessment", date today, at most 8 lines: date, FTP, best values indoor and outdoor, m/h at 8 %, rider type, top strength, top weakness. The next assessment reads it.
-- `profile.md`: never written; propose text only.
+- `profile.md`: only the text shown, after the same yes, per *Keeping the rider's files current*, item 3.
 - The plan: never changed by this skill.
 
 ## Rules

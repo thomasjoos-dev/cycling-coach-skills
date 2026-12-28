@@ -1,6 +1,6 @@
 # Fuel products
 
-Your own file. `cycling-coach-fuel-plan` reads it and only uses what is listed here; it never writes it.
+Your own file. `cycling-coach-fuel-plan` reads it and only uses what is listed here. Nothing in it changes without your yes.
 Take the values from the packaging or the maker's site, and note where and when you read them.
 
 Updated: [date] · Values from: [source]

@@ -63,7 +63,7 @@ Plan, log and review the rider's fuelling with their own products only.
 2. Logged intake: `get_messages` per activity, or the activity note. Read lines starting with "Eaten:" and "Drunk:", or the same labels in the rider's language (e.g. "Gegeten:", "Gedronken:").
 3. Per ride: planned g/h (from the session), eaten g/h (from the Eaten line), and how it went: decoupling in the last hour (`get_activity_streams`, 60 s; no HR → no decoupling for that ride), RPE, note.
 4. Report the number of rides with a log, eaten vs planned, and whether higher-carb rides ended better. No Eaten lines → report zero logs and no pattern. 5 rides or fewer → say it is an impression, not a pattern.
-5. Give 1 or 2 proposals for "My rules"; the rider edits the file.
+5. Give 1 or 2 proposals for "My rules"; save them after a yes, per *Keeping the rider's files current*, item 3.
 
 ## D. Multi-day
 1. Periods and races from `get_athlete_context` and `get_calendar`.
@@ -81,7 +81,7 @@ Plan, log and review the rider's fuelling with their own products only.
 All only after a yes (*Propose, then wait*):
 - A, D: `update_session`, fuel part of the description only. Saved sessions reach the rider's device immediately; say so.
 - B: first `get_messages` for the ride: an Eaten line already there → do not log twice, ask. Then `update_activity` with field `description` = the Eaten line (the field posts it as a message in the ride's thread, visible to a coach if the rider has one; *Changing the plan*, item 4).
-- `fuel-products.md`: never written; propose text only.
+- `fuel-products.md`: only per *Keeping the rider's files current*. A product tried once is not lasting; a carbs value the rider reads from the packaging is.
 
 ## Rules
 - No medical or diet advice. Stomach problems → recommend a sports dietitian.

@@ -19,8 +19,8 @@ Guide a rider from a fresh install to a profile, a goal and a first season plan 
 | No profile, or still the template | Phase 1 |
 | Profile filled, and the rider brings a lab report or asks for their FTP history | *Tests and FTP history*, then show the changed parts of `profile.md` for a yes (phase 3, items 2 and 3) and stop |
 | "Check my setup" | Phase 1 only; no profile yet → end by offering the intake |
-| Profile filled, but no note named "Assessment" in OpenAthlete (`get_calendar`, last 92 days, `types: ["note"]`) | Phase 4 ("continue my intake") |
-| Profile filled and an "Assessment" note exists, rider names a new goal | Phase 2, goal questions only, then phases 4 and 5 |
+| Profile filled, no new goal, and no note named "Assessment" in OpenAthlete (`get_calendar`, last 92 days, `types: ["note"]`) | Phase 4 ("continue my intake") |
+| Profile filled, rider names a new goal, with or without an "Assessment" note | Phase 2, goal questions only (and whether it comes next to the goals there are or instead of one: instead → that one is dropped, *Goals*, item 2), then phase 4 (an "Assessment" note of the last 92 days and no test since → use it, do not repeat the assessment, and write "Rider type" and "Risks for the goal" from it for the new main goal) and phase 5. The "Goal" line is saved with yes 2 |
 
 ## Phase 1: Setup check
 Run the checks in order. Report one table: check | status | what to do. A blocking item stops the intake until the rider has fixed it; then run the checks again.
@@ -50,10 +50,10 @@ Never ask for a password, token or code in the chat. Recommend only OpenAthlete'
 ## Phase 2: Conversation
 1. Do *Tests and FTP history*, item 1, first. Show what the data already says, in at most 6 lines: hours per week over the last 12 months, number of rides, FTP, its date and how sure it is, tests found, weight and its date, best 20 min (`get_records`), planned races, recovery source.
 2. Ask only what is missing, 2 to 3 questions at a time, in this order:
-   - **Goals:** each event, training camp or target of the season, with its date, distance, elevation and number of days; which one comes first; what counts most; why it matters.
+   - **Goals:** each event, training camp or target of the season, with its date, distance, elevation and number of days; which one comes first; what counts most; why it matters. Read "Past goals" first when it is filled.
    - **Time:** hours per week that are realistic, fixed days, indoor or outdoor, rest days.
    - **Equipment:** head unit or watch, power meter outdoors (on which bikes), trainer and whether it measures power.
-   - **Background:** training that worked before, injuries, health issues or breaks that still matter. And: "Do you have a report of a lactate or exercise test, or notes of earlier FTP tests? Add the PDF or a photo." → *Tests and FTP history*, item 2.
+   - **Background:** training that worked before, earlier goals and how they went (→ "Past goals"), injuries, health issues or breaks that still matter. And: "Do you have a report of a lactate or exercise test, or notes of earlier FTP tests? Add the PDF or a photo." → *Tests and FTP history*, item 2.
    - **Fuel:** products used on the bike with carbs per unit, bottle sizes and cage count, anything the stomach does not tolerate.
    - **Preferences:** the language to answer in, and anything else the coach should know.
 3. "I don't know" is a fine answer: the line stays empty after its colon (drop the [brackets]). Never fill a gap with a guess.
@@ -90,20 +90,20 @@ Older rides only say something about today next to the FTP of their own time, so
 4. The chat is already long → suggest a new chat in the same project with "Continue my intake": phase 4 starts from the saved profile.
 
 ## Phase 4: Baseline (no write)
-Follow `cycling-coach-athlete-assessment` with the new profile and goal. Show the rider only a summary of at most 6 lines: what kind of rider, the gap to the goal, what worked before, what data is missing, which tests are needed. Offer the full report, then go on whether or not the rider wants it. The "Assessment" note and the assessment's text for `profile.md` ("Durability", "Risks for the goal", "Power and heart rate") wait for yes 2.
+Follow `cycling-coach-athlete-assessment` with the new profile and goal. Show the rider only a summary of at most 6 lines: what kind of rider, the gap to the goal, what worked before, what data is missing, which tests are needed. Offer the full report, then go on whether or not the rider wants it. The "Assessment" note and the assessment's text for `profile.md` ("Rider type", "Best powers", "Durability", "Risks for the goal", "Power and heart rate") wait for yes 2.
 
 ## Phase 5: First season plan (yes 2)
 1. No A-race and no periods yet → follow `cycling-coach-season-plan`, mode D (set up): the main goal as A-race, the other goals next to it, periods up to each goal, lighter weeks and tests. Then mode B (fill a period) for the first 2 to 4 weeks only.
-2. A season already in OpenAthlete → follow mode A (track) against the goal and the rider's answers, and propose only changes. Existing race, periods and sessions are never created again.
+2. A season already in OpenAthlete → follow mode A (track) against the goal and the rider's answers, and propose only changes. A goal without periods yet → mode D for that goal, around what is there. Existing race, periods and sessions are never created again.
 3. Goal facts already in `profile.md` count as given: mode D confirms them and asks only what is still missing (other races, trips without a bike). Session names and descriptions in the rider's language.
 4. Later weeks come from `cycling-coach-week-plan` as the season runs.
-5. Show one proposal: the goals, the period table, the sessions of the first weeks (new or changed), the "Assessment" note, the profile additions from phase 4, and new text for "Season" and "Tests this season" in `profile.md`. Say that saved sessions reach the rider's device.
-6. After yes: write in this order, each as its skill describes it, skipping what already exists: race, periods, sessions, assessment note; then add the profile text to `profile.md` (Claude Code) or give the updated file (claude.ai). Then `get_calendar` and `get_training_load` to check what was saved, and report it.
+5. Show one proposal: the goals, the period table, the sessions of the first weeks (new or changed), the "Assessment" note, the profile additions from phase 4, and new text for "Goal" (a new or changed goal), "Past goals" (a goal it replaces), "Season" and "Tests this season" in `profile.md`. Say that saved sessions reach the rider's device.
+6. After yes: write in this order, each as its skill describes it, skipping what already exists: race, periods, sessions, assessment note; then add the profile text to `profile.md` (Claude Code) or give the updated file (claude.ai). A goal that was replaced: first its race goes, then its periods are changed to fit the new goal, per `cycling-coach-season-plan`, mode C, item 8, and only then the new race and what is still missing. Then `get_calendar` and `get_training_load` to check what was saved, and report it.
 
 ## Close
 Three lines at most: what now stands in OpenAthlete; what the rider does next (ride, log feel and RPE after each ride, a weekly review on Sunday, a week plan when the next weeks need filling); where the profile files are.
 
 ## Rules
-- Two yes moments. Nothing goes to OpenAthlete before yes 2; no file is saved before yes 1.
+- Two yes moments. Nothing goes to OpenAthlete before yes 2; no file is saved before yes 1. A rider who already has a profile and names a new goal has only yes 2.
 - The assessment and season-plan skills not installed → say which one is missing and stop after phase 3.
 - Label every figure per *Numbers*; follow *Facts and self-check*.
