@@ -231,7 +231,7 @@ Weeks of a phase are no build weeks: the count for the lighter week (item 6) sta
 | Current more than 25 % below usual, healthy | Usual, without extra. It came from a lack of time → only when the rider confirms the hours are there now; otherwise what fits |
 | Room under 10 % | Usual |
 | Room 10 to under 25 % | Usual +10 % |
-| Room 25 % or more | Usual +20 % |
+| Room 25 % or more | Usual +25 % |
 
 - **After a break** (item 2) current is low because of the break itself. Shorter than 4 weeks → skip the row "Current more than 25 % below usual"; the extra looks at the weeks before the break and at how the rider feels now. 4 weeks or longer → usual, without extra. Less than 6 months of data → the CTL on the day of the last normal ride.
 - The extra is only for a rider who feels fresh, meets no limit in *When to ease off* and completes the sessions; otherwise usual.
