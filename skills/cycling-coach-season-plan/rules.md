@@ -199,12 +199,13 @@ How much a week should hold: worked out by the coach, never taken from OpenAthle
 **1. Three reference points**, in one unit: heart rate load (TRIMP), or TSS. Never mix or add the two.
 - **Current:** CTL today.
 - **Usual:** mean CTL over the last 12 months, breaks included. 6 to 12 months of data → the mean of what there is; say so.
-- **Peak:** the highest CTL held for at least 6 weeks in a row and handled well, with its date. A collapse, exhaustion or illness from overload right after it → it does not count, and neither does a level the rider is failing at now; take the next highest. Not known how it was handled → ask; no answer → no extra above usual (item 3). Older than 2 years → say the evidence is weaker.
+- **Peak:** the highest mean load over 4 full weeks in a row (Monday to Sunday), handled well, with its dates; ÷ 7 to compare it with CTL. A lighter week inside those 4 counts as it was ridden. No week with a camp or multi-day trip (3 or more days of riding in a row away from home) in them: those 4 weeks do not count, take 4 others. A collapse, exhaustion or illness from overload right after it → it does not count, and neither does a level the rider is failing at now; take the next highest. Not known how it was handled → ask; no answer → take the next highest that is known to be handled well, and name the one left out; none → no peak and no room, start without extra (item 3). Left out for how it was handled → the next one shares no week with it.
+- **An older peak counts.** Look back 3 years, further when the rider names an older peak, and take the highest, whatever its age. It ended more than 2 years ago → it stays the peak, for room and ceiling too; say the evidence is weaker, and give the highest of the last 2 years next to it, with its dates and how it was handled (or "not known"). Never leave a higher one out without saying so, with the reason (handling, camp, too few rides with a load).
 - **Room** = (peak − usual) ÷ usual.
 
 They are needed when a plan starts and around a phase from item 2, not for an ordinary week (item 6). They come from "Load history" and "Load reference" in `profile.md`; missing, dated more than 4 weeks ago, or a break, illness or camp since → work them out again (`cycling-coach-athlete-assessment`, *Load history*) and say so.
 
-Unit: TRIMP when at least 80 % of the hours of the last 12 months (or of the months there are) have a usable load, because sessions are planned in it; otherwise TSS on the same condition; neither, or less than 12 weeks of data → the same rules on hours per week: mean of the last 6 weeks, mean of 12 months, best 6-week mean, with a week of a camp or multi-day trip counted as the mean of the other weeks. Load per week = CTL × 7. Hours per week = that load ÷ the rider's own load per hour in the same months. TSS or hours only → plan on the hours, and take the taper from its cut in hours: no form can be worked out.
+Unit: TRIMP when at least 80 % of the hours of the last 12 months (or of the months there are) have a usable load, because sessions are planned in it; otherwise TSS on the same condition; neither, or less than 12 weeks of data → the same rules on hours per week: mean of the last 6 weeks, mean of 12 months, best 4-week mean as under **Peak**. In the mean of the last 6 weeks, a week with a camp or multi-day trip counts as the mean of the other weeks. Load per week = CTL × 7. Hours per week = that load ÷ the rider's own load per hour in the same months. TSS or hours only → plan on the hours, and take the taper from its cut in hours: no form can be worked out.
 
 **2. First a temporary phase?** The first row that fits. Percentages hold for load and hours alike. A break = the days between the last normal ride and the first ride back; ill for up to 4 days (*Illness*) is no break here. A week here is Monday to Sunday. First ride back later than Monday → the rest of that week comes before the start-up week: all easy, the start-up week's load × the days left ÷ 7. Already riding again → a full week since the first ride back that held at least 80 % of the start-up week's load counts as the start-up week: go on after it.
 
@@ -229,14 +230,14 @@ Weeks of a phase are no build weeks: the count for the lighter week (item 6) sta
 | Training camp in the last 6 weeks | CTL of the day before the camp |
 | Current more than 25 % below usual, healthy | Usual, without extra. It came from a lack of time → only when the rider confirms the hours are there now; otherwise what fits |
 | Room under 10 % | Usual |
-| Room 10 to 25 % | Usual +10 % |
+| Room 10 to under 25 % | Usual +10 % |
 | Room 25 % or more | Usual +20 % |
 
 - **After a break** (item 2) current is low because of the break itself. Shorter than 4 weeks → skip the row "Current more than 25 % below usual"; the extra looks at the weeks before the break and at how the rider feels now. 4 weeks or longer → usual, without extra. Less than 6 months of data → the CTL on the day of the last normal ride.
 - The extra is only for a rider who feels fresh, meets no limit in *When to ease off* and completes the sessions; otherwise usual.
 - **Ceiling:** with extra never above 90 % of peak, and never below usual.
 - **Current is higher** than the outcome, the rider is healthy and it does not come from a camp or from overload → start on current: usual lags behind a steady build-up.
-- **Usual under 4 hours a week,** fresh, and time to spare: 30 minutes a week more than the mean of the last 6 weeks (45 when the rider wants more) if that is more than the outcome, also when that passes the ceiling, but not above peak.
+- **Usual under 4 hours a week,** fresh, and time to spare: 30 minutes a week more than the mean of the last 6 weeks (45 when the rider wants more) if that is more than the outcome, also when that passes the ceiling, but not above peak when there is one.
 
 **4. Time.** The hours the rider has are always the limit. They hold less than the starting point → that is the start; say CTL will go down.
 
@@ -248,7 +249,7 @@ Weeks of a phase are no build weeks: the count for the lighter week (item 6) sta
 
 **6. Growth.** Right after a phase, *After the phase* in item 2 gives the base, never a week from before the break. Otherwise at most about 10 % a week over the last normal week as it was ridden (no lighter week, camp, taper or phase from item 2, and no week under about 80 % of its plan, whatever the reason), in load, with hours as a check. After 3 build weeks a lighter one, about −30 %; a week under about 80 % of its plan counts as that lighter week, so the count starts again after it. Healthy and away from the bike for 8 days up to 4 weeks → the first week back at most the last normal week, without growth. Less than 80 % of the hours of the last 3 weeks with a load → judge on hours. A multi-day block or camp may go over it, with the reason (*Hard days in a row*). Sessions already planned go over it → add none above zone 2; that alone is no reason to cut an easy ride (*Before cutting a session*).
 
-**Say why.** Give current, usual, peak and room, the row that decided, the start in load and hours, and what was assumed. All percentages and limits here are the coach's own estimates; starting near what the rider does and can handle is common coaching practice. No CTL or TSB value approves a start: those limits let a rider with few hours double the week.
+**Say why.** Give current, usual, peak and room, the row that decided (or the ceiling, when that set the start), the start in load and hours, and what was assumed. All percentages and limits here are the coach's own estimates; starting near what the rider does and can handle is common coaching practice. No CTL or TSB value approves a start: those limits let a rider with few hours double the week.
 
 ## Reachable build-up
 Can the build-up a goal needs still be ridden in the time that is left? Asked when a goal is set and again when things change. It judges the build-up, never the result: say so in one sentence with every verdict, and name what else the goal asks (food, altitude, race sense, for example). Two answers, never mixed: on schedule (item 2) and reachable (item 3). A rider can be behind and still get there.

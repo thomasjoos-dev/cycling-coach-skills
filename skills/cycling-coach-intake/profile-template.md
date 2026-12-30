@@ -83,7 +83,7 @@ Where a plan can start. A snapshot: worked out again after 4 weeks, or after a b
 - Date and unit: [date; TRIMP, TSS or hours]
 - Current: [CTL, load and hours per week]
 - Usual, last 12 months: [CTL, load and hours per week]
-- Peak, held 6 weeks and handled well: [CTL, load per week, when]
+- Peak, best 4 weeks without a camp: [load and hours per week, load ÷ 7 as CTL, dates, how it was handled; older than 2 years → also the highest of the last 2 years; a higher one left out, and why]
 - Start: [load and hours per week; a temporary phase first, week by week]
 - Why: [the rule that decided, and what was assumed]
 
