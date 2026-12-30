@@ -213,11 +213,11 @@ Unit: TRIMP when at least 80 % of the hours of the last 12 months (or of the mon
 |---|---|
 | Ill now, or not confirmed as recovered | *Illness*; no figures |
 | Break through an injury or operation, start-up week not ridden yet, and nobody has said that training is allowed again (in the chat, the period's description or `profile.md`) | Ask, also when the rider is riding already. Any line that allows training is an answer, in whatever words ("my physio says I can ride again"); no doctor's letter is needed, unless the description says "Doctor's OK needed". A limit in it (indoor only, from a date) holds for the sessions; rides alone are no answer. Sessions already in the calendar → advise not to ride them until the answer. No load, no sessions and no starting point from item 3 until the answer. A yes → write it with its date in the period's description or `profile.md`, with the next proposal |
-| Break of 5 days or more through illness, injury or operation, and the rider says they are recovered or may train again; or a break of 4 weeks or longer for another reason (under 1 hour a week counts as a break) | One start-up week: the starting point of item 3 −20 %, all easy |
+| Break of 5 days or more through illness, injury or operation, and the rider says they are recovered or may train again; or a break of 4 weeks or longer for another reason (under 1 hour a week counts as a break) | One start-up week, all easy: usual −20 %. Starting point of items 3 and 4 below usual, or less than 6 months of data → that starting point −20 % |
 | Overload: at least two of these three in the last 2 weeks: a limit in *When to ease off* met; key sessions missed or not finished because of fatigue; tired for more than a week. Reason for a missed session not known → ask | Usual −20 %, never above current, no high session, for at least 2 full weeks and until the signs are gone |
 
 Which sessions fit in these weeks: *Training mix*. No FTP or CP test in a phase; from the week after it a test may be ridden, in the place of the high session. Until that test, after a break of 4 weeks or longer or with an FTP older than 8 weeks, the FTP is an estimate and no session gets a power target: easy rides go by heart rate or RPE, a middle session by RPE 5 to 6, a high one by RPE 7 to 8. **After the phase:**
-- start-up week → the starting point of item 3 from the next week on, as the first of the 3 weeks of item 5;
+- start-up week → the starting point of items 3 and 4 from the next week on, as the first of the 3 weeks of item 5;
 - overload → the 3 weeks of item 5 on usual, without extra, also when current is higher.
 
 Weeks of a phase are no build weeks: the count for the lighter week (item 6) starts after them.
