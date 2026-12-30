@@ -1,7 +1,7 @@
 ---
 name: cycling-coach-athlete-assessment
 description: >-
-  Builds a baseline picture of the rider from their full history - what kind of rider they are, what stands between them and their goal, what training has worked, and how far the numbers can be trusted - and proposes tests where data is missing. Use after an FTP or CP test, each quarter or at season start, e.g. "Give me a full baseline", "Am I a climber or a puncheur?", "What holds me back for my target event?", "Have I improved since last year?". Reads first; writes one note and the matching lines of the profile only after a yes.
+  Builds a baseline picture of the rider from their full history - what kind of rider they are, what stands between them and their goal, what training has worked, what weekly load they are used to and can start a plan on, and how far the numbers can be trusted - and proposes tests where data is missing. Use after an FTP or CP test, each quarter or at season start, e.g. "Give me a full baseline", "Am I a climber or a puncheur?", "What holds me back for my target event?", "Have I improved since last year?", "What weekly load should I start on?". Reads first; writes one note and the matching lines of the profile only after a yes.
 license: Apache-2.0
 ---
 
@@ -13,7 +13,7 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
 
 ## Before you start
 - Call `get_athlete_context` for goal, FTP, weight and zones. An FTP test ridden since that FTP was set → *After an FTP test* first.
-- Read `profile.md`: "Goal", "Past goals", "Starting point", "Rider type", "What works for me", "Test history", "Power and heart rate", "Best powers", "Durability", "Risks for the goal". Name empty sections as missing.
+- Read `profile.md`: "Goal", "Past goals", "Starting point", "Rider type", "What works for me", "Test history", "Load history", "Load reference", "Time", "Power and heart rate", "Best powers", "Durability", "Risks for the goal". Name empty sections as missing.
 - `get_calendar` over the last 6 months (two calls of at most 92 days, `types: ["note"]`) for the latest note named "Assessment": that is the comparison baseline. None → compare with "Rider type" and "Best powers" in the profile, with their dates; those empty too → no comparison column; say so.
 - Not for changing the plan (`cycling-coach-season-plan`) or for one ride (`cycling-coach-session-review`).
 
@@ -90,6 +90,17 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
 27. Rides: OpenAthlete `get_activities`; heart rate missing there → Strava when connected, read only, at most 20 rides in all (`get_activity_performance`, one call each: average heart rate and watts, and laps). Steady rides → the share at FTP per *Expected load*, item 2a, with the FTP of that time. Interval sessions with laps → load by the formula from the heart rate of all laps together, warm-up and recovery included, ÷ load from their power, same kind of session together, at least 3; the median = the interval correction.
 28. Proposed rows for "Power and heart rate": period and phase, FTP then, share at FTP, interval correction with the kind of session, number of rides. These thresholds are the coach's own estimates.
 
+**Load history** (full baseline, or a question about load; the answer to "where do I start?" is *Weekly load*)
+29. Look back up to 3 years, further only when the rider names an older peak. First `get_training_volume` per year and per week: hours, and from when rides are there. Then OpenAthlete `get_activities` (one year per call). Only for years missing there → Strava or Garmin when connected, read only, for the hours; never their load or fitness figures. Cycling only; OpenAthlete's CTL also counts other sports: many hours of those → say so. Work in code when available.
+30. **Coverage first.** Per period and per unit: hours with a usable load ÷ all hours ridden.
+    - TRIMP: the ride has a load from measured heart rate. An average heart rate that cannot be right for the ride (as low as at rest during hours of hard riding) → not usable.
+    - TSS: the ride has a `normalizedPower` from a power meter or trainer, and the FTP of that time is known ("Test history", `get_metrics` `FTP_CYCLING`): the last one before the ride, or a test at most 8 weeks after it. A lower limit ("at least") does not count. TSS = hours × (normalized power ÷ FTP)² × 100. An average power alone can be an estimate → not usable. FTP estimated, older than 6 months, or from before a break of 4 weeks or longer → the TSS is an estimate, say so.
+    - Below 80 % → that unit stays empty for the period, and only the hours are given. A ride without a load is never a rest day.
+31. **CTL.** TRIMP with every ride covered → from `get_training_load`. Otherwise work it out, the one exception to not recomputing: per day CTL × 0.976 + load × 0.024, a day without a ride is 0, a ride without a load gets its hours × the median load per hour of the period, labelled estimated. The first 12 weeks of a series, and the first 12 weeks after a stretch below 80 %, are run-up: too low, so write "run-up" instead of a CTL, and take no reference point from them. Load per week may still be given.
+32. **Periods.** Those in the calendar; none → cut at a break of 4 weeks or longer, a clear change in hours, or per season. At most about 8 rows; a shorter break is named inside its row. No rides at all → "no rides" for the hours covered. Per row: hours and load per week as the mean over its weeks, CTL at start and end, hours covered, what it was (build, camp, illness, little time) and how it was handled: a test, "What works for me", "Past goals", session notes, or the rider. Not known → write "not known"; never guess a cause.
+33. **Reference points** per *Weekly load*, item 1, then the start per items 2 to 4. Fresh and completing sessions: from the last 4 weeks in `get_calendar` and the limits in *When to ease off*; the hours per week from "Time". One question to the rider for what only they know: how the peak was handled, why a dip came, whether the hours are there now.
+34. Not in the history: values per day or week, ATL or TSB, fitness figures of another app, wished-for load.
+
 ## What the rider gets
 **One single question** ("Am I a climber?") → the short form, at most 12 lines: the answer in one sentence, the 3 to 5 values it rests on, what it means for the goal, how sure it is, and an offer to make the full assessment. No note, no profile text, no test schedule. Do only the steps the question needs.
 
@@ -99,16 +110,17 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
 3. Climbing: m/h at 6–10 % and hours climbing per race day.
 4. Durability summary: direction, number of rides, multi-day comparison.
 5. Strengths and weaknesses, each with its evidence.
-6. For the plan: 2 to 3 points for `cycling-coach-season-plan`. No plan changes here.
-7. For `profile.md`, the text to save: "Rider type" as a whole (it replaces the older one; the older values are in the comparison), "Best powers" (indoor and outdoor in separate rows; an older, higher value stays with its year), "Durability", "Risks for the goal", other differences, and the rows for "Power and heart rate" when there are any. A strength or gap without a value (step 15) stays out.
-8. After a test: the new row for "Test history" (date, kind, result, heart rate, indoor or outdoor, source, how sure): measured (a test), derived (best effort in a race or hard ride) or estimated. The FTP under "Starting point" changes with it, unless the rider put back or kept the old one.
-9. A goal without a race that this test decides: close it (*Goals*, items 4 and 5), and ask whether the rider agrees with the result.
-10. Next steps: which tests, and when.
-11. The proposed "Assessment" note, with one question asking for a yes to the note and the profile text.
+6. Load: the "Load history" table; current, usual, peak and room; the start in load and hours per week, with the row that decided and why (*Weekly load*).
+7. For the plan: 2 to 3 points for `cycling-coach-season-plan`. No plan changes here.
+8. For `profile.md`, the text to save: "Rider type" as a whole (it replaces the older one; the older values are in the comparison), "Best powers" (indoor and outdoor in separate rows; an older, higher value stays with its year), "Durability", "Risks for the goal", "Load history" (new rows on top, older rows stay), "Load reference" as a whole, other differences, and the rows for "Power and heart rate" when there are any. A strength or gap without a value (step 15) stays out.
+9. After a test: the new row for "Test history" (date, kind, result, heart rate, indoor or outdoor, source, how sure): measured (a test), derived (best effort in a race or hard ride) or estimated. The FTP under "Starting point" changes with it, unless the rider put back or kept the old one.
+10. A goal without a race that this test decides: close it (*Goals*, items 4 and 5), and ask whether the rider agrees with the result.
+11. Next steps: which tests, and when.
+12. The proposed "Assessment" note, with one question asking for a yes to the note and the profile text.
 
 ## Writes
 - The FTP after a test: per *After an FTP test*.
-- Only after a yes (*Propose, then wait*): one note via `plan_sessions`, type note, name "Assessment", date today, at most 8 lines: date, FTP, best values indoor and outdoor, m/h at 8 %, rider type, top strength, top weakness. The next assessment reads it.
+- Only after a yes (*Propose, then wait*): one note via `plan_sessions`, type note, name "Assessment", date today, at most 8 lines: date, FTP, best values indoor and outdoor, m/h at 8 %, rider type, top strength, top weakness, start load per week. The next assessment reads it.
 - `profile.md`: only the text shown, after the same yes, per *Keeping the rider's files current*, item 3.
 - The plan: never changed by this skill.
 

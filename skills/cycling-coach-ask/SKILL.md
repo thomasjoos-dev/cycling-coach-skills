@@ -18,6 +18,7 @@ Answer one question well: with the rider's own data, briefly, and in the way a c
 | Today | "Can I go hard today?", "Ride or rest?" | step 2 |
 | A number | "How many hours this month?", "My best 20 min?" | step 3 |
 | A term | "What is HRV?", "What does TSB −20 mean?" | step 4 |
+| Load per week | "How much should I ride this week?", "What load can I start on?" | This week: the plan in `get_calendar`, next to *Weekly load*, item 6. A start: "Load reference" in `profile.md`; missing or old → offer `cycling-coach-athlete-assessment` |
 | The method | "Why only two hard sessions?", "Do I train polarized?" | step 4, item 5 |
 | Health | "I have a cold", "My knee hurts" | step 5 |
 | Toward the goal | "Is my FTP enough?", "Am I on track?" | step 6 |

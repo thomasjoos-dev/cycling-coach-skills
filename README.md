@@ -14,7 +14,7 @@ Ten Claude skills for a cyclist who coaches themself on [OpenAthlete](https://op
 | `cycling-coach-session-review` | Judges one finished ride against what it was meant to train | Nothing, except your new FTP after a test |
 | `cycling-coach-training-review` | Compares a recent stretch with the stretch before: adherence, intensity, load, recovery | A review note and any session changes, after your yes |
 | `cycling-coach-race-debrief` | Looks back on a race or multi-day trip, day by day | One note, after your yes |
-| `cycling-coach-athlete-assessment` | A baseline picture: what kind of rider you are, what stands between you and your goal, how far the data can be trusted | One note, after your yes |
+| `cycling-coach-athlete-assessment` | A baseline picture: what kind of rider you are, what stands between you and your goal, what weekly load you can start on, how far the data can be trusted | One note, after your yes |
 | `cycling-coach-whoop-sync` | Copies nightly recovery and sleep from WHOOP into OpenAthlete as metrics, every day on its own once you schedule it | Metrics, without asking (that is its job) |
 
 ## How it fits together
@@ -41,6 +41,7 @@ Most skills follow the same loop: read from OpenAthlete, propose in the chat, wa
 ## How sessions are built
 
 - **On power.** Every step has a target in % of your FTP, indoors and outdoors, so targets move along when your FTP changes. After an FTP test the coach puts the new value in OpenAthlete and tells you; say so and it goes back. All-out tests are the exception: those you ride on feel.
+- **A start that fits you.** Where a plan begins comes from what you ride now, what you are used to over a year, and the most you have handled well. The coach works out the load of each week itself and says why.
 - **Load from your own rides.** What a session will cost is worked out from how your heart rate answers to power in your recent rides, not from a general guess. A lab report or old FTP tests help: add them in the intake.
 - **With heart rate as a check.** The description of each session gives the heart rate zone in bpm per part of the ride, from your cycling zones in OpenAthlete, and says what to do when it does not match.
 - **No power meter?** Then heart rate becomes the target.
@@ -135,7 +136,7 @@ This is an early version, open for testing and review. So far one rider has test
 Known limits:
 - **Cycling only.** The skills have no rules for running or other sports. If you also run, check how a plan or review treats those sessions before you say yes: they may be ignored or counted as rides.
 - Most tests were dry runs. Writing to OpenAthlete is less tested, so read each proposal before you approve it.
-- Season planning has rough edges: a multi-day race is stored as one date, and the 10 % weekly growth limit can clash with the target hours of a period.
+- Season planning has rough edges: a multi-day race is stored as one date, and the limit on weekly growth can clash with the target hours of a period.
 
 Good places to start:
 1. Run the intake from an empty folder or project: "Help me get started".

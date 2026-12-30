@@ -71,6 +71,22 @@ FTP and threshold through the years, newest first. Older values serve to read th
 |---|---|---|---|---|---|---|
 | | [20 min, ramp, lactate, best effort] | [W, and which of the two] | [bpm] | | [lab report, ride, own note] | [measured, derived, estimated] |
 
+## Load history
+What the rider was used to, newest first, one row per period; filled by the assessment. TSS and TRIMP are different scales: never add or compare them. A unit with too little data stays empty.
+
+| Period | Hours per week | TSS per week | TRIMP per week | CTL in TSS (start → end) | CTL in TRIMP (start → end) | Hours covered (TSS / TRIMP) | What it was, and how it was handled |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | [e.g. build, FTP +8 W; reaction not known] |
+
+## Load reference
+Where a plan can start. A snapshot: worked out again after 4 weeks, or after a break, illness or camp.
+- Date and unit: [date; TRIMP, TSS or hours]
+- Current: [CTL, load and hours per week]
+- Usual, last 12 months: [CTL, load and hours per week]
+- Peak, held 6 weeks and handled well: [CTL, load per week, when]
+- Start: [load and hours per week; a temporary phase first, week by week]
+- Why: [the rule that decided, and what was assumed]
+
 ## Power and heart rate
 The coach uses this to work out what a session costs when there are too few recent rides.
 
