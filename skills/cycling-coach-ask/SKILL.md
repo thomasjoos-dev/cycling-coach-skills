@@ -21,7 +21,7 @@ Answer one question well: with the rider's own data, briefly, and in the way a c
 | Load per week | "How much should I ride this week?", "What load can I start on?" | This week: the plan in `get_calendar`, next to *Weekly load*, item 6. A start: "Load reference" in `profile.md`; missing or old → offer `cycling-coach-athlete-assessment` |
 | The method | "Why only two hard sessions?", "Do I train polarized?" | step 4, item 5 |
 | Health | "I have a cold", "My knee hurts" | step 5 |
-| Toward the goal | "Is my FTP enough?", "Am I on track?" | step 6 |
+| Toward the goal | "Is my FTP enough?", "Am I on track?", "Is my goal still realistic?" | step 6 |
 | Goals, now or earlier | "What am I working toward?", "How did I build up to last year's goal?" | "Goal" and "Past goals" in `profile.md`, with the races in `get_athlete_context` (*Goals*). An earlier build-up not in the profile → the periods in `get_calendar` of that year (at most 92 days per call), then *Goals*, item 7 |
 | A goal that is new, moved, changed or dropped | "My race is a week later", "I'm skipping the gran fondo" | *Goals*, item 2: offer the skill named there. Do not change anything here |
 | FTP or test history, a lab report | "Look up my FTP history", "What was my FTP in 2024?", "Here is my lactate test" | follow `cycling-coach-intake`, *Tests and FTP history*, right away instead of this skill; not installed → say so. Today's FTP alone is a number: step 3 |
@@ -65,8 +65,9 @@ Give the number, its period and source, and one line on what it means for the ri
 ## 6. Toward the goal
 1. The goal's demand from `profile.md` "Goal" and the race in `get_athlete_context`: per day distance, elevation, number of days.
 2. Set it against measured capability: `get_records` for outdoor and for indoor rides separately (best powers; the profile may say which counts), `get_capacities` (climbing speed per gradient, power over long rides), and hours ridden.
-3. Say what the data shows and what it does not show. No "enough" or "not enough" without a yardstick in the data; no physics estimates when a measured value exists.
-4. Offer `cycling-coach-athlete-assessment` for the full picture, or `cycling-coach-season-plan` to check the build-up.
+3. On track, or still realistic → the last verdict in "Risks for the goal", with its date, and the signal of *Reachable build-up*, item 2. No new verdict here.
+4. Say what the data shows and what it does not show. No "enough" or "not enough" without a yardstick in the data; no physics estimates when a measured value exists.
+5. Offer `cycling-coach-athlete-assessment` for the full picture, or `cycling-coach-season-plan` to check whether the build-up is on schedule and the goal still reachable.
 
 Values from `profile.md` count as data: name the profile as their source. An FTP the profile calls an estimate stays an estimate, even when OpenAthlete stores it as a metric.
 

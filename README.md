@@ -8,11 +8,11 @@ Ten Claude skills for a cyclist who coaches themself on [OpenAthlete](https://op
 |---|---|---|
 | `cycling-coach-intake` | Start here. Checks your connections, asks what the data cannot tell, writes your profile files, then runs the baseline and proposes a first season plan | Your goal, periods and first sessions, after two yeses |
 | `cycling-coach-ask` | Answers loose questions with your data: ride hard today?, what does a number mean, how much did I ride, what now when ill | Nothing |
-| `cycling-coach-season-plan` | Sets up a season toward one or more goals, checks whether the build-up is on schedule, fills a period with key sessions, re-plans when you are ill or a goal moves | Races, periods and sessions, after your yes |
+| `cycling-coach-season-plan` | Sets up a season toward one or more goals, checks whether the build-up is on schedule and the goal still feasible, fills a period with key sessions, re-plans when you are ill or a goal moves | Races, periods and sessions, after your yes |
 | `cycling-coach-week-plan` | Builds or reworks one week inside the current period, from load and recovery | Sessions, after your yes |
 | `cycling-coach-fuel-plan` | Turns planned rides into an eat-and-drink schedule from your own products, logs what you ate, plans multi-day blocks | Fuel text on a session or ride, after your yes |
 | `cycling-coach-session-review` | Judges one finished ride against what it was meant to train | Nothing, except your new FTP after a test |
-| `cycling-coach-training-review` | Compares a recent stretch with the stretch before: adherence, intensity, load, recovery | A review note and any session changes, after your yes |
+| `cycling-coach-training-review` | Compares a recent stretch with the stretch before: adherence, intensity, load, recovery. Over a month or block also: is the goal still feasible? | A review note and any session changes, after your yes |
 | `cycling-coach-race-debrief` | Looks back on a race or multi-day trip, day by day | One note, after your yes |
 | `cycling-coach-athlete-assessment` | A baseline picture: what kind of rider you are, what stands between you and your goal, what weekly load you can start on, how far the data can be trusted | One note, after your yes |
 | `cycling-coach-whoop-sync` | Copies nightly recovery and sleep from WHOOP into OpenAthlete as metrics, every day on its own once you schedule it | Metrics, without asking (that is its job) |
