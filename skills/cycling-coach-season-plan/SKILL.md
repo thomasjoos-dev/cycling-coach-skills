@@ -39,7 +39,7 @@ Read `get_training_load` from the start of the period up to today: done load, CT
 ## B. Fill a period
 Read the period description, the previous period and current FTP. Sessions fall in the coming 7 days → also `get_metrics` for the limits in *When to ease off* (HRV 90 nights, with the recovery score in its notes; resting heart rate 33 days); a limit met → the mild step of *When to ease off* in those days, tests included, and say so; easy rides stay.
 1. Period = the one the rider names, else the next empty one.
-2. Hours and load per the description. The first period of a plan starts on the starting point of *Weekly load* (items 1 to 5, a temporary phase first when one applies); after that growth and lighter weeks per its item 6.
+2. Hours and load per the description. The first period of a plan starts on the starting point of *Weekly load* (items 1 to 5; a temporary phase applies → that first, then *After the phase* in item 2); after that growth and lighter weeks per its item 6.
 3. Check every week: the expected load of its sessions together (*Expected load*) against that week's load; no expected load possible → hours. A taper: estimate the form on the morning of the main goal and choose its length and depth so that it reaches the figure in *Before cutting a session* (*Form on a test or race day*), within the taper row of mode D. A longer taper than the period says → propose the new date with `update_period`.
 4. Per week: 2 key sessions (type from the description; middle or high per *Training mix*), 1 long ride, easy rides to fill the hours. Never two hard days in a row, except a multi-day block named in the period description; dose, content and the two rest days on each side per *Hard days in a row*.
 5. Key sessions progress by more repetitions or longer, not harder, unless the description says otherwise; high work stays within the maximum of *Training mix*.
@@ -63,7 +63,7 @@ Read the period description, the previous period and current FTP. Sessions fall 
 1. Injury or travel: propose `create_period` (kind, from, to) and show which sessions fall inside.
    Travel without a bike: those sessions are dropped, not caught up. One exception: one missed middle session may go into the long ride of the same week, after the trip, when that ride keeps its planned length and the week's load still ends lower than planned. Say to leave it out when tired from the trip. Hard intervals never move into that weekend.
 2. After yes: create the period; per session inside it (travel without a bike: only what item 1 allows), move (`move_sessions`), make lighter (`update_session`) or drop. Drop = `delete_sessions`, only if it was in the proposal.
-3. First two weeks after an unexpected break of 5 days or more (illness, injury): sessions per *Training mix*, load per *Weekly load*, item 2 (three weeks). A date on which the mix changes that falls in those weeks moves with them.
+3. First weeks after an unexpected break of 5 days or more (illness, injury): sessions per *Training mix*, load per *Weekly load*, item 2 (three weeks). A date on which the mix changes that falls in those weeks moves with them.
 4. A planned rest week after a heavy block (e.g. holiday after a dress rehearsal) is itself the recovery; the week after may be a key week.
 5. Missed weeks without a period (simply not ridden): do not catch up by stacking later; shift the build-up and state what no longer fits before the race.
 6. Changing a period date: `update_period` only after yes; state which periods shift.
@@ -101,7 +101,7 @@ Read `get_training_volume` per month for the last 12 months, `get_activities` fo
 | Lighter week | *Weekly load*, item 6 |
 | Trips and holidays | Their own period (kind travel) |
 
-7. The first period starts on the starting point of *Weekly load*; from there hours and load grow per its item 6, toward the hours in the profile.
+7. The first period starts on the starting point of *Weekly load* (after a temporary phase: *After the phase* in its item 2); from there hours and load grow per its item 6, toward the hours in the profile.
 8. Last 4 weeks much lower than the months before: find out why first (illness, injury, a chosen break, little time), because the reason decides the row in *Weekly load*. Weeks more than 3 weeks ahead are provisional: check them again when they come near.
 9. Too few weeks: state what gets cut (usually part of Base) and what that costs.
 10. Existing periods in the same months: never overwrite silently; show them next to the proposal and ask: keep, adjust (`update_period`) or replace (after yes, per *Goals*, item 6: end it early, or `delete_period` when nothing was ridden in it).
