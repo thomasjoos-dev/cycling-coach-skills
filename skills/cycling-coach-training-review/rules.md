@@ -294,12 +294,12 @@ Weeks of a phase are no build weeks: the count for the lighter week (item 6) sta
 **Say why.** Give current, usual, peak and room, the row that decided (or the ceiling, when that set the start), the start in load and hours, and what was assumed. All percentages and limits here are the coach's own estimates; starting near what the rider does and can handle is common coaching practice. A new FTP changes the planned load, never what a week should hold; the first weeks after a test that corrected the FTP are compared on hours: *After an FTP test*, steps 10 and 11. No CTL or TSB value approves a start: those limits let a rider with few hours double the week.
 
 ## Room for more
-Is the running plan lighter than the rider can handle? Checked for the **target week**: the first normal week ahead. A lighter week is due first per *Weekly load*, item 6, planned as one or not → say so; the target week is the one after it, and the step is provisional: check recovery and feeling again just before. No proposal when the target week holds a race, camp or multi-day block or the easy days around one, when a taper starts in it or in the week after it, or in a phase or the first 3 weeks of *Weekly load* (items 2 and 5).
+Is the running plan lighter than the rider can handle? Checked for the **target week**: the first normal week ahead (on a Monday the week that starts today counts; in `cycling-coach-week-plan` the week being planned). A lighter week is due first per *Weekly load*, item 6, planned as one or not → say so; the target week is the one after it, and the step is provisional: check recovery and feeling again just before. No proposal when the target week holds a race, camp or multi-day block or the easy days around one, when a taper starts in it or in the week after it, or in a phase or the first 3 weeks of *Weekly load* (items 2 and 5).
 
 **1. When.** All of these hold; one missing → no proposal:
 - the last 3 weeks that were meant as normal ones were each ridden at 90 to 110 % of plan, in load, or in hours when load cannot be compared (*After an FTP test*, step 11); key sessions completed, with the efforts held. A week that fell short counts here: it is not replaced by an older one;
 - no limit in *When to ease off* met, and the rider says they feel fresh. Not known → give the plan or review without the step, and ask; the step follows on the answer;
-- mean load of those 3 weeks under 90 % of peak: the one in "Load reference" in `profile.md`, also when it is older than 4 weeks. No peak known → skip this line;
+- those 3 weeks on average under 90 % of peak: the one in "Load reference" in `profile.md`, also when it is older than 4 weeks. Compare in the unit the peak is stored in: a peak in hours per week → the ridden hours of those weeks, also when the rest of this check is in load. No peak known → skip this line;
 - the target week as planned is at least 5 % under what *Weekly load*, item 6, allows (the last normal week, or the one before the lighter week, +10 %). Nothing planned yet → fill the week first, from the period description; a range from start to end of the period → growing evenly over its normal weeks. No load or hours there → choose the growth itself, and no step on top;
 - no earlier step in the last 2 normal weeks: look for the "Step up:" line in the session descriptions.
 
@@ -309,10 +309,11 @@ A high TSB is no proof: rest and illness raise it too.
 
 | Priority of the plan now | Step |
 |---|---|
-| Base, or "Risks for the goal" in `profile.md` (or the full check in this review) gives a long ride under 80 % | More zone 2: the long ride about 10 % longer; not possible there → 30 minutes on an easy ride |
+| Base, or "Risks for the goal" in `profile.md` (or the full check in this review, or the share worked out below) gives a long ride under 80 % | More zone 2: the long ride about 10 % longer; not possible there → 30 minutes on an easy ride |
 | Build for a short race | More VO2max: one repetition more in one high session, within the maximum of *Training mix*. Hours given as a range → its lower end counts |
 | Every other build | Longer blocks: one repetition more, or longer ones, in the middle session |
 
+- No "Build-up" line for the goal in "Risks for the goal", and not in Base → never take the long ride as in order. Work out only its share first (*Reachable build-up*, item 3, **Long ride**; `get_activities` for the last 12 weeks), and give the figure without a verdict. No basis for it → ask for the riding time of one day of the goal, and no step until the answer. A short race or a goal decided by a test → skip this, the long ride does not decide there.
 - The step fits when the week with the step in it stays within *Weekly load*, item 6, *Training mix*, *Hard days in a row* and the rider's hours. No hours left → the extra work in a key session takes the place of easy minutes, so that no ride gets longer. It does not fit → a smaller version of the same step (longer repetitions instead of an extra one).
 - Still not, or the plan has no such session → the other kind, once: zone 2 instead of a key session; in the first row the key session closest to what the goal asks. That does not fit either → no proposal.
 
@@ -325,7 +326,7 @@ Can the build-up a goal needs still be ridden in the time that is left? Asked wh
 
 **1. Who does what**
 - **Full check** (items 2 to 5): `cycling-coach-season-plan` when it sets up or tracks a season, and when it re-plans for a goal that moved or changed, missed weeks, another number of hours per week, or a break of 5 days or more that is over; `cycling-coach-training-review` over a month, a block or longer, and for any question whether the rider is on track for a goal.
-- **Signal only** (item 2): `cycling-coach-training-review` over a shorter window, `cycling-coach-week-plan`, `cycling-coach-ask`. No verdict there; the signal is met → say so and offer `cycling-coach-season-plan`, mode A.
+- **Signal only** (item 2): `cycling-coach-training-review` over a shorter window, `cycling-coach-week-plan`, `cycling-coach-ask`. No verdict there (*Room for more* may work out the share of the long ride, nothing else); the signal is met → say so and offer `cycling-coach-season-plan`, mode A.
 - Only `cycling-coach-season-plan` changes periods for it.
 - One of the first two rows of the table in *Weekly load*, item 2, applies (ill or not confirmed as recovered, or no go-ahead yet) → no check and no figures; do what that row says first.
 - Goals: each goal ahead that has periods, or gets them now. A race for fun or a training race without periods of its own → none.

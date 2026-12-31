@@ -14,7 +14,7 @@ Plan or adjust one Monday–Sunday week inside the current period, propose it, a
 - `get_training_load` from 4 weeks back up to today (ridden load, CTL, TSB). `get_activities` and `get_training_volume` for the last 8 weeks, for the expected load and the last normal week.
 - `get_metrics`: `HRV_LAST_NIGHT_AVG` for the last 90 nights (for both HRV checks in *When to ease off*); `SLEEP_DURATION`, `HR_REST` for the last 7 nights and the 30 days before.
 - `list_workout_templates`.
-- `profile.md`: "Time" (fixed week, rest days, short days, when a long ride fits), "Equipment" (indoor/outdoor, trainer, power), "Recovery limits", "Goal", "Load reference".
+- `profile.md`: "Time" (fixed week, rest days, short days, when a long ride fits), "Equipment" (indoor/outdoor, trainer, power), "Recovery limits", "Goal", "Load reference", "Risks for the goal".
 - Recovery data from any tracker arrives via OpenAthlete metrics. If the last 2 nights are missing, suggest running the recovery sync first (with WHOOP: `cycling-coach-whoop-sync`); see *Where things live*.
 
 ## Steps
