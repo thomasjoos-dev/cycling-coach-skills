@@ -97,7 +97,7 @@ Latest lab test: [date, protocol] · threshold [W, bpm] · aerobic threshold [W,
 | | | |
 
 From earlier seasons:
-| Period and phase | FTP then (W) | Share at FTP | Interval correction | Rides |
+| Period and phase | FTP then (W) | Easy point (% of FTP, share of heart rate range) | Hard point (same) | Rides |
 |---|---|---|---|---|
 | | | | | |
 

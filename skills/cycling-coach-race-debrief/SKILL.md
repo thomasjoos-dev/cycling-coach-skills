@@ -53,5 +53,5 @@ Label every figure per *Numbers* (measured with source and date / calculated / e
 
 ## Rules
 - Strava and the device platform are read only.
-- A % of FTP uses the FTP valid on that date (`get_metrics` `FTP_CYCLING`), never today's FTP for an older trip.
+- A % of FTP uses the FTP that goes with the ride (*Numbers*), never today's FTP for an older trip.
 - `profile.md`: only the text shown, after the yes, per *Keeping the rider's files current*, item 3. Never change the plan. A product the rider no longer tolerates: *Keeping the rider's files current*.
