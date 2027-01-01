@@ -1,6 +1,6 @@
 # cycling-coach-skills
 
-Ten Claude skills for a cyclist who coaches themself on [OpenAthlete](https://openathlete.org). Claude does the reading, the sums and the first draft. Every decision about your training stays yours: the skills propose, and they write to your calendar only after you say yes. Two values go into OpenAthlete on their own, and you always hear about it: your FTP after a test you rode in full, and your WHOOP data if you set up that sync.
+Eleven Claude skills for a cyclist who coaches themself on [OpenAthlete](https://openathlete.org). Claude does the reading, the sums and the first draft. Every decision about your training stays yours: the skills propose, and they write to your calendar only after you say yes. Two values go into OpenAthlete on their own, and you always hear about it: your FTP after a test you rode in full, and your WHOOP data if you set up that sync.
 
 ## The skills
 
@@ -15,6 +15,7 @@ Ten Claude skills for a cyclist who coaches themself on [OpenAthlete](https://op
 | `cycling-coach-training-review` | Compares a recent stretch with the stretch before: adherence, intensity, load, recovery. Over a month or block also: is the goal still feasible? | A review note and any session changes, after your yes |
 | `cycling-coach-race-debrief` | Looks back on a race or multi-day trip, day by day | One note, after your yes |
 | `cycling-coach-athlete-assessment` | A baseline picture: what kind of rider you are, what stands between you and your goal, what weekly load you can start on, how far the data can be trusted | One note, after your yes |
+| `cycling-coach-rider-profile` | Turns the assessment into a document you can read and keep: a PDF with charts of your goal, your type of rider, where you stand and what you train. Made on its own after a full assessment | Nothing |
 | `cycling-coach-whoop-sync` | Copies nightly recovery and sleep from WHOOP into OpenAthlete as metrics, every day on its own once you schedule it | Metrics, without asking (that is its job) |
 
 ## How it fits together
@@ -30,7 +31,7 @@ Most skills follow the same loop: read from OpenAthlete, propose in the chat, wa
 | When | Skill |
 |---|---|
 | Once, at the start or with a new goal | `cycling-coach-intake` |
-| At season start and each quarter | `cycling-coach-athlete-assessment`, `cycling-coach-season-plan` |
+| At season start and each quarter | `cycling-coach-athlete-assessment` (with `cycling-coach-rider-profile` after it), `cycling-coach-season-plan` |
 | Every week | `cycling-coach-training-review`, then `cycling-coach-week-plan` |
 | Before a ride | `cycling-coach-fuel-plan` |
 | After a ride | `cycling-coach-session-review` |
@@ -59,6 +60,7 @@ If you are Claude (or another assistant) helping someone install this:
 
 - A free [OpenAthlete](https://openathlete.org) account. It is where everything lives: your rides, plan, zones, load and recovery. Connect your device or Strava there so new rides arrive on their own.
 - Claude: [claude.ai](https://claude.ai) (with code execution turned on, which skills need) or [Claude Code](https://claude.com/claude-code).
+- For the rider profile as a PDF: Python 3 and Chrome, Edge or Chromium where Claude runs. Without a browser you get a web page that you save as a PDF yourself.
 - Optional: a WHOOP connector of your choice, for `cycling-coach-whoop-sync`. WHOOP does not publish one itself. A free Claude plan allows one custom connector, so OpenAthlete plus WHOOP needs a paid plan. The other skills work without WHOOP.
 
 You do not fill in any files by hand. The intake asks what your data cannot tell and writes your `profile.md` and `fuel-products.md` for you. The empty versions are in `templates/` if you want to see them.
@@ -111,13 +113,13 @@ Then make an empty working folder, start Claude Code there, run `/mcp` to sign i
 
 ## Your data
 
-The skills are text files: they collect and store nothing. Your data moves only between the services you connect yourself:
+The skills are text files, plus one script that draws your rider profile on your own computer or in Claude's workspace. They collect nothing and send nothing. Your data moves only between the services you connect yourself:
 
 - **OpenAthlete** holds your plan, rides and metrics.
 - **Your WHOOP connector**, if you use one, reads your recovery and sleep.
 - **Claude** (Anthropic) reads what the skills fetch, during your chat.
 
-Heart rate, HRV, sleep, weight and test results are health data. Keep your filled-in files private: not in a public fork, not in a shared folder. The `.gitignore` here ignores `private/` and `*.local.md` in case you work inside a clone.
+Heart rate, HRV, sleep, weight and test results are health data. Keep your filled-in files and your rider profile private: not in a public fork, not in a shared folder. The `.gitignore` here ignores `private/` and `*.local.md` in case you work inside a clone.
 
 ## Not medical advice
 
@@ -135,13 +137,14 @@ This is an early version, open for testing and review. So far one rider has test
 
 Known limits:
 - **Cycling only.** The skills have no rules for running or other sports. If you also run, check how a plan or review treats those sessions before you say yes: they may be ignored or counted as rides.
+- The rider type is an estimate: its limits are our own, checked on invented riders and two real ones. Tell the coach when it does not fit you.
 - Most tests were dry runs. Writing to OpenAthlete is less tested, so read each proposal before you approve it.
 - Season planning has rough edges: a multi-day race is stored as one date, and the limit on weekly growth can clash with the target hours of a period.
 
 Good places to start:
 1. Run the intake from an empty folder or project: "Help me get started".
 2. Ask for a week plan and a review of a recent ride, and check the figures against OpenAthlete.
-3. Read `rules.md`: every skill follows it, so a wrong rule there counts ten times.
+3. Read `rules.md`: every skill follows it, so a wrong rule there counts eleven times.
 
 Found something? Open an [issue](https://github.com/thomasjoos-dev/cycling-coach-skills/issues/new/choose) with what you asked, what the skill answered and what you expected. Issues are public: leave out your filled-in profile and your health data. Pull requests are welcome; edit `rules.md` and `templates/` at the top level, then run `./build.sh`, because the copies inside `skills/` are generated.
 

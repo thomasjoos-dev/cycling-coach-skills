@@ -22,13 +22,14 @@ Newest first, one row per goal. Dropped goals too.
 
 ## Starting point
 - Recent volume: [hours per week over the last 12 months, peaks]
-- FTP: [W, how and when measured] · HR max: [bpm] · Weight: [kg]
+- FTP: [W, how and when measured] · HR max: [bpm] · Weight: [kg] · Sex: [m or f; optional, only used to read your weight in the rider type]
 - Injuries or breaks that still matter: [ ]
 
 ## Rider type
 Filled by the assessment. A snapshot of its date, not today's form.
 - Date and basis: [date; indoor or outdoor; measured or estimated]
 - Type: [one sentence]
+- In your own words: [does the type fit how you know yourself?]
 - Power per kg: [5 min and 20 min in W/kg, with the weight used]
 - Climbing speed at 8 %: [m/h]
 - Strengths for the main goal: [up to 4, each with its value]

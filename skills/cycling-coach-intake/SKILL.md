@@ -99,9 +99,10 @@ Follow `cycling-coach-athlete-assessment` with the new profile and goal. Show th
 4. Later weeks come from `cycling-coach-week-plan` as the season runs.
 5. Show one proposal: the FTP of a test not yet in OpenAthlete (*After an FTP test*), the goals, the period table, the sessions of the first weeks (new or changed), the "Assessment" note, the profile additions from phase 4, and new text for "Goal" (a new or changed goal), "Past goals" (a goal it replaces), "Season" and "Tests this season" in `profile.md`. Say that saved sessions reach the rider's device.
 6. After yes: write in this order, each as its skill describes it, skipping what already exists: FTP, race, periods, sessions, assessment note; then add the profile text to `profile.md` (Claude Code) or give the updated file (claude.ai). A goal that was replaced: first its race goes, then its periods are changed to fit the new goal, per `cycling-coach-season-plan`, mode C, item 8, and only then the new race and what is still missing. Then `get_calendar` to check what was saved, and report it.
+7. Then make the rider profile per `cycling-coach-rider-profile`, without asking again: the plan is now in the calendar, so its pages can be filled. Name it in the question of item 5, so that yes 2 covers it. Not installed → skip it.
 
 ## Close
-Three lines at most: what now stands in OpenAthlete; what the rider does next (ride, log feel and RPE after each ride, a weekly review on Sunday, a week plan when the next weeks need filling); where the profile files are.
+Three lines at most, a fourth only when the rider profile has to be printed from a web page: what now stands in OpenAthlete; what the rider does next (ride, log feel and RPE after each ride, a weekly review on Sunday, a week plan when the next weeks need filling); where the profile files and the rider profile (PDF) are.
 
 ## Rules
 - Two yes moments. Nothing goes to OpenAthlete before yes 2; no file is saved before yes 1. A rider who already has a profile and names a new goal has only yes 2.

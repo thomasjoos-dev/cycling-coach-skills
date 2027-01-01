@@ -20,7 +20,7 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
 ## Sources
 | What | Tool |
 |---|---|
-| Best powers, last 12 months | OpenAthlete `get_records`, separately for `CYCLING` and `VIRTUAL_RIDE` |
+| Best powers, last 12 months | OpenAthlete `get_records`, separately for `CYCLING`, `GRAVEL_RIDE` and `VIRTUAL_RIDE` (gravel counts as outdoor) |
 | Best powers per year, older than 12 months (optional) | Strava, read only: `get_athlete_best_efforts` with `years`, separately for `Ride` and `VirtualRide` |
 | Climbing speed per gradient, drift | OpenAthlete `get_capacities`, sport `CYCLING`, last 12 months |
 | Volume per month/year | OpenAthlete `get_training_volume` from the rider's first synced data; earlier from `profile.md` "Starting point" |
@@ -34,18 +34,18 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
 2. Never put indoor (trainer) and outdoor (power meter) in one series. Report them side by side; a gap between them is itself a finding (e.g. outdoor never ridden all-out). Only one of the two → report one column and note the gap.
 
 **Q1: What kind of rider am I?**
-3. Best 5 s, 1 min, 5 min, 20 min, 1 h, indoor and outdoor, last 12 months, with date and ride.
+3. Best 5 s, 1 min, 5 min, 20 min, 1 h, indoor and outdoor, last 12 months, with date and ride. A value that cannot be right: *Facts and self-check*.
 4. Per year over the last 3 to 4 years (optional history source): is each duration rising or falling? No such source connected → use `profile.md` "Best powers" only, or say the trend is missing.
 5. Report absolute and per kg. Weight from `get_athlete_context` with its date; if `profile.md` calls it an estimate, say so and state the margin (±2 kg shifts W/kg by about 2 %).
-6. Ratios, within the same source only:
+6. Ratios, within the same source only (the rider type in step 7 is the one exception: it takes the highest value per duration):
 
    | Ratio | Reading |
    |---|---|
-   | 5 min / 20 min | < 1.15 → flat profile (diesel); > 1.25 → punchy |
+   | 5 min / 20 min | < 1.15 → flat profile (steady); > 1.25 → punchy |
    | 1 h / 20 min | 0.92–0.95 → normal. Lower → either 1 h never ridden all-out, or low endurance above threshold; say which the data supports |
    | 1 min / 5 min, and 5 s | amount of punch |
 
-7. Rider type in one sentence, with the numbers.
+7. Rider type in one sentence, with the numbers. The type itself comes from `cycling-coach-rider-profile`, *Rider type*, so that the profile and the document never name a different one. Not installed, or it cannot work the type out → one sentence from the ratios above, labelled as such, with the value that is missing. Put the type to the rider: "Does this fit how you know yourself?" Ask it together with the yes at the end. Their answer goes into "Rider type" in their own words with that same yes, and the type stays as worked out.
 8. CP and W′: a CP test (3 + 12 min) in the last 90 days → use it. Otherwise estimate from the best 3–5 min and 12–20 min of the same ride or week, labelled estimated; no such efforts → none. Never mix indoor and outdoor.
 
 **Q2: What limits me for my goal?**
@@ -116,13 +116,14 @@ Answer four questions from the rider's full history: what kind of rider am I, wh
 9. After a test, as far as *After an FTP test*, step 13, was not done yet: the new row for "Test history" (date, kind, result, heart rate, indoor or outdoor, source, how sure): measured (a test), derived (best effort in a race or hard ride) or estimated. The FTP under "Starting point" changes with it, unless the rider put back or kept the old one.
 10. A goal without a race that this test decides: close it (*Goals*, items 4 and 5), and ask whether the rider agrees with the result.
 11. Next steps: which tests, and when.
-12. The proposed "Assessment" note, with one question asking for a yes to the note and the profile text.
+12. The proposed "Assessment" note, with one question asking for a yes to the note and the profile text. With `cycling-coach-rider-profile` installed: say in the same question that the rider profile, a PDF with all of this, follows on its own.
 
 ## Writes
 - The FTP after a test: per *After an FTP test*.
 - Only after a yes (*Propose, then wait*): one note via `plan_sessions`, type note, name "Assessment", date today, at most 8 lines: date, FTP, best values indoor and outdoor, m/h at 8 %, rider type, top strength, top weakness, start load per week. The next assessment reads it.
 - `profile.md`: only the text shown, after the same yes, per *Keeping the rider's files current*, item 3.
 - The plan: never changed by this skill.
+- After the yes and the writes, for a full baseline: make the document per `cycling-coach-rider-profile`, without asking again. A yes to only the note or only the profile text is enough. A no to both, or to the document → none, unless they ask for it. Skill not installed → say in one line that it makes a PDF of this. Called from `cycling-coach-intake` → the intake decides when.
 
 ## Rules
 - Compare only values that both exist: same duration, same source. One missing → say it is missing, no comparison.
