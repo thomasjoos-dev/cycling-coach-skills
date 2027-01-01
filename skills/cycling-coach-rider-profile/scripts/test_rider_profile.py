@@ -3,6 +3,7 @@ import copy
 import json
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import rider_profile as rp
@@ -59,6 +60,23 @@ class Document(unittest.TestCase):
         self.assertEqual(rp.Doc({'lang': 'en'}).num(5.0), '5')
         with self.assertRaises(rp.DataError):
             rp.Doc({'lang': 'xx'})
+
+    def test_nothing_above_a_title(self):
+        page = rp.html(EXAMPLE)
+        self.assertRegex(page, r'<section class="page"><h1>')
+        self.assertNotRegex(page, r'</(p|div)><h1|<div class="(b|goal|goal main)">(?!<h2>|<svg|<div class="(tiles|goal|goal main|callout|work)"|<table)')
+
+    def test_browser_in_a_playwright_folder(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for place in ('chromium', 'chromium-1234/chrome-linux/chrome'):
+                root = Path(folder) / place.replace('/', '_')
+                program = root / place
+                program.parent.mkdir(parents=True)
+                program.touch()
+                with mock.patch.dict(rp.os.environ, {'PLAYWRIGHT_BROWSERS_PATH': str(root), 'RIDER_PROFILE_BROWSER': ''}), \
+                        mock.patch.object(rp.shutil, 'which', return_value=None), \
+                        mock.patch.object(rp.os.path, 'isfile', side_effect=lambda p: str(p).startswith(str(root)) and rp.os.path.exists(p)):
+                    self.assertEqual(rp.browser(), str(program))
 
     def test_text_cannot_become_markup(self):
         data = copy.deepcopy(EXAMPLE)

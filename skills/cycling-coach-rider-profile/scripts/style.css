@@ -7,15 +7,12 @@ body{width:170mm;color:var(--deep);font:400 15px/1.6 var(--body)}
 .cover{position:relative;width:210mm;height:297mm;padding:26mm 22mm;display:flex;flex-direction:column;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--deep) 0%,var(--blue) 70%,#3560C4 100%)}
 .cover .top,.cover .foot{display:flex;justify-content:space-between;font:600 11.5px/1.4 var(--head);letter-spacing:.06em;position:relative}
 .cover .mid{margin:62mm 0 auto;position:relative}
-.cover .k{font:700 12.5px/1.4 var(--head);letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}
 .cover h1{color:#fff;letter-spacing:-.03em;line-height:1;margin:0;overflow-wrap:anywhere}
 .cover .s{font-size:17px;line-height:1.55;max-width:30em;margin:20px 0 0}
 .cover svg{position:absolute;left:0;bottom:0;width:210mm;height:106mm}
 .page{break-before:page;width:170mm}
-.kicker{font:700 11px/1.4 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin:0 0 7px}
 h1{font:800 38px/1.04 var(--head);letter-spacing:-.015em;text-transform:uppercase;margin:0 0 14px}
 h2{font:700 21px/1.25 var(--head);letter-spacing:-.01em;margin:0 0 7px}
-.label{font:600 11.5px/1.4 var(--head);letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin:0 0 5px}
 p{margin:0 0 8px}.lead{font-size:17px;line-height:1.5}
 .b{margin-top:24px;break-inside:avoid}.b svg{display:block;width:100%;height:auto;margin-top:8px}
 .src{font-size:11.5px;line-height:1.45;color:var(--muted);margin:7px 0 0}

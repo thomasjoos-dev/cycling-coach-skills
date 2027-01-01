@@ -1,40 +1,40 @@
 {
  "lang": "en",
  "power": {"5s": 1000, "1min": 480, "5min": 300, "20min": 260, "60min": 240, "kg": 75, "sex": "m", "late_loss_pct": 4, "late_loss_rides": 5},
- "cover": {"kicker": "Rider profile", "title": "Alex", "subtitle": "What kind of rider you are, where you stand now and how you get to your goal.", "season": "Season 2030", "name": "Alex Example", "date": "10 January 2030"},
+ "cover": {"document": "Rider profile", "title": "Alex", "subtitle": "What kind of rider you are, where you stand now and how you get to your goal.", "season": "Season 2030", "name": "Alex Example", "date": "10 January 2030"},
  "pages": [
-  {"kicker": "Your goal in 2030", "title": "Three days of hills", "lead": "Everything you do in the coming months works towards June.",
+  {"title": "Three days of hills", "lead": "Everything you do in the coming months works towards June.",
    "blocks": [
     {"kind": "timeline", "events": [["2030-03-10", "Spring Classic", "10 March", "small"], ["2030-04-14", "Hill Ride", "14 April", "goal"], ["2030-06-07", "Three Days", "7 June", "main"]]},
-    {"kind": "goal", "main": true, "label": "Main goal", "title": "Three Days of Hills", "facts": [["3 days", "7 to 9 June"], ["300 km", "about 100 km a day"], ["4,500 m", "about 1,500 m a day"]], "text": "You want to start fresh every day and still ride well on day three."},
-    {"kind": "goal", "label": "Why it matters", "title": "Your first ride over several days", "text": "You have ridden long days before, but never three in a row."}]},
-  {"kicker": "What kind of rider you are", "title": "Strong over the long haul", "lead": "You hold a steady pace for a long time.",
+    {"kind": "goal", "main": true, "title": "Main goal: Three Days of Hills", "facts": [["3 days", "7 to 9 June"], ["300 km", "about 100 km a day"], ["4,500 m", "about 1,500 m a day"]], "text": "You want to start fresh every day and still ride well on day three."},
+    {"kind": "goal", "title": "Why it matters: your first ride over several days", "text": "You have ridden long days before, but never three in a row."}]},
+  {"title": "Strong over the long haul", "lead": "You hold a steady pace for a long time.",
    "blocks": [
     {"kind": "tiles", "items": [[250, "watts FTP: what you can hold for about an hour. Tested on 5 January"], [3.3, "watts per kilo, at 75 kilos"], [240, "watts in your best hour"]]},
     {"kind": "curve", "title": "You lose little between 5 and 20 minutes", "text": "You rode 300 watts for 5 minutes and 260 watts for 20 minutes.", "source": "Best power of the last 12 months. Source: OpenAthlete.",
      "points": [[5, 1000, "5 s", "Sprint"], [15, 800], [60, 480, "1 min", "Attack"], [300, 300, "5 min", "Short climb"], [1200, 260, "20 min", "Long climb"], [3600, 240, "1 hour", "Tempo"]]}]},
-  {"kicker": "Strong and weak sides", "title": "What suits you",
+  {"title": "What suits you",
    "blocks": [
     {"kind": "type_web", "title": "Steady riding suits you best", "text": "The further out, the better that type suits you.", "source": "An estimate from your best power and weight, not a measurement."},
     {"kind": "power_web", "title": "You are closest to your best over 20 minutes", "text": "This shows what you rode, not what you could do in a test.", "source": "Highest power per duration. Source: OpenAthlete.",
      "series": ["3 months", "Best ever"], "groups": [["Sprint", "15 s to 1 min"], ["Attack", "2 to 5 min"], ["Climb", "20 min to 1 h"]],
      "items": [["15 s", 600, 800, 0], ["30 s", 480, 620, 0], ["1 min", 380, 480, 0], ["2 min", 320, 390, 1], ["5 min", 270, 310, 1], ["20 min", 245, 265, 2], ["1 hour", 210, 240, 2]]}]},
-  {"kicker": "Where you stand", "title": "Better than last winter",
+  {"title": "Better than last winter",
    "blocks": [
     {"kind": "compare", "title": "You ride more watts at the same heart rate", "text": "At 140 beats the difference is 10 watts.", "source": "Steady rides. Worked out from OpenAthlete.", "unit": "W", "series": ["Dec 2028", "Dec 2029"], "items": [["140", 180, 190], ["150", 205, 215], ["160", 230, 242]]},
     {"kind": "bars", "title": "Your FTP went up by 15 watts", "text": "Tests were all on the trainer.", "source": "20-minute tests. Source: OpenAthlete.", "unit": "W", "items": [["Jan 2028", 235, "test"], ["Jan 2029", 242, "test"], ["Now", 250, "test"]]}]},
-  {"kicker": "Your season", "title": "A steady year",
+  {"title": "A steady year",
    "blocks": [
     {"kind": "columns", "title": "You rode most in May", "text": "You took August off.", "source": "Hours per month in 2029. Source: OpenAthlete.", "items": [["jan", 20], ["feb", 22], ["mar", 28], ["apr", 30], ["may", 36], ["jun", 32], ["jul", 25], ["aug", 0], ["sep", 24], ["oct", 22], ["nov", 20], ["dec", 21]]},
     {"kind": "columns", "title": "You held on over two days", "text": "Your best 20 minutes were almost the same on both days.", "source": "Best 20 minutes per day. Source: OpenAthlete.", "unit": "W", "highlight": 1, "items": [["Day 1", 240, "1,200 m"], ["Day 2", 236, "1,400 m"]]},
     {"kind": "table", "head": ["When", "What happened"], "rows": [["12 May", "Your longest ride: 180 km."], ["August", "Holiday, no rides."]]}]},
-  {"kicker": "What you train", "title": "Two points", "lead": "The most important one comes first.",
+  {"title": "Two points to train", "lead": "The most important one comes first.",
    "blocks": [
     {"kind": "work", "title": "What you train and what it should bring", "text": "The full bar is where you are now, the frame is what you reached before or what your plan holds.", "source": "The effect is an expectation. Source: OpenAthlete.", "head": "What you train", "goals": ["Hill Ride", "Three Days"],
      "items": [{"title": "Long rides", "now": 3, "reach": 5, "now_text": "Now 3 hours", "reach_text": "May 2029: 5 hours", "effects": ["The last hour costs you less.", "You still ride well in the fourth hour."]},
                {"title": "Days in a row", "now": 2, "reach": 3, "now_text": "2029: 2 days", "reach_text": "Your plan: 3 days", "effects": ["Matters less here.", "Day three feels like day one."]}]},
     {"kind": "callout", "title": "How you see whether it works", "text": "On 2 March and 20 April you ride an FTP test on the trainer."}]},
-  {"kicker": "The coming months", "title": "On the way to June",
+  {"title": "On the way to June",
    "blocks": [
     {"kind": "timeline", "title": "From now to 9 June", "text": "First the base, then the long rides. The numbers refer to the table.", "source": "Periods as they stood in your calendar on 10 January.",
      "events": [["2030-03-02", "FTP test", "2 March", "goal"], ["2030-06-07", "Three Days", "7 June", "main"]], "periods": [["2030-01-10", "2030-02-28", "1"], ["2030-03-01", "2030-05-24", "2"], ["2030-05-25", "2030-06-09", "3"]]},

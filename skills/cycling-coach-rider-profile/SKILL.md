@@ -62,6 +62,7 @@ One message per page: the title says it, a chart or table shows it. In this orde
 
 ## Words
 - The rider's language (*Tone*), addressed as "you", informal. Titles of 2 to 5 words that say what is true of this rider: "You come from higher", not "Current status".
+- No small heading above a title, on any page: no page label, no "Chart 3", nothing in small capitals. So a title has to be clear on its own ("Two points to train", not "Two points"), and a goal block says what it is in its title ("Main goal: …", "Why it matters: …").
 - Plain and short: one idea per sentence, 1 to 3 sentences with a chart. A term such as FTP is explained the first time, in half a sentence.
 - Concrete figures instead of praise. No slogans, no "not only … but also", no dashes as punctuation, no rows of three for the sound of it.
 - Honest: an estimate is called one in the text, with its margin when there is one. "This shows what you rode, not what you could do" where efforts were not all-out. A cause is a fact only when the rider said so; otherwise "probably".

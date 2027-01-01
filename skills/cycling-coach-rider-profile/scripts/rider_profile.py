@@ -105,11 +105,11 @@ def verdict(power):
 
 # ------------------------------------------------------------------- drawing
 LABELS = {
-    'en': {'decimal': '.', 'thousands': ',', 'chart': 'Chart', 'of': 'of', 'best': 'Best', 'types': {
+    'en': {'decimal': '.', 'thousands': ',', 'of': 'of', 'best': 'Best', 'types': {
         'rouleur': ['Rouleur', 'A long, steady pace'], 'time_trialist': ['Time trialist', 'Long and hard, alone'],
         'sprinter': ['Sprinter', 'A peak of a few seconds'], 'puncheur': ['Puncheur', 'Short, steep hills'],
         'climber': ['Climber', 'Long climbs'], 'all_rounder': ['All-rounder', 'Solid everywhere']}},
-    'nl': {'decimal': ',', 'thousands': '.', 'chart': 'Grafiek', 'of': 'van', 'best': 'Beste', 'types': {
+    'nl': {'decimal': ',', 'thousands': '.', 'of': 'van', 'best': 'Beste', 'types': {
         'rouleur': ['Rouleur', 'Lang een stevig tempo'], 'time_trialist': ['Tijdrijder', 'Lang alleen hard rijden'],
         'sprinter': ['Sprinter', 'Piek van enkele seconden'], 'puncheur': ['Puncher', 'Korte, steile hellingen'],
         'climber': ['Klimmer', 'Lange beklimmingen'], 'all_rounder': ['Allrounder', 'Overal degelijk']}},
@@ -118,7 +118,7 @@ LABELS = {
 
 class Doc:
     def __init__(self, data):
-        self.data, self.charts = data, 0
+        self.data = data
         lang = need(data, 'lang', 'data')
         self.labels = data.get('labels') or LABELS.get(lang)
         if not self.labels:
@@ -358,7 +358,7 @@ def tiles(doc, b, w):
 
 def goal(doc, b, w):
     facts = ''.join(f'<div><div class="n">{escape(doc.num(n))}</div><div class="l">{escape(l)}</div></div>' for n, l in (rows(b, 'facts', 2, w) if b.get('facts') else []))
-    return (f'<div class="goal{" main" if b.get("main") else ""}"><div class="label">{escape(need(b, "label", w))}</div><h2>{escape(need(b, "title", w))}</h2>'
+    return (f'<div class="goal{" main" if b.get("main") else ""}"><h2>{escape(need(b, "title", w))}</h2>'
             + (f'<div class="facts">{facts}</div>' if facts else '') + f'<p>{escape(need(b, "text", w))}</p></div>')
 
 
@@ -403,8 +403,7 @@ def block(doc, b, where):
     drawn = CHARTS[kind](doc, b, where)
     if kind == 'timeline' and not b.get('title'):
         return f'<div class="b">{drawn}</div>'
-    doc.charts += 1
-    return (f'<div class="b"><div class="label">{escape(doc.labels["chart"])} {doc.charts}</div><h2>{escape(need(b, "title", where))}</h2>'
+    return (f'<div class="b"><h2>{escape(need(b, "title", where))}</h2>'
             f'<p>{escape(need(b, "text", where))}</p>{drawn}<p class="src">{escape(need(b, "source", where))}</p></div>')
 
 
@@ -418,8 +417,8 @@ def cover(doc):
         path = ' '.join(f'{(math.log(p[0]) - lo) / (hi - lo) * 794:.1f},{300 - p[1] / top * 220:.1f}' for p in points)
         drawing = f'<svg viewBox="0 0 794 400" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,400 {path} 794,400" fill="#fff" opacity=".07"/><polyline points="{path}" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/></svg>'
     size = 92 if len(title) <= 9 else 64 if len(title) <= 14 else 46
-    return (f'<section class="cover">{drawing}<div class="top"><span></span><span>{escape(c.get("season", ""))}</span></div><div class="mid"><p class="k">{escape(need(c, "kicker", "cover"))}</p>'
-            f'<h1 style="font-size:{size}px">{escape(title)}</h1><p class="s">{escape(need(c, "subtitle", "cover"))}</p></div><div class="foot"><span>{escape(c.get("name", ""))}</span><span>{escape(need(c, "date", "cover"))}</span></div></section>')
+    return (f'<section class="cover">{drawing}<div class="top"><span></span><span>{escape(c.get("season", ""))}</span></div><div class="mid">'
+            f'<h1 style="font-size:{size}px">{escape(title)}</h1><p class="s">{escape(need(c, "subtitle", "cover"))}</p></div><div class="foot"><span>{escape(need(c, "document", "cover") + " " + c.get("name", ""))}</span><span>{escape(need(c, "date", "cover"))}</span></div></section>')
 
 
 def fonts():
@@ -436,10 +435,10 @@ def html(data):
     doc, body = Doc(data), ''
     for i, page in enumerate(need(data, 'pages', 'data'), 2):
         where = f'page {i}'
-        body += f'<section class="page"><p class="kicker">{escape(need(page, "kicker", where))}</p><h1>{escape(need(page, "title", where))}</h1>'
+        body += f'<section class="page"><h1>{escape(need(page, "title", where))}</h1>'
         body += f'<p class="lead">{escape(page["lead"])}</p>' if page.get('lead') else ''
         body += ''.join(block(doc, b, where) for b in need(page, 'blocks', where)) + '</section>'
-    return (f'<!DOCTYPE html><html lang="{escape(data["lang"], quote=True)}"><head><meta charset="utf-8"><title>{escape(data["cover"]["kicker"] + " " + data["cover"]["title"])}</title>'
+    return (f'<!DOCTYPE html><html lang="{escape(data["lang"], quote=True)}"><head><meta charset="utf-8"><title>{escape(data["cover"]["document"] + " " + data["cover"]["title"])}</title>'
             f'<style>{fonts()}{(HERE / "style.css").read_text(encoding="utf-8")}</style></head><body>{cover(doc)}{body}</body></html>')
 
 
@@ -460,8 +459,8 @@ def browser():
         return found
     roots = [os.environ.get('PLAYWRIGHT_BROWSERS_PATH'), '~/.cache/ms-playwright', '~/Library/Caches/ms-playwright', '/opt/pw-browsers', '/ms-playwright']
     for root in filter(None, roots):
-        for pattern in ('chromium-*/chrome-linux*/chrome', 'chromium-*/chrome-mac*/*.app/Contents/MacOS/*', 'chromium_headless_shell-*/*/*headless*shell'):
-            hits = sorted(glob.glob(os.path.join(os.path.expanduser(root), pattern)))
+        for pattern in ('chromium', 'chromium/chrome-linux*/chrome', 'chromium-*/chrome-linux*/chrome', 'chromium-*/chrome-mac*/*.app/Contents/MacOS/*', 'chromium_headless_shell-*/*/*headless*shell'):
+            hits = sorted(h for h in glob.glob(os.path.join(os.path.expanduser(root), pattern)) if os.path.isfile(h))
             if hits:
                 return hits[-1]
     return None

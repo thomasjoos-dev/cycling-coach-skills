@@ -1,0 +1,49 @@
+# Runs the packaged rider-profile skill in a Linux container set up like Claude's cloud workspace:
+# root, no network, Chromium in /opt/pw-browsers and not on PATH. Then once more without a browser.
+name: Rider profile PDF
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['skills/cycling-coach-rider-profile/**', 'build.sh', '.github/workflows/rider-profile.yml']
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the zips
+        run: ./build.sh && mkdir -p out && unzip -q dist/cycling-coach-rider-profile.zip -d out
+      - name: Build the two workspaces
+        run: |
+          docker build -t plain - <<'D'
+          FROM ubuntu:24.04
+          RUN apt-get update && apt-get install -y --no-install-recommends python3
+          D
+          docker build -t chromium - <<'D'
+          FROM plain
+          ENV PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers
+          RUN apt-get install -y --no-install-recommends nodejs npm ca-certificates \
+           && npx -y playwright install --with-deps chromium \
+           && ln -s "$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome | tail -1)" /opt/pw-browsers/chromium
+          D
+      - name: With a browser, a PDF
+        run: |
+          docker run --rm --network none -v "$PWD/out:/w" -w /w/cycling-coach-rider-profile chromium \
+            python3 scripts/rider_profile.py build scripts/example.json /w/linux.pdf
+          head -c 4 out/linux.pdf | grep -q '%PDF'
+      - name: Without a browser, a web page and exit code 3
+        run: |
+          code=0
+          docker run --rm --network none -v "$PWD/out:/w" -w /w/cycling-coach-rider-profile plain \
+            python3 scripts/rider_profile.py build scripts/example.json /w/fallback.pdf || code=$?
+          test "$code" = 3 && test -s out/fallback.html && test ! -e out/fallback.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rider-profile
+          path: |
+            out/linux.pdf
+            out/fallback.html
+          retention-days: 7
