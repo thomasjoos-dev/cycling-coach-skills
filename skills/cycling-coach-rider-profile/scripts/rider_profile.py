@@ -2,6 +2,7 @@
 """Rider profile: works out the rider type and draws the profile as an A4 PDF.
 
   python3 rider_profile.py types DATA.json            rider type from the "power" part of the data
+  python3 rider_profile.py form DATA.json             expected fitness, fatigue and form on the goals, from the "form" part
   python3 rider_profile.py build DATA.json OUT.pdf    the document (OUT.html next to it when no browser is found)
 
 Only the Python standard library. The PDF comes from Chrome, Edge or Chromium.
@@ -103,13 +104,74 @@ def verdict(power):
     return {'fits_best': best if len(best) < 4 else ['all_rounder'], 'missing': [k for k, v in blocks(power).items() if v is None]}
 
 
+# ---------------------------------------------------------- fitness and form
+def step(fitness, fatigue, load):
+    return fitness * .976 + load * .024, fatigue * .867 + load * .133
+
+
+def last_day(plan):
+    """done: the last 8 completed days, [date, load, fitness, fatigue at the end of that day]. Checks that our sum gives
+    the same values over the last 7 of them, and returns the last day."""
+    done = rows(plan, 'done', 4, 'form')
+    days = [day(r[0], 'form') for r in done]
+    for i in (1, 2, 3):
+        values(done, i, 'form')
+    if len(done) != 8 or days != list(range(days[0], days[0] + 8)):
+        raise DataError('form: "done" holds the last 8 completed days in a row, rest days with load 0')
+    now = done[0][2:]
+    for row in done[1:]:
+        now = step(*now, row[1])
+    if any(abs(a - b) > 1 for a, b in zip(now, done[-1][2:])):
+        raise DataError(f'form: the sum over the last 7 days gives fitness {now[0]:.1f} and fatigue {now[1]:.1f}, the data says '
+                        f'{done[-1][2]} and {done[-1][3]}. Check the loads; still more than 1 point apart: leave the page out')
+    return days[-1], *done[-1][2:]
+
+
+def mornings(plan):
+    """Fitness and fatigue on every morning from the day after the last completed day up to the last goal: the state at
+    the end of the day before. loads: [date, load, low, high].
+    Gives {day number: (fitness, fatigue, form with the low loads, form with the high loads)}."""
+    first, fitness, fatigue = last_day(plan)
+    per_day = {}
+    for row in rows(plan, 'loads', 4, 'form'):
+        d = day(row[0], 'form')
+        for i in (1, 2, 3):
+            values([row], i, 'form')
+        if d <= first or not row[2] <= row[1] <= row[3]:
+            raise DataError(f'form: {row[0]}: a load comes after the last completed day, with low <= load <= high')
+        per_day[d] = [a + c for a, c in zip(per_day.get(d, (0, 0, 0)), row[1:])]
+    last = max(day(g[0], 'form') for g in rows(plan, 'goals', 2, 'form'))
+    if last <= first + 7:
+        raise DataError('form: the last goal is at least 8 days after the last completed day')
+    state, out = [[fitness, fatigue] for _ in range(3)], {}
+    for d in range(first + 1, last + 1):
+        out[d] = (*state[0], state[1][0] - state[1][1], state[2][0] - state[2][1])
+        state = [step(*s, x) for s, x in zip(state, per_day.get(d, (0, 0, 0)))]
+    return out
+
+
+def outlook(plan):
+    values = mornings(plan)
+    show = lambda d: {'date': date.fromordinal(d).isoformat(), 'fitness': round(values[d][0]), 'fatigue': round(values[d][1]),
+                      'form': round(values[d][0] - values[d][1]), 'form_range': sorted(round(v) for v in values[d][2:])}
+    goals = [(day(g[0], 'form'), g[1]) for g in plan['goals']]
+    if any(d not in values for d, _ in goals):
+        raise DataError('form: a goal comes after the last completed day')
+    return {'first': show(min(values)), 'goals': [{'name': n, **show(d)} for d, n in goals],
+            'highest_fitness': show(max(values, key=lambda d: values[d][0])), 'lowest_form': show(min(values, key=lambda d: values[d][0] - values[d][1]))}
+
+
 # ------------------------------------------------------------------- drawing
 LABELS = {
-    'en': {'decimal': '.', 'thousands': ',', 'of': 'of', 'best': 'Best', 'types': {
+    'en': {'decimal': '.', 'thousands': ',', 'of': 'of', 'best': 'Best',
+           'form': ['Fitness', 'Fatigue', 'Form: above 0 fresh, below 0 tired'],
+           'months': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], 'types': {
         'rouleur': ['Rouleur', 'A long, steady pace'], 'time_trialist': ['Time trialist', 'Long and hard, alone'],
         'sprinter': ['Sprinter', 'A peak of a few seconds'], 'puncheur': ['Puncheur', 'Short, steep hills'],
         'climber': ['Climber', 'Long climbs'], 'all_rounder': ['All-rounder', 'Solid everywhere']}},
-    'nl': {'decimal': ',', 'thousands': '.', 'of': 'van', 'best': 'Beste', 'types': {
+    'nl': {'decimal': ',', 'thousands': '.', 'of': 'van', 'best': 'Beste',
+           'form': ['Conditie', 'Vermoeidheid', 'Vorm: boven 0 fris, eronder moe'],
+           'months': ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'], 'types': {
         'rouleur': ['Rouleur', 'Lang een stevig tempo'], 'time_trialist': ['Tijdrijder', 'Lang alleen hard rijden'],
         'sprinter': ['Sprinter', 'Piek van enkele seconden'], 'puncheur': ['Puncher', 'Korte, steile hellingen'],
         'climber': ['Klimmer', 'Lange beklimmingen'], 'all_rounder': ['Allrounder', 'Overal degelijk']}},
@@ -389,7 +451,50 @@ def work(doc, b, w):
     return out + '</div>'
 
 
-CHARTS = {f.__name__: f for f in (curve, columns, compare, bars, type_web, power_web, timeline, work)}
+def form(doc, b, w):
+    """Expected fitness, fatigue and form up to the last goal, one point a week and one for now, from the "form" part of the data."""
+    plan = need(doc.data, 'form', 'data')
+    outlook(plan)  # refuses a goal outside the days worked out
+    values, goals = mornings(plan), {day(g[0], w): g[1] for g in plan['goals']}
+    now, last = min(values), max(goals)
+    points = sorted({now, *goals, *(d for d in range(last, now, -7) if all(d == g or abs(d - g) > 3 for g in (now, *goals)))})
+    fresh = {d: values[d][0] - values[d][1] for d in points}
+    top = math.ceil(max(max(values[d][:2]) for d in points) / 50) * 50
+    low = math.floor(min(min(fresh.values()), -1) / 50) * 50
+    left, right, head = 40, 612, 64
+    scale = min(1.5, 300 / (top - low))
+    px = lambda d: left + 14 + (d - points[0]) / (last - points[0]) * (right - left - 32)
+    py = lambda v: head + (top - v) * scale
+    names = doc.labels['form']
+    out, x = '', 0
+    for i, name in enumerate(names):
+        out += rect(x, 7, 12, 12, WEB) if i == 2 else line(x, 13, x + 20, 13, (BLUE, SKY)[i], (4, 2.5)[i])
+        out += text(x + (18 if i == 2 else 26), 17, name, '', 'start')
+        x += 52 + len(name) * 7
+    for v in range(low, top + 1, 50):
+        out += line(left, py(v), right, py(v), '#605A8C' if v == 0 else GRID, 1) + text(left - 8, py(v) + 4, str(v).replace('-', '\u2212'), 'm', 'end')
+    wide = min(18, min(px(z) - px(a) for a, z in zip(points, points[1:])) * .62)
+    for d in points:
+        out += rect(px(d) - wide / 2, min(py(0), py(fresh[d])), wide, max(abs(fresh[d]) * scale, 1), WEB)
+    for i in (1, 0):
+        path = ' '.join(f'{px(d):.1f},{py(values[d][i]):.1f}' for d in points)
+        out += f'<polyline points="{path}" fill="none" stroke="{(BLUE, SKY)[i]}" stroke-width="{(4, 2.5)[i]}" stroke-linejoin="round"/>'
+    for (d, name), at in zip(sorted(goals.items()), spread([px(d) for d in sorted(goals)], max(len(n) for n in goals.values()) * 7.9 + 10)):
+        out += text(at, head - 20, name, 's') + line(px(d), head - 13, px(d), py(max(values[d][:2])) - 5, '#605A8C', 1)
+        value = round(fresh[d])
+        out += text(px(d), py(0) + (17 if value >= 0 else -7), f'{value:+d}'.replace('-', '\u2212') if value else '0', 's')
+    bottom = py(low)
+    first, end = date.fromordinal(points[0]), date.fromordinal(last)
+    for k in range(first.year * 12 + first.month - 1, end.year * 12 + end.month):
+        a, z = (px(date(n // 12, n % 12 + 1, 1).toordinal()) for n in (k, k + 1))
+        name = doc.labels['months'][k % 12]
+        a, z = max(a, left), min(z, right)
+        out += line(a, bottom, a, bottom + 22, WEB, 1) if a > left else ''
+        out += text((a + z) / 2, bottom + 17, name, 'm') if z - a > len(name) * 7 else ''
+    return svg(bottom + 26, out, ', '.join(names))
+
+
+CHARTS = {f.__name__: f for f in (form, curve, columns, compare, bars, type_web, power_web, timeline, work)}
 PLAIN = {f.__name__: f for f in (tiles, goal, table, callout)}
 
 
@@ -509,13 +614,16 @@ def build(data, target):
 
 
 def main(args):
-    if len(args) not in (2, 3) or args[0] not in ('types', 'build') or (args[0] == 'build') != (len(args) == 3):
+    if len(args) not in (2, 3) or args[0] not in ('types', 'form', 'build') or (args[0] == 'build') != (len(args) == 3):
         print(__doc__, file=sys.stderr)
         return 2
     try:
         data = json.loads(Path(args[1]).read_text(encoding='utf-8'))
         if args[0] == 'types':
             print(json.dumps(verdict(need(data, 'power', 'data')), indent=1))
+            return 0
+        if args[0] == 'form':
+            print(json.dumps(outlook(need(data, 'form', 'data')), indent=1))
             return 0
         target = Path(args[2])
         problems = build(data, target)

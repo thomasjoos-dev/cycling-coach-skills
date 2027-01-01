@@ -1,6 +1,6 @@
 ---
 name: cycling-coach-rider-profile
-description: Makes the rider profile, a well laid out PDF of 5 to 10 pages with charts - the rider's goal, what type of rider they are, strong and weak sides, where they stand against earlier, their season, what they train and why, and the months ahead. Runs by itself after a full assessment or the intake, once the rider said yes to saving. Also use when the rider asks for the document itself, e.g. "Make my rider profile", "Give me that PDF again", "Put my assessment in a document", "Update my profile PDF". Not for a single question such as "Am I a climber?" (cycling-coach-athlete-assessment), and not for updating profile.md.
+description: Makes the rider profile, a well laid out PDF of 5 to 11 pages with charts - the rider's goal, what type of rider they are, strong and weak sides, where they stand against earlier, their season, what they train and why, and the months ahead. Runs by itself after a full assessment or the intake, once the rider said yes to saving. Also use when the rider asks for the document itself, e.g. "Make my rider profile", "Give me that PDF again", "Put my assessment in a document", "Update my profile PDF". Not for a single question such as "Am I a climber?" (cycling-coach-athlete-assessment), and not for updating profile.md.
 license: Apache-2.0
 ---
 
@@ -54,11 +54,24 @@ One message per page: the title says it, a chart or table shows it. In this orde
 | What you train: at most 4 points, most important first, each with what it should bring for each goal; then how the rider sees whether it works | `work`, `callout` | gaps from the assessment |
 | The months ahead: periods | `timeline`, `table` | periods in OpenAthlete |
 | Your weeks: planned hours per week, what each day holds | `columns`, `table` | sessions planned for 4 weeks or more |
+| Fresh at the start: expected fitness, fatigue and form up to the goal | `form`, `table`, `callout` | see *Expected form* |
 
 - The training points are the gaps of the assessment, with its values. The bar shows now against what the rider reached before or what the plan holds; or what the goal asks when you worked that out ("about 6 hours, estimated"). None of these → no bar, never a target you made up. What it should bring is an expectation: say so in the source line.
 - Indoors and outdoors: one best value per duration, without splitting them in the text. Only where a comparison needs it (then against now, tests) do both sides come from the same source, named in the source line.
 - No comparison with other riders.
 - Health: leave illness, injury, medication and the rider's other medical details out. A gap in the season is "seven weeks without riding". This also holds for why a goal matters. Only when the rider asks to have it in: in their own words. Weight appears with the watts per kilo; a target weight only when it is one of their goals.
+
+## Expected form
+One point a week up to the goal: what the plan does with fitness, fatigue and form. Only when sessions are planned right up to the goal (a planned break is fine) and *Expected load* can be worked out. Planned up to an earlier goal → the chart ends there. Otherwise leave the page out and say why.
+
+1. Put a part `form` in the data:
+   - `done`: the last 8 completed days from `get_training_load` (`daily`), `[date, load, fitness, fatigue]`. Today counts only when it is over.
+   - `loads`: per planned session and race `[date, load, low, high]`, per *Expected load*, items 1 to 5: its line in the session, otherwise worked out. Never OpenAthlete's `estimatedLoad` or its projection. A race without a power target: the load per hour over the rider's own latest 3 races of that kind together (fewer → those) × the hours expected; no such race → basis c with the threshold heart rate zone. Either way ± 25 %, and the source line calls it a rough estimate.
+   - `goals`: `[date, name]`, the first race with priority A, and at most two other races before it. A goal over several days → its first day. Later goals stay out.
+2. `python3 scripts/rider_profile.py form DATA.json` does the check of *Expected load*, item 6, and refuses when it fails: then the whole page stays out, and you say why. Otherwise it gives fitness, fatigue, form and its range on the morning of each goal, and the days with the highest fitness and the lowest form. Take the figures of the page from there.
+3. The table holds now (`first` in the output), each goal, and the day with the lowest form when it falls between two points of the chart; the text then says so. With the range, and "−" as minus sign. The range only covers how hard the sessions turn out, and near a goal low and high loads partly cancel out: both ends the same → write "about +6".
+4. The text says what the line really does: where the rider builds, where it stays level, where they freshen up. The source line says it is an expectation, from which day. The callout explains the three words in everyday language, and that rounding can make form differ by 1 from the sum. Low form after a planned heavy block or a race is normal: say so.
+5. Form on the main goal lower than *Before cutting a session* asks for → say it in the chat and offer `cycling-coach-season-plan`. This skill changes no plan.
 
 ## Words
 - The rider's language (*Tone*), addressed as "you", informal. Titles of 2 to 5 words that say what is true of this rider: "You come from higher", not "Current status".

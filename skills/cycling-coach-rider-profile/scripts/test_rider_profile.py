@@ -47,6 +47,41 @@ class RiderType(unittest.TestCase):
                 rp.rider_type(power(**bad))
 
 
+class Form(unittest.TestCase):
+    # a week of rest down to 50 and 60: 50 / 0.976^7 = 59.27 and 60 / 0.867^7 = 162.92
+    DONE = [['2029-12-25', 0, 59.27, 162.92]] + [[d, 0, 55, 100] for d in ('2029-12-26', '2029-12-27', '2029-12-28', '2029-12-29', '2029-12-30', '2029-12-31')] + [['2030-01-01', 0, 50, 60]]
+    PLAN = {'done': DONE, 'loads': [['2030-01-02', 100, 80, 120], ['2030-01-04', 60, 60, 60], ['2030-01-04', 40, 40, 40]], 'goals': [['2030-01-10', 'Race']]}
+
+    def test_days_by_hand(self):
+        m = rp.mornings(self.PLAN)
+        days = sorted(m)
+        self.assertEqual(len(days), 9)
+        self.assertEqual(m[days[0]][:2], (50, 60))
+        # 2 January: 50 x 0.976 + 100 x 0.024 = 51.2 and 60 x 0.867 + 100 x 0.133 = 65.32
+        self.assertAlmostEqual(m[days[1]][0], 51.2, 6)
+        self.assertAlmostEqual(m[days[1]][1], 65.32, 6)
+        # low load 80: 50.72 - 62.66; high load 120: 51.68 - 67.98
+        self.assertAlmostEqual(m[days[1]][2], -11.94, 6)
+        self.assertAlmostEqual(m[days[1]][3], -16.3, 6)
+        # 3 January is a rest day: 51.2 x 0.976 and 65.32 x 0.867
+        self.assertAlmostEqual(m[days[2]][0], 49.9712, 6)
+        self.assertAlmostEqual(m[days[2]][1], 56.63244, 6)
+        # 4 January holds two sessions, 100 together: 49.9712 x 0.976 + 2.4
+        self.assertAlmostEqual(m[days[3]][0], 51.1718912, 6)
+
+    def test_race_does_not_count_on_its_own_morning(self):
+        plan = copy.deepcopy(self.PLAN)
+        plan['loads'].append(['2030-01-10', 400, 400, 400])
+        self.assertEqual(rp.mornings(plan), rp.mornings(self.PLAN))
+
+    def test_bad_plans_are_refused(self):
+        for change in ({'loads': [['2030-01-01', 50, 50, 50]]}, {'loads': [['2030-01-03', 50, 60, 70]]}, {'goals': [['2030-01-05', 'Race']]},
+                       {'goals': [['2030-01-10', 'Race'], ['2029-12-31', 'Old']]}, {'done': self.DONE[1:]},
+                       {'done': self.DONE[:-1] + [['2030-01-01', 0, 50, 62]]}, {'done': self.DONE[:-1] + [['2030-01-01', 0, None, 60]]}):
+            with self.assertRaises(rp.DataError, msg=change):
+                rp.outlook({**self.PLAN, **change})
+
+
 class Document(unittest.TestCase):
     def test_no_score_in_the_type_chart(self):
         b = next(b for p in EXAMPLE['pages'] for b in p['blocks'] if b['kind'] == 'type_web')
