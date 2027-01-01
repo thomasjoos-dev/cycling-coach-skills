@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build the zips
         run: ./build.sh && mkdir -p out && unzip -q dist/cycling-coach-rider-profile.zip -d out
       - name: Build the two workspaces
@@ -25,8 +25,9 @@ jobs:
           docker build -t chromium - <<'D'
           FROM plain
           ENV PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers
-          RUN apt-get install -y --no-install-recommends nodejs npm ca-certificates \
-           && npx -y playwright install --with-deps chromium \
+          RUN apt-get install -y --no-install-recommends python3-pip \
+           && pip install -q --break-system-packages playwright \
+           && playwright install --with-deps chromium \
            && ln -s "$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome | tail -1)" /opt/pw-browsers/chromium
           D
       - name: With a browser, a PDF
