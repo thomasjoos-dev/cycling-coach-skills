@@ -37,6 +37,7 @@ Out of scope: coaching other athletes, other sports, training platforms other th
 |---|---|
 | Behaviour or a rule | Dry run of every affected skill by a tester with fresh context: reads the files from disk, follows them literally, writes nothing, reports clashes and guesses. After a fix, run the failed cases again |
 | The PDF script, its style or the rider type model | `test_rider_profile.py` (runs in `build.sh`), and look at every page of the example. The type model also: check it against riders someone else classified |
+| The PDF script on Linux, as in Claude's cloud workspace | The workflow `rider-profile.yml`: runs on a push that touches the skill, or `gh workflow run rider-profile.yml`. Download the PDF it made and look at it. It imitates that workspace, it is not claude.ai itself |
 | Wording or README only | The build check below |
 
 ```bash
